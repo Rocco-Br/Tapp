@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Voorraad met correctie en mutatielog, desktop (beheerder)</title>
+<rect width="1280" height="800" fill="#f6f7f4"/>
+<rect x="0.0" y="0.0" width="1280.0" height="64.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="64.0" x2="1280.0" y2="64.0" stroke="#dfe3d8" stroke-width="1"/>
+<rect x="32.0" y="18.0" width="28.0" height="28.0" rx="8" fill="#bef264"/>
+<text x="46.0" y="38.0" font-size="18" font-weight="800" fill="#0d0f0b" text-anchor="middle">t</text>
+<text x="68.0" y="39.0" font-size="20" font-weight="700" fill="#151a12" text-anchor="start">tapp</text>
+<text x="150.0" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Bestellingen</text>
+<text x="283.2" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Bestellen</text>
+<rect x="378.1" y="16.0" width="92.8" height="32.0" rx="16" fill="#ecf7d4"/>
+<text x="392.1" y="37.0" font-size="15" font-weight="600" fill="#3f6212" text-anchor="start">Voorraad</text>
+<text x="492.9" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Producten</text>
+<text x="601.8" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Events</text>
+<text x="686.4" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Gebruikers</text>
+<circle cx="1232.0" cy="32.0" r="16" fill="#eef0ea"/>
+<text x="1232.0" y="37.1" font-size="13" font-weight="600" fill="#151a12" text-anchor="middle">R</text>
+<text x="1206.0" y="37.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">rocco</text>
+<rect x="999.1" y="18.0" width="142.3" height="28.0" rx="14" fill="#eef0ea"/>
+<circle cx="1013.1" cy="32.0" r="4" fill="#65a30d"/>
+<text x="1023.1" y="37.0" font-size="13" font-weight="500" fill="#5f6758" text-anchor="start">Verjaardag Sanne</text>
+<text x="64.0" y="124.0" font-size="32" font-weight="700" fill="#151a12" text-anchor="start">Voorraad</text>
+<text x="64.0" y="148.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">8 voorraaditems · 2 bijna op</text>
+<rect x="1016.0" y="98.0" width="200.0" height="44.0" rx="12" fill="#151a12"/>
+<g transform="translate(1024.7 111.0) scale(0.750)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="1050.7" y="125.2" font-size="15" font-weight="600" fill="#ffffff" text-anchor="start">Nieuw voorraaditem</text>
+<rect x="64.0" y="176.0" width="720.0" height="460.0" rx="14" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="203.0" font-size="12" font-weight="600" fill="#5f6758" text-anchor="start">Naam</text>
+<text x="340.0" y="203.0" font-size="12" font-weight="600" fill="#5f6758" text-anchor="start">Eenheid</text>
+<text x="628.0" y="203.0" font-size="12" font-weight="600" fill="#5f6758" text-anchor="end">Hoeveelheid</text>
+<text x="768.0" y="203.0" font-size="12" font-weight="600" fill="#5f6758" text-anchor="end"></text>
+<line x1="64.0" y1="220.0" x2="784.0" y2="220.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="251.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Hertog Jan</text>
+<text x="340.0" y="251.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">fles</text>
+<text x="628.0" y="251.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">24</text>
+<rect x="65.0" y="272.0" width="718.0" height="52.0" rx="0" fill="#ecf7d4"/>
+<rect x="65.0" y="272.0" width="3.0" height="52.0" rx="0" fill="#3f6212"/>
+<line x1="64.0" y1="272.0" x2="784.0" y2="272.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="303.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Tripel</text>
+<text x="340.0" y="303.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">fles</text>
+<text x="628.0" y="303.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">4</text>
+<rect x="694.3" y="287.0" width="73.7" height="22.0" rx="11" fill="#fdecea"/>
+<text x="731.2" y="302.5" font-size="12" font-weight="600" fill="#b42318" text-anchor="middle">Bijna op</text>
+<line x1="64.0" y1="324.0" x2="784.0" y2="324.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="355.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">IPA</text>
+<text x="340.0" y="355.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">fles</text>
+<text x="628.0" y="355.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">11</text>
+<line x1="64.0" y1="376.0" x2="784.0" y2="376.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="407.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Witbier</text>
+<text x="340.0" y="407.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">fles</text>
+<text x="628.0" y="407.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">9</text>
+<line x1="64.0" y1="428.0" x2="784.0" y2="428.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="459.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Huiswijn rood</text>
+<text x="340.0" y="459.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">ml</text>
+<text x="628.0" y="459.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">2.250</text>
+<line x1="64.0" y1="480.0" x2="784.0" y2="480.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="511.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Cola</text>
+<text x="340.0" y="511.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">blik</text>
+<text x="628.0" y="511.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">3</text>
+<rect x="694.3" y="495.0" width="73.7" height="22.0" rx="11" fill="#fdecea"/>
+<text x="731.2" y="510.5" font-size="12" font-weight="600" fill="#b42318" text-anchor="middle">Bijna op</text>
+<line x1="64.0" y1="532.0" x2="784.0" y2="532.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="563.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Bitterballen</text>
+<text x="340.0" y="563.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">stuk</text>
+<text x="628.0" y="563.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">64</text>
+<line x1="64.0" y1="584.0" x2="784.0" y2="584.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="615.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Nacho's</text>
+<text x="340.0" y="615.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">portie</text>
+<text x="628.0" y="615.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">6</text>
+<rect x="816.0" y="176.0" width="400.0" height="600.0" rx="16" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<text x="840.0" y="214.0" font-size="20" font-weight="700" fill="#151a12" text-anchor="start">Tripel</text>
+<text x="840.0" y="236.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Eenheid: fles</text>
+<g transform="translate(1170.0 196.0) scale(0.917)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 11v6M14 11v6M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5h6V7"/></g>
+<text x="840.0" y="296.0" font-size="44" font-weight="700" fill="#b42318" text-anchor="start">4</text>
+<rect x="880.0" y="274.0" width="73.7" height="22.0" rx="11" fill="#fdecea"/>
+<text x="916.8" y="289.5" font-size="12" font-weight="600" fill="#b42318" text-anchor="middle">Bijna op</text>
+<line x1="840.0" y1="320.0" x2="1192.0" y2="320.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="840.0" y="350.0" font-size="15" font-weight="700" fill="#151a12" text-anchor="start">Correctie</text>
+<text x="840.0" y="380.0" font-size="13" font-weight="600" fill="#151a12" text-anchor="start">Aantal</text>
+<rect x="840.0" y="388.0" width="120.0" height="44.0" rx="10" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<text x="854.0" y="415.5" font-size="16" font-weight="400" fill="#151a12" text-anchor="start">+24</text>
+<text x="976.0" y="380.0" font-size="13" font-weight="600" fill="#151a12" text-anchor="start">Reden</text>
+<rect x="976.0" y="388.0" width="216.0" height="44.0" rx="10" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<text x="990.0" y="415.5" font-size="16" font-weight="400" fill="#151a12" text-anchor="start">Krat gehaald</text>
+<rect x="840.0" y="448.0" width="352.0" height="44.0" rx="12" fill="#151a12"/>
+<text x="1016.0" y="475.2" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Correctie opslaan</text>
+<line x1="840.0" y1="512.0" x2="1192.0" y2="512.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="840.0" y="542.0" font-size="15" font-weight="700" fill="#151a12" text-anchor="start">Mutatielog</text>
+<rect x="840.0" y="560.0" width="352.0" height="48.0" rx="10" fill="#eef0ea"/>
+<text x="856.0" y="590.0" font-size="15" font-weight="700" fill="#b42318" text-anchor="start">−2</text>
+<text x="904.0" y="582.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Gebroken flessen</text>
+<text x="904.0" y="599.0" font-size="12" font-weight="400" fill="#5f6758" text-anchor="start">rocco · 20:45</text>
+<rect x="840.0" y="616.0" width="352.0" height="48.0" rx="10" fill="#eef0ea"/>
+<text x="856.0" y="646.0" font-size="15" font-weight="700" fill="#3f6212" text-anchor="start">+12</text>
+<text x="904.0" y="638.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Startvoorraad</text>
+<text x="904.0" y="655.0" font-size="12" font-weight="400" fill="#5f6758" text-anchor="start">rocco · 19:30</text>
+<rect x="840.0" y="672.0" width="352.0" height="48.0" rx="10" fill="#eef0ea"/>
+<text x="856.0" y="702.0" font-size="15" font-weight="700" fill="#b42318" text-anchor="start">−6</text>
+<text x="904.0" y="694.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">Telling na vorig event</text>
+<text x="904.0" y="711.0" font-size="12" font-weight="400" fill="#5f6758" text-anchor="start">rocco · 14 sep</text>
+</svg>

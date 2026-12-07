@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="360" height="760" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Events met lopend event, mobiel (beheerder)</title>
+<rect width="360" height="760" fill="#f6f7f4"/>
+<rect x="0.0" y="0.0" width="360.0" height="56.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="56.0" x2="360.0" y2="56.0" stroke="#dfe3d8" stroke-width="1"/>
+<rect x="16.0" y="14.0" width="28.0" height="28.0" rx="8" fill="#bef264"/>
+<text x="30.0" y="34.0" font-size="18" font-weight="800" fill="#0d0f0b" text-anchor="middle">t</text>
+<text x="52.0" y="35.0" font-size="20" font-weight="700" fill="#151a12" text-anchor="start">tapp</text>
+<circle cx="328.0" cy="28.0" r="16" fill="#eef0ea"/>
+<text x="328.0" y="33.1" font-size="13" font-weight="600" fill="#151a12" text-anchor="middle">R</text>
+<text x="16.0" y="100.0" font-size="28" font-weight="700" fill="#151a12" text-anchor="start">Events</text>
+<text x="16.0" y="124.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Er kan maar één event tegelijk lopen.</text>
+<rect x="16.0" y="132.0" width="328.0" height="168.0" rx="16" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<rect x="32.0" y="148.0" width="52.8" height="22.0" rx="11" fill="#ecf7d4"/>
+<text x="58.4" y="163.5" font-size="12" font-weight="600" fill="#3f6212" text-anchor="middle">Loopt</text>
+<text x="32.0" y="200.0" font-size="22" font-weight="700" fill="#151a12" text-anchor="start">Verjaardag Sanne</text>
+<text x="32.0" y="224.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Gestart om 19:30 · 23 bestellingen</text>
+<rect x="32.0" y="240.0" width="296.0" height="44.0" rx="12" fill="#ffffff" stroke="#b42318" stroke-width="1"/>
+<text x="180.0" y="267.2" font-size="15" font-weight="600" fill="#b42318" text-anchor="middle">Event stoppen</text>
+<text x="16.0" y="336.0" font-size="13" font-weight="700" fill="#5f6758" text-anchor="start">Eerdere events</text>
+<rect x="16.0" y="348.0" width="328.0" height="256.0" rx="14" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<text x="32.0" y="376.0" font-size="15" font-weight="600" fill="#151a12" text-anchor="start">BBQ buren</text>
+<text x="32.0" y="395.0" font-size="13" font-weight="400" fill="#5f6758" text-anchor="start">14 sep 2026, 16:00 – 14 sep, 23:40</text>
+<line x1="32.0" y1="412.0" x2="328.0" y2="412.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="32.0" y="440.0" font-size="15" font-weight="600" fill="#151a12" text-anchor="start">Housewarming</text>
+<text x="32.0" y="459.0" font-size="13" font-weight="400" fill="#5f6758" text-anchor="start">3 mei 2026, 20:00 – 4 mei, 02:10</text>
+<line x1="32.0" y1="476.0" x2="328.0" y2="476.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="32.0" y="504.0" font-size="15" font-weight="600" fill="#151a12" text-anchor="start">Oud en nieuw</text>
+<text x="32.0" y="523.0" font-size="13" font-weight="400" fill="#5f6758" text-anchor="start">31 dec 2025, 21:00 – 1 jan, 03:00</text>
+<line x1="32.0" y1="540.0" x2="328.0" y2="540.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="32.0" y="568.0" font-size="15" font-weight="600" fill="#151a12" text-anchor="start">Kerstborrel</text>
+<text x="32.0" y="587.0" font-size="13" font-weight="400" fill="#5f6758" text-anchor="start">20 dec 2025, 19:00 – 21 dec, 01:15</text>
+<rect x="0.0" y="696.0" width="360.0" height="64.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="696.0" x2="360.0" y2="696.0" stroke="#dfe3d8" stroke-width="1"/>
+<g transform="translate(34.0 708.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="15.5" y="4" width="5" height="13" rx="1.5"/></g>
+<text x="45.0" y="750.0" font-size="11" font-weight="500" fill="#5f6758" text-anchor="middle">Bestellingen</text>
+<g transform="translate(124.0 708.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g>
+<text x="135.0" y="750.0" font-size="11" font-weight="500" fill="#5f6758" text-anchor="middle">Bestellen</text>
+<g transform="translate(214.0 708.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/></g>
+<text x="225.0" y="750.0" font-size="11" font-weight="500" fill="#5f6758" text-anchor="middle">Voorraad</text>
+<rect x="287.0" y="704.0" width="56.0" height="30.0" rx="15" fill="#ecf7d4"/>
+<g transform="translate(304.0 708.0) scale(0.917)" fill="none" stroke="#3f6212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></g>
+<text x="315.0" y="750.0" font-size="11" font-weight="600" fill="#151a12" text-anchor="middle">Meer</text>
+</svg>

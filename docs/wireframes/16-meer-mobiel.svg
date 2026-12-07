@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="360" height="760" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Meer, mobiel (beheerder)</title>
+<rect width="360" height="760" fill="#f6f7f4"/>
+<rect x="0.0" y="0.0" width="360.0" height="56.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="56.0" x2="360.0" y2="56.0" stroke="#dfe3d8" stroke-width="1"/>
+<rect x="16.0" y="14.0" width="28.0" height="28.0" rx="8" fill="#bef264"/>
+<text x="30.0" y="34.0" font-size="18" font-weight="800" fill="#0d0f0b" text-anchor="middle">t</text>
+<text x="52.0" y="35.0" font-size="20" font-weight="700" fill="#151a12" text-anchor="start">tapp</text>
+<circle cx="328.0" cy="28.0" r="16" fill="#eef0ea"/>
+<text x="328.0" y="33.1" font-size="13" font-weight="600" fill="#151a12" text-anchor="middle">R</text>
+<text x="16.0" y="100.0" font-size="28" font-weight="700" fill="#151a12" text-anchor="start">Meer</text>
+<text x="16.0" y="144.0" font-size="13" font-weight="700" fill="#5f6758" text-anchor="start">Beheer</text>
+<rect x="16.0" y="156.0" width="328.0" height="168.0" rx="14" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<g transform="translate(32.0 173.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12V4.5a1 1 0 0 1 1-1H12l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8" r="1.3"/></g>
+<text x="66.0" y="190.0" font-size="15" font-weight="600" fill="#151a12" text-anchor="start">Producten</text>
+<g transform="translate(308.0 172.0) scale(1.000)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
+<line x1="56.0" y1="212.0" x2="328.0" y2="212.0" stroke="#dfe3d8" stroke-width="1"/>
+<g transform="translate(32.0 229.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></g>
+<text x="66.0" y="246.0" font-size="15" font-weight="600" fill="#151a12" text-anchor="start">Events</text>
+<g transform="translate(308.0 228.0) scale(1.000)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
+<line x1="56.0" y1="268.0" x2="328.0" y2="268.0" stroke="#dfe3d8" stroke-width="1"/>
+<g transform="translate(32.0 285.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 20a6 6 0 0 0-2.5-4.9"/></g>
+<text x="66.0" y="302.0" font-size="15" font-weight="600" fill="#151a12" text-anchor="start">Gebruikers</text>
+<g transform="translate(308.0 284.0) scale(1.000)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
+<text x="16.0" y="360.0" font-size="13" font-weight="700" fill="#5f6758" text-anchor="start">Account</text>
+<rect x="16.0" y="372.0" width="328.0" height="168.0" rx="14" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<g transform="translate(32.0 389.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g>
+<text x="66.0" y="406.0" font-size="15" font-weight="600" fill="#151a12" text-anchor="start">Account</text>
+<text x="300.0" y="406.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="end">rocco</text>
+<g transform="translate(308.0 388.0) scale(1.000)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
+<line x1="56.0" y1="428.0" x2="328.0" y2="428.0" stroke="#dfe3d8" stroke-width="1"/>
+<g transform="translate(32.0 445.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g>
+<text x="66.0" y="462.0" font-size="15" font-weight="600" fill="#151a12" text-anchor="start">Weergave</text>
+<text x="300.0" y="462.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="end">Systeem</text>
+<g transform="translate(308.0 444.0) scale(1.000)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
+<line x1="56.0" y1="484.0" x2="328.0" y2="484.0" stroke="#dfe3d8" stroke-width="1"/>
+<g transform="translate(32.0 501.0) scale(0.917)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4.5a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="m10 8-4 4 4 4M6 12h10"/></g>
+<text x="66.0" y="518.0" font-size="15" font-weight="600" fill="#b42318" text-anchor="start">Uitloggen</text>
+<text x="180.0" y="600.0" font-size="12" font-weight="400" fill="#5f6758" text-anchor="middle">Tapp 1.0</text>
+<rect x="0.0" y="696.0" width="360.0" height="64.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="696.0" x2="360.0" y2="696.0" stroke="#dfe3d8" stroke-width="1"/>
+<g transform="translate(34.0 708.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="15.5" y="4" width="5" height="13" rx="1.5"/></g>
+<text x="45.0" y="750.0" font-size="11" font-weight="500" fill="#5f6758" text-anchor="middle">Bestellingen</text>
+<g transform="translate(124.0 708.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g>
+<text x="135.0" y="750.0" font-size="11" font-weight="500" fill="#5f6758" text-anchor="middle">Bestellen</text>
+<g transform="translate(214.0 708.0) scale(0.917)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/></g>
+<text x="225.0" y="750.0" font-size="11" font-weight="500" fill="#5f6758" text-anchor="middle">Voorraad</text>
+<rect x="287.0" y="704.0" width="56.0" height="30.0" rx="15" fill="#ecf7d4"/>
+<g transform="translate(304.0 708.0) scale(0.917)" fill="none" stroke="#3f6212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></g>
+<text x="315.0" y="750.0" font-size="11" font-weight="600" fill="#151a12" text-anchor="middle">Meer</text>
+</svg>

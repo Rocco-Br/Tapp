@@ -42,7 +42,7 @@ Tapp is een webapplicatie waarmee:
 
 Hoofdstuk 2 en 3 beschrijven *wat* het systeem moet doen en hoe we controleren dat het goed is. Hoofdstuk 4 en 5 beschrijven hoe de gebruiker ermee werkt. Hoofdstuk 6 en 7 beschrijven hoe het technisch in elkaar zit: eerst de database in drie stappen (conceptueel, relationeel, DDL), daarna de UML-diagrammen. Hoofdstuk 8 sluit af met aanbevelingen.
 
-Alle diagrammen staan als PlantUML-bron in [`docs/diagrams`](diagrams), met een geëxporteerde PNG ernaast. Na een wijziging worden de PNG's opnieuw gemaakt met `plantuml -tpng docs/diagrams/*.puml`. De wireframes staan als SVG in [`docs/wireframes`](wireframes).
+Alle diagrammen staan als PlantUML-bron in [`docs/diagrams`](diagrams), met een geëxporteerde PNG ernaast. Na een wijziging worden de PNG's opnieuw gemaakt met `plantuml -tpng docs/diagrams/*.puml`. De wireframes staan als SVG in [`docs/wireframes`](wireframes) en worden gemaakt met `python3 docs/wireframes/genereer.py`.
 
 ---
 
@@ -229,21 +229,42 @@ Bron: [`diagrams/use-cases.puml`](diagrams/use-cases.puml)
 
 ### 5.1 Welke informatie per scherm
 
-| Scherm | Rol | Informatie | Acties |
+Per scherm staat de informatie in de volgorde waarin ze op het scherm staat, van boven naar beneden. Het belangrijkste staat steeds bovenaan of binnen bereik van de duim.
+
+| Scherm | Rol | Informatie (van boven naar beneden) | Acties |
 |---|---|---|---|
-| Inloggen | Iedereen | Gebruikersnaam, wachtwoord, foutmelding | Inloggen |
-| Menu | Gast, medewerker | Categorieën, per product foto, naam, prijs, 18+-label; winkelwagenbalk met aantal en totaal | Filteren op categorie, toevoegen, bestellen |
-| Opties kiezen | Gast, medewerker | Productnaam, optiegroepen met opties, aantal, regelprijs | Optie kiezen, aantal wijzigen, toevoegen |
-| Mijn bestellingen | Gast | Per bestelling nummer, tijd, regels, totaal, status | (alleen lezen) |
-| Bestellingen | Medewerker | Bestellingen van het event per status: nummer, gast, tijd, regels, totaal | Status wijzigen, bestellen namens gast |
-| Producten | Beheerder | Tabel met naam, categorie, prijs, 18+, verborgen; formulier met alle velden | Toevoegen, wijzigen, verwijderen, foto uploaden |
-| Voorraad | Beheerder | Naam, eenheid, hoeveelheid, mutatielog | Toevoegen, wijzigen, verwijderen, corrigeren |
-| Events | Beheerder | Lopend event, eerdere events met start- en eindtijd | Starten (meenemen of leeg), stoppen |
-| Gebruikers | Beheerder | Gebruikersnaam, rol, 18+ | Toevoegen, wijzigen, verwijderen |
+| Inloggen | Iedereen | Logo, foutmelding (als die er is), gebruikersnaam, wachtwoord | Inloggen, wachtwoord tonen |
+| Menu | Gast, medewerker | Titel en event, categorieknoppen, per categorie de producten (foto, naam, beschrijving, prijs, 18+-label), winkelwagenbalk | Naar categorie springen, toevoegen, aantal wijzigen, winkelwagen openen |
+| Winkelwagen | Gast, medewerker | Regels met opties, prijs en aantal, totaal, teller "x van max. 10 stuks" | Aantal wijzigen, regel verwijderen, bestellen |
+| Opties kiezen | Gast, medewerker | Foto, naam, prijs, beschrijving, per optiegroep de keuzes, aantal | Optie kiezen, aantal wijzigen, toevoegen |
+| Mijn bestellingen | Gast | Bevestiging na bestellen, actieve bestellingen met voortgang, afgeronde bestellingen | (alleen lezen) |
+| Account | Iedereen | Gebruikersnaam, rol, 18+, weergave (systeem, licht, donker) | Weergave kiezen, uitloggen |
+| Geen event | Gast | Uitleg dat er nu geen event loopt | Naar mijn bestellingen |
+| Bestellingenbord | Medewerker | Event, per status (Nieuw, In bereiding, Geserveerd) de bestellingen met nummer, gast en wachttijd | Bestelling openen, bestellen namens gast |
+| Bestellingdetail | Medewerker | Nummer, status, gast, tijd, wie de bestelling plaatste, regels met opties en prijs, totaal | Volgende status, annuleren |
+| Bestellen namens | Medewerker | Gastenlijst met 18+, daarna het menu met de gekozen gast in beeld | Gast zoeken en kiezen, bestellen |
+| Voorraad | Medewerker, beheerder | Voorraaditems met eenheid en hoeveelheid, "Bijna op"; voor de beheerder ook correctie en mutatielog | Beheerder: toevoegen, wijzigen, verwijderen, corrigeren |
+| Producten | Beheerder | Producten met categorie, prijs, 18+ en zichtbaarheid; formulier met foto, velden, optiegroepen en voorraadverbruik | Toevoegen, wijzigen, verbergen, verwijderen, foto uploaden |
+| Events | Beheerder | Lopend event of het formulier om er een te starten, eerdere events | Starten (voorraad meenemen of op 0), stoppen |
+| Gebruikers | Beheerder | Gebruikers met rol en 18+; formulier van de gekozen gebruiker | Toevoegen, rol en 18+ wijzigen, verwijderen |
+| Meer | Beheerder (mobiel) | Beheeronderdelen en accountinstellingen | Naar producten, events, gebruikers, account, uitloggen |
+
+"Bijna op" is een regel in de interface (5 stuks of minder) en wordt niet in de database opgeslagen.
 
 ### 5.2 Navigatie
 
-De navigatie hangt af van de rol. Na inloggen komt een gast op het menu, en een medewerker of beheerder op de bestellingen. Op mobiel zit de navigatie achter het menu-icoon (☰), op desktop staat hij als tekstlinks in de bovenbalk.
+De navigatie hangt af van de rol en van de schermbreedte. Na inloggen komt een gast op het menu (of op het wachtscherm als er geen event loopt), en een medewerker of beheerder op het bestellingenbord.
+
+| | Mobiel: tabbalk onderaan | Desktop: bovenbalk |
+|---|---|---|
+| Gast | Menu, Bestellingen, Account | Menu, Mijn bestellingen; account via de avatar rechtsboven |
+| Medewerker | Bestellingen, Bestellen, Voorraad, Account | Bestellingen, Bestellen, Voorraad; account via de avatar |
+| Beheerder | Bestellingen, Bestellen, Voorraad, Meer | Bestellingen, Bestellen, Voorraad, Producten, Events, Gebruikers |
+
+- **Tabbalk op mobiel.** Een tabbalk ligt onder de duim en laat altijd zien waar je bent. De beheerder heeft te veel onderdelen voor één balk, dus de minder gebruikte onderdelen (producten, events, gebruikers) staan onder *Meer*.
+- **Actieve plek.** Het actieve onderdeel heeft een limoenkleurig vlak achter het pictogram (mobiel) of de tekst (desktop).
+- **Onderliggende schermen** zoals het bestellingdetail en het productformulier openen op mobiel als eigen pagina met een terugknop linksboven en zonder tabbalk. Op desktop openen ze naast de lijst, zodat de lijst in beeld blijft.
+- **Event in beeld.** Op desktop staat rechtsboven altijd welk event loopt (of "Geen event").
 
 ![Navigatie per rol](diagrams/navigation.png)
 
@@ -256,76 +277,233 @@ Bron: [`diagrams/navigation.puml`](diagrams/navigation.puml)
 
   | Breedte | Lay-out |
   |---|---|
-  | < 40rem (640 px) | Eén kolom, navigatie achter ☰, winkelwagenbalk vast onderaan, opties als venster vanaf onderen |
-  | ≥ 40rem | Meer witruimte (padding 2rem), productkaarten in twee kolommen |
-  | ≥ 64rem (1024 px) | Navigatie als tekstlinks in de bovenbalk; bestellingen in drie kolommen per status; beheerschermen met tabel links en formulier rechts |
+  | < 40rem (640 px) | Eén kolom, tabbalk onderaan, winkelwagenbalk zwevend boven de tabbalk, opties en winkelwagen als venster vanaf onderen, bord met tabs per status |
+  | ≥ 40rem | Meer witruimte, productrijen in twee kolommen |
+  | ≥ 64rem (1024 px) | Bovenbalk in plaats van tabbalk, winkelwagen als vaste kolom rechts, opties als dialoog, bord in drie kolommen, beheerschermen met tabel links en formulier rechts, bestellingdetail als paneel rechts |
 
-- De inhoud is maximaal 60rem breed en gecentreerd, zodat regels op een groot scherm niet te lang worden.
-- Knoppen en aanraakvlakken zijn minimaal 44 × 44 px.
+- De inhoud is maximaal 72rem (1152 px) breed en gecentreerd, zodat tabellen en formulieren naast elkaar passen zonder dat regels te lang worden.
+- Knoppen en aanraakvlakken zijn minimaal 44 × 44 px. De hoofdknop van een scherm (Bestellen, Toevoegen, Start bereiding) staat onderaan, binnen bereik van de duim.
 - De lay-out gebruikt CSS Grid en Flexbox; er zijn geen vaste pixelbreedtes voor kolommen.
 
 ### 5.4 Kleurenschema
 
-Warm en rustig, passend bij een café of feest. Eén accentkleur (oranje, "tap") voor alle acties, zodat altijd duidelijk is wat aanklikbaar is. Status gebruikt naast kleur ook tekst, zodat kleurenblinde gebruikers het ook zien.
+Strak en modern, met kassasystemen zoals Square en apps zoals Linear als voorbeeld: neutraal groengrijs met één opvallende accentkleur, limoen. Limoen is fris en past bij een bar, en valt op zonder schreeuwerig te zijn. Er is een lichte en een donkere modus. De app volgt standaard de instelling van het apparaat (`prefers-color-scheme`), en onder Account of Meer kan de gebruiker hem vastzetten op licht of donker. Die keuze wordt in de browser bewaard.
 
-| Rol | CSS-variabele | Kleur | Gebruik | Contrast |
+| Rol | CSS-variabele | Licht | Donker | Gebruik |
 |---|---|---|---|---|
-| Achtergrond | `--color-bg` | `#faf8f5` | Pagina-achtergrond | n.v.t. |
-| Vlak | `--color-surface` | `#ffffff` | Kaarten, formulieren, bovenbalk | n.v.t. |
-| Tekst | `--color-text` | `#1f2328` | Gewone tekst | 14,9 : 1 op achtergrond |
-| Gedempte tekst | `--color-muted` | `#5b6470` | Prijzen, labels, toelichting | 5,7 : 1 |
-| Rand | `--color-border` | `#e5e1da` | Randen van kaarten en invoervelden | n.v.t. |
-| Primair | `--color-primary` | `#c2410c` | Knoppen, links, actieve navigatie | 5,2 : 1 (wit op oranje) |
-| Succes | `--color-success` | `#0f766e` | Status "Geserveerd", bevestigingen | 5,5 : 1 |
-| Fout | `--color-danger` | `#b91c1c` | Foutmeldingen, status "Geannuleerd" | 6,5 : 1 |
+| Achtergrond | `--color-bg` | `#f6f7f4` | `#0d0f0b` | Pagina-achtergrond |
+| Vlak | `--color-surface` | `#ffffff` | `#171a14` | Kaarten, balken, formulieren |
+| Verdiept vlak | `--color-sunken` | `#eef0ea` | `#20241c` | Bordkolommen, gesegmenteerde knoppen, alleen-lezen velden |
+| Tekst | `--color-text` | `#151a12` | `#eef2e8` | Gewone tekst |
+| Gedempte tekst | `--color-muted` | `#5f6758` | `#959e8d` | Beschrijvingen, labels, tijden |
+| Rand | `--color-border` | `#dfe3d8` | `#2c3226` | Randen en scheidingslijnen |
+| Primair | `--color-primary` | `#151a12` | `#bef264` | Hoofdknoppen, actieve categorie, winkelwagenbalk |
+| Tekst op primair | `--color-on-primary` | `#ffffff` | `#0d0f0b` | Tekst en pictogrammen op primair |
+| Limoen | `--color-lime` | `#bef264` | `#bef264` | Logo, teller in de winkelwagenbalk, nieuw-stip |
+| Accent vlak | `--color-accent-bg` | `#ecf7d4` | `#2a3a12` | Actieve navigatie, gekozen optie, status *Nieuw* |
+| Accent tekst | `--color-accent-text` | `#3f6212` | `#c9f27e` | Tekst op accent vlak, voortgangsbalk, links |
+| Waarschuwing | `--color-warn-bg` / `--color-warn-text` | `#fdf1d8` / `#8a4b08` | `#3a2a0a` / `#fbbf24` | Status *In bereiding*, lange wachttijd, "Onder 18" |
+| Fout | `--color-danger-bg` / `--color-danger` | `#fdecea` / `#b42318` | `#3a1414` / `#f87171` | Foutmeldingen, *Geannuleerd*, "Bijna op", verwijderen |
+| Neutraal | `--color-neutral-bg` / `--color-neutral-text` | `#eef0ea` / `#4b5345` | `#262b21` / `#b5bdae` | Status *Geserveerd*, labels zoals 18+ |
 
-Alle combinaties halen WCAG 2.1 AA (≥ 4,5 : 1). De variabelen staan in [web/src/app.css](../web/src/app.css), zodat het schema op één plek te wijzigen is.
+**Limoen als tekst alleen in donker.** Op wit heeft limoen een contrast van ongeveer 1,3 : 1, dus in de lichte modus is limoen alleen een vlak (logo, teller) en nooit de kleur van tekst. Knoppen zijn daar bijna zwart. In de donkere modus draait het om: de knoppen zijn limoen met donkere tekst.
+
+**Contrast.** Alle tekstcombinaties halen WCAG 2.1 AA (≥ 4,5 : 1):
+
+| Combinatie | Licht | Donker |
+|---|---|---|
+| Tekst op achtergrond | 16,4 : 1 | 17,0 : 1 |
+| Gedempte tekst op achtergrond | 5,5 : 1 | 6,9 : 1 |
+| Tekst op primaire knop | 17,7 : 1 | 14,7 : 1 |
+| Accent tekst op accent vlak | 6,3 : 1 | 9,6 : 1 |
+| Waarschuwing | 6,1 : 1 | 8,3 : 1 |
+| Fout op foutvlak | 5,7 : 1 | 5,9 : 1 |
+| Neutraal label | 7,0 : 1 | 7,5 : 1 |
+
+**Status altijd met tekst.** Een status heeft een eigen kleur, maar staat er ook altijd als woord bij. Zo werkt het ook voor kleurenblinde gebruikers:
+
+| Status | Kleur | Waarom |
+|---|---|---|
+| Nieuw | Accent (limoen) | Vraagt aandacht van de bar |
+| In bereiding | Waarschuwing (amber) | Is bezig, nog niet klaar |
+| Geserveerd | Neutraal (grijs) | Afgerond, geen actie meer |
+| Geannuleerd | Fout (rood) | Gaat niet door |
+
+De variabelen komen in [web/src/app.css](../web/src/app.css), zodat het schema op één plek te wijzigen is. De donkere waarden staan daar onder `@media (prefers-color-scheme: dark)` en onder `[data-theme="dark"]` voor de handmatige keuze. Op dit moment staat in `app.css` nog het eerste schema. Dat wordt vervangen zodra de frontend gebouwd wordt.
 
 ### 5.5 Lettertypes en -groottes
 
-- **Lettertype:** de systeemletter (`system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`). Die is op elk apparaat al aanwezig, laadt dus direct en is goed leesbaar op kleine schermen. Er wordt geen webfont gedownload.
+- **Lettertype:** [Inter](https://rsms.me/inter/), een schreefloze letter die voor schermen is ontworpen. Hij is goed leesbaar in kleine maten en de cijfers zijn even breed, zodat prijzen netjes onder elkaar staan. Inter wordt zelf gehost (alleen de gewichten 400, 500, 600 en 700, samen ongeveer 100 kB als woff2) met `font-display: swap`. Tot het font geladen is, toont de browser de systeemletter (`system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`), en daarna wisselt hij zonder dat de lay-out verspringt.
 - **Groottes** (in `rem`, zodat de lettergrootte van de browser wordt gerespecteerd):
 
   | Element | Variabele | Grootte | Gewicht |
   |---|---|---|---|
-  | Paginatitel `h1` | `--size-h1` | 1,75rem (28 px) | 600 |
-  | Sectietitel `h2` | `--size-h2` | 1,375rem (22 px) | 600 |
-  | Gewone tekst, knoppen | `--size-body` | 1rem (16 px) | 400, knoppen 600 |
-  | Kleine tekst (labels, status) | `--size-small` | 0,875rem (14 px) | 400 of 600 |
+  | Paginatitel `h1`, desktop | `--size-h1` | 2rem (32 px) | 700 |
+  | Paginatitel `h1`, mobiel | `--size-h1` | 1,75rem (28 px) | 700 |
+  | Naam in dialoog, bestelnummer | `--size-h2` | 1,375rem (22 px) | 700 |
+  | Sectietitel (categorie, "Correctie") | `--size-h3` | 1,125rem (18 px) | 700 |
+  | Gewone tekst, invoervelden, productnaam | `--size-body` | 1rem (16 px) | 400, productnaam 600 |
+  | Knoppen | `--size-button` | 0,9375rem (15 px) | 600 |
+  | Kleine tekst (beschrijving, tijd, prijs) | `--size-small` | 0,875rem (14 px) | 400 of 600 |
+  | Labels boven velden, sectielabels | `--size-label` | 0,8125rem (13 px) | 600 of 700 |
+  | Statuslabels | `--size-caption` | 0,75rem (12 px) | 600 |
+  | Tekst in de tabbalk | `--size-tab` | 0,6875rem (11 px) | 500, actief 600 |
 
-- Regelhoogte 1,5. Invoervelden zijn minimaal 16 px, zodat iOS niet inzoomt bij het typen.
+- Regelhoogte 1,5 voor lopende tekst. Invoervelden zijn minimaal 16 px, zodat iOS niet inzoomt bij het typen.
+- Er zijn maar vier gewichten. Het verschil tussen titel, naam en toelichting zit vooral in gewicht en kleur, niet in veel verschillende groottes. Dat houdt het strak.
 
 ### 5.6 Wireframes
 
-De wireframes gebruiken de kleuren en groottes uit 5.4 en 5.5. Mobiel is ontworpen op 360 px breed, desktop op 1280 px.
+De wireframes zijn high-fidelity: ze gebruiken de echte kleuren, lettergroottes, pictogrammen en voorbeeldteksten uit 5.4 en 5.5. Alleen de productfoto's zijn vlakken met een pictogram. Elk scherm is uitgewerkt voor mobiel (360 px breed) en desktop (1280 px breed). Alle schermen zijn in de lichte modus getekend, en drie sleutelschermen ook in de donkere modus.
 
-**Mobiel: inloggen en menu**
+De SVG's worden gemaakt met [`wireframes/genereer.py`](wireframes/genereer.py). Alle schermen gebruiken daarin dezelfde onderdelen (tabbalk, knoppen, productrij, statuslabel), zodat ze overal gelijk zijn. Na een wijziging: `python3 docs/wireframes/genereer.py`.
 
-| Inloggen | Menu |
+#### Inloggen
+
+| Mobiel | Desktop |
 |---|---|
-| ![Wireframe inloggen, mobiel](wireframes/01-inloggen-mobiel.svg) | ![Wireframe menu, mobiel](wireframes/02-menu-mobiel.svg) |
+| <img src="wireframes/01-inloggen-mobiel.svg" width="220" alt="Inloggen, mobiel"> | <img src="wireframes/01-inloggen-desktop.svg" width="560" alt="Inloggen, desktop"> |
 
-Het menu toont categorieën als filterknoppen. Elk product heeft een foto, naam, prijs en eventueel een 18+-label. De winkelwagenbalk staat vast onderaan, zodat "Bestellen" altijd binnen bereik van de duim is.
+Mobiel toont de foutmelding na een verkeerd wachtwoord: een melding bovenaan en een rode rand met het aantal pogingen bij het veld. Op desktop staat links een donker vlak met de naam en de belofte van de app.
 
-**Mobiel: opties kiezen en mijn bestellingen**
+#### Menu en winkelwagen (gast)
 
-| Opties kiezen | Mijn bestellingen |
+| Mobiel | Desktop |
 |---|---|
-| ![Wireframe opties kiezen, mobiel](wireframes/03-opties-mobiel.svg) | ![Wireframe mijn bestellingen, mobiel](wireframes/04-mijn-bestellingen-mobiel.svg) |
+| <img src="wireframes/02-menu-mobiel.svg" width="220" alt="Menu, mobiel"> | <img src="wireframes/02-menu-desktop.svg" width="560" alt="Menu, desktop"> |
+| <img src="wireframes/03-winkelwagen-mobiel.svg" width="220" alt="Winkelwagen, mobiel"> | <img src="wireframes/03-winkelwagen-desktop.svg" width="560" alt="Winkelwagen met fout, desktop"> |
 
-Opties verschijnen in een venster vanaf de onderkant, met keuzerondjes (één keuze per groep). Bij de bestellingen staat de status als label met kleur én tekst.
+Alle categorieën staan onder elkaar met een kop. De categorieknoppen blijven bovenaan staan en springen naar de juiste kop. Een product zonder opties gaat met één tik op + in de winkelwagen, en de + wordt dan een teller (− 2 +). Op mobiel zweeft de winkelwagenbalk boven de tabbalk zodra er iets in zit. Een tik op de balk opent de winkelwagen als venster vanaf onderen. Op desktop staat de winkelwagen altijd rechts. Het tweede desktopscherm toont de melding als een product net verborgen is.
 
-**Desktop: bestellingen (medewerker)**
+#### Opties kiezen
 
-![Wireframe bestellingen, desktop](wireframes/05-bestellingen-desktop.svg)
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/04-opties-mobiel.svg" width="220" alt="Opties, mobiel"> | <img src="wireframes/04-opties-desktop.svg" width="560" alt="Opties, desktop"> |
 
-Drie kolommen per status, zoals een kanbanbord. De knoppen op een kaart zetten de bestelling een stap verder. Onder 64rem staan de kolommen onder elkaar.
+Per optiegroep staat "Kies 1", en elke optie is een grote tegel. De gekozen tegel heeft een vinkje, een accentrand en een accentvlak. De knop onderaan toont direct het bedrag. Opties hebben geen meerprijs, want het datamodel kent die niet.
 
-**Desktop: productbeheer (beheerder)**
+#### Mijn bestellingen
 
-![Wireframe productbeheer, desktop](wireframes/06-producten-desktop.svg)
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/05-mijn-bestellingen-mobiel.svg" width="220" alt="Mijn bestellingen, mobiel"> | <img src="wireframes/05-mijn-bestellingen-desktop.svg" width="560" alt="Mijn bestellingen, desktop"> |
 
-Links de tabel met alle producten, rechts het formulier van het geselecteerde product. Op mobiel opent het formulier als eigen pagina. Voorraad, events en gebruikers hebben dezelfde opbouw (tabel + formulier), zodat de beheerder één patroon hoeft te leren.
+Na het bestellen komt de gast hier, met bovenaan de melding "Bestelling #14 geplaatst". Actieve bestellingen hebben een voortgangsbalk Nieuw → In bereiding → Geserveerd, zodat de gast in één oogopslag ziet hoe ver de bestelling is. Afgeronde bestellingen staan compact eronder.
+
+#### Account en weergave
+
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/06-account-mobiel.svg" width="220" alt="Account, mobiel"> | <img src="wireframes/06-account-desktop.svg" width="560" alt="Account, desktop"> |
+
+Hier kiest de gebruiker tussen systeem, licht en donker, en logt uit. Op desktop opent dit scherm via de avatar rechtsboven.
+
+#### Geen event
+
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/07-geen-event-mobiel.svg" width="220" alt="Geen event, mobiel"> | <img src="wireframes/07-geen-event-desktop.svg" width="560" alt="Geen event, desktop"> |
+
+Als er geen event loopt, ziet de gast geen menu maar een wachtscherm. Dat voorkomt dat de gast een hele bestelling samenstelt en pas bij "Bestellen" een foutmelding krijgt.
+
+#### Bestellingenbord en detail (medewerker)
+
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/08-bord-mobiel.svg" width="220" alt="Bord, mobiel"> | <img src="wireframes/08-bord-desktop.svg" width="560" alt="Bord, desktop"> |
+| <img src="wireframes/09-bestelling-detail-mobiel.svg" width="220" alt="Detail, mobiel"> | <img src="wireframes/09-bestelling-detail-desktop.svg" width="560" alt="Detail, desktop"> |
+
+Een kaart op het bord toont alleen nummer, gast en wachttijd, zodat er veel bestellingen tegelijk in beeld passen. Na 10 minuten kleurt de wachttijd amber. Een stip markeert een bestelling die net binnenkwam. Het bord ververst vanzelf. Op desktop staan drie kolommen naast elkaar en op mobiel tabs met een teller. Een tik op een kaart opent het detail met de regels, het totaal en wie de bestelling plaatste. Daar zet de medewerker de bestelling een stap verder of annuleert hem (na bevestiging).
+
+#### Bestellen namens een gast
+
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/10-bestellen-namens-mobiel.svg" width="220" alt="Bestellen namens, mobiel"> | <img src="wireframes/10-bestellen-namens-desktop.svg" width="560" alt="Bestellen namens, desktop"> |
+
+Eerst kiest de medewerker de gast. Bij elke gast staat of die 18+ is, omdat de 18+-controle voor de gast geldt. Daarna verschijnt hetzelfde menu, met een balk die steeds laat zien voor wie er besteld wordt.
+
+#### Voorraad
+
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/11-voorraad-mobiel.svg" width="220" alt="Voorraad, mobiel"> | <img src="wireframes/11-voorraad-desktop.svg" width="560" alt="Voorraad, desktop"> |
+
+Een medewerker ziet dezelfde lijst, maar zonder de knop Nieuw en zonder correctie. De beheerder ziet op desktop naast de tabel het gekozen item, het correctieformulier (aantal plus reden) en de mutatielog.
+
+#### Producten
+
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/12-producten-mobiel.svg" width="220" alt="Producten, mobiel"> | <img src="wireframes/12-producten-desktop.svg" width="560" alt="Producten, desktop"> |
+| <img src="wireframes/13-product-formulier-mobiel.svg" width="220" alt="Productformulier, mobiel"> | Op desktop staat het formulier rechts naast de tabel (zie hierboven). |
+
+Verborgen producten zijn gedempt en hebben het label "Verborgen". Het formulier bevat de foto, de gewone velden, schakelaars voor 18+ en verborgen, en de optiegroepen. Voorraad, events en gebruikers hebben dezelfde opbouw (lijst plus formulier), zodat de beheerder maar één patroon hoeft te leren.
+
+#### Events
+
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/14-events-mobiel.svg" width="220" alt="Events, mobiel"> | <img src="wireframes/14-events-desktop.svg" width="560" alt="Events, desktop"> |
+
+Mobiel toont de situatie met een lopend event en de knop "Event stoppen". Desktop toont de situatie zonder event: een waarschuwing en het formulier om een event te starten, met de keuze tussen de voorraad meenemen en de voorraad op 0 zetten.
+
+#### Gebruikers en Meer
+
+| Mobiel | Desktop |
+|---|---|
+| <img src="wireframes/15-gebruikers-mobiel.svg" width="220" alt="Gebruikers, mobiel"> | <img src="wireframes/15-gebruikers-desktop.svg" width="560" alt="Gebruikers, desktop"> |
+| <img src="wireframes/16-meer-mobiel.svg" width="220" alt="Meer, mobiel"> | Op desktop staan deze onderdelen direct in de bovenbalk. |
+
+De gebruikersnaam is na het aanmaken niet meer te wijzigen, net als in de API. Bij een gebruiker met bestellingen staat onder de verwijderknop waarom verwijderen niet kan. *Meer* bestaat alleen op mobiel en bevat de beheeronderdelen die niet in de tabbalk passen.
+
+#### Donkere modus
+
+| Menu (gast onder 18) | Mijn bestellingen | Bord met lege kolom |
+|---|---|---|
+| <img src="wireframes/02-menu-mobiel-donker.svg" width="200" alt="Menu donker"> | <img src="wireframes/05-mijn-bestellingen-mobiel-donker.svg" width="200" alt="Mijn bestellingen donker"> | <img src="wireframes/08-bord-desktop-donker.svg" width="420" alt="Bord donker"> |
+
+Het donkere menu laat ook zien wat een gast onder 18 ziet. De 18+-producten staan er wel, maar zonder +, met de tekst "Alleen 18+". Zo weet de gast waarom ze niet te bestellen zijn. Het donkere bord toont de lege staat van de kolom Nieuw.
+
+### 5.7 Het bestelproces stap voor stap
+
+1. **Menu.** De gast scrolt door de categorieën of tikt op een categorieknop.
+2. **Toevoegen.** Bij een product zonder opties tikt de gast op +. Het product gaat direct in de wagen en de + wordt een teller. Bij een product met opties opent het optievenster (stap 3).
+3. **Opties.** De gast kiest per groep één optie, stelt het aantal in en tikt op "Toevoegen · € …". Het venster sluit.
+4. **Winkelwagen.** De winkelwagenbalk toont het aantal en het totaal. Een tik opent de winkelwagen, waar de gast aantallen aanpast of regels weghaalt. De teller "x van max. 10 stuks" waarschuwt vóór de grens.
+5. **Bestellen.** De gast tikt op "Bestellen · € …". De knop toont een laadstatus en is tijdens het versturen niet nog eens aan te tikken.
+6. **Bevestiging.** De gast gaat naar *Mijn bestellingen* met de melding "Bestelling #14 geplaatst". De nieuwe bestelling staat bovenaan met status *Nieuw*, en de winkelwagen is leeg.
+7. **Volgen.** De voortgangsbalk werkt vanzelf bij als de bar de status wijzigt.
+
+Gaat er bij stap 5 iets mis, dan blijft de gast in de winkelwagen en blijft de inhoud staan (zie 5.8).
+
+### 5.8 Foutmeldingen en lege staten
+
+Een melding zegt wat er aan de hand is en wat de gebruiker kan doen, in gewone taal en zonder foutcodes. Foutmeldingen staan bij de plek waar het probleem zit: bij het veld, of bovenaan de winkelwagen.
+
+| Situatie | Waar | Melding |
+|---|---|---|
+| Verkeerd wachtwoord | Inloggen, bovenaan en bij het veld | "Gebruikersnaam of wachtwoord klopt niet. Probeer het opnieuw." met het aantal pogingen dat over is |
+| Te vaak fout ingelogd | Inloggen | "Te veel pogingen. Probeer het over een paar minuten opnieuw." |
+| Sessie verlopen | Elk scherm → inloggen | "Je bent uitgelogd. Log opnieuw in." De winkelwagen blijft bewaard. |
+| Geen event | Menu wordt wachtscherm | "Er loopt nu geen event" |
+| Meer dan 10 stuks | Winkelwagen | "Maximaal 10 stuks per bestelling." De + wordt bij 10 uitgeschakeld. |
+| Product niet meer beschikbaar | Winkelwagen, bovenaan en bij de regel | "Een product is niet meer beschikbaar. Pas je wagen aan." |
+| 18+-product | Menu | Geen +, maar "Alleen 18+" bij het product |
+| Te snel achter elkaar | Winkelwagen | "Even rustig aan, probeer het zo opnieuw." |
+| Geen verbinding | Melding onderaan | "Geen verbinding. Je bestelling is niet verstuurd." met de knop Opnieuw |
+| Gebruiker met bestellingen verwijderen | Gebruikersformulier | "Kan niet: … heeft al bestellingen geplaatst." |
+| Verplicht veld leeg | Beheerformulieren, bij het veld | "Vul een naam in." of "Vul een prijs in." |
+
+| Lege staat | Weergave |
+|---|---|
+| Geen bestellingen in een kolom van het bord | Vinkje met "Geen nieuwe bestellingen. Nieuwe bestellingen verschijnen hier vanzelf." |
+| Nog geen eigen bestellingen | "Nog niets besteld. Kies iets uit het menu." met de knop Naar menu |
+| Winkelwagen leeg | De winkelwagenbalk is niet zichtbaar |
+| Zoeken zonder resultaat | "Geen resultaten voor '…'" |
+
+Na een geslaagde actie in beheer (opslaan, correctie, event gestart) verschijnt een korte melding in dezelfde stijl als "Bestelling #14 geplaatst".
 
 ---
 

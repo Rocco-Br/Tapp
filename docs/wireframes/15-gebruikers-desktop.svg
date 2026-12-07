@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Gebruikers met formulier, desktop (beheerder)</title>
+<rect width="1280" height="800" fill="#f6f7f4"/>
+<rect x="0.0" y="0.0" width="1280.0" height="64.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="64.0" x2="1280.0" y2="64.0" stroke="#dfe3d8" stroke-width="1"/>
+<rect x="32.0" y="18.0" width="28.0" height="28.0" rx="8" fill="#bef264"/>
+<text x="46.0" y="38.0" font-size="18" font-weight="800" fill="#0d0f0b" text-anchor="middle">t</text>
+<text x="68.0" y="39.0" font-size="20" font-weight="700" fill="#151a12" text-anchor="start">tapp</text>
+<text x="150.0" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Bestellingen</text>
+<text x="283.2" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Bestellen</text>
+<text x="392.1" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Voorraad</text>
+<text x="492.9" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Producten</text>
+<text x="601.8" y="37.0" font-size="15" font-weight="500" fill="#5f6758" text-anchor="start">Events</text>
+<rect x="672.4" y="16.0" width="109.0" height="32.0" rx="16" fill="#ecf7d4"/>
+<text x="686.4" y="37.0" font-size="15" font-weight="600" fill="#3f6212" text-anchor="start">Gebruikers</text>
+<circle cx="1232.0" cy="32.0" r="16" fill="#eef0ea"/>
+<text x="1232.0" y="37.1" font-size="13" font-weight="600" fill="#151a12" text-anchor="middle">R</text>
+<text x="1206.0" y="37.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="end">rocco</text>
+<rect x="999.1" y="18.0" width="142.3" height="28.0" rx="14" fill="#eef0ea"/>
+<circle cx="1013.1" cy="32.0" r="4" fill="#65a30d"/>
+<text x="1023.1" y="37.0" font-size="13" font-weight="500" fill="#5f6758" text-anchor="start">Verjaardag Sanne</text>
+<text x="64.0" y="124.0" font-size="32" font-weight="700" fill="#151a12" text-anchor="start">Gebruikers</text>
+<text x="64.0" y="148.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">8 gebruikers</text>
+<rect x="1016.0" y="98.0" width="200.0" height="44.0" rx="12" fill="#151a12"/>
+<g transform="translate(1033.4 111.0) scale(0.750)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="1059.4" y="125.2" font-size="15" font-weight="600" fill="#ffffff" text-anchor="start">Nieuwe gebruiker</text>
+<rect x="64.0" y="176.0" width="680.0" height="460.0" rx="14" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="203.0" font-size="12" font-weight="600" fill="#5f6758" text-anchor="start">Gebruikersnaam</text>
+<text x="360.0" y="203.0" font-size="12" font-weight="600" fill="#5f6758" text-anchor="start">Rol</text>
+<text x="560.0" y="203.0" font-size="12" font-weight="600" fill="#5f6758" text-anchor="start">18+</text>
+<line x1="64.0" y1="220.0" x2="744.0" y2="220.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="251.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">rocco (jij)</text>
+<text x="360.0" y="251.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Beheerder</text>
+<rect x="560.0" y="235.0" width="38.9" height="22.0" rx="11" fill="#eef0ea"/>
+<text x="579.4" y="250.5" font-size="12" font-weight="600" fill="#4b5345" text-anchor="middle">18+</text>
+<line x1="64.0" y1="272.0" x2="744.0" y2="272.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="303.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">lisa</text>
+<text x="360.0" y="303.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Medewerker</text>
+<rect x="560.0" y="287.0" width="38.9" height="22.0" rx="11" fill="#eef0ea"/>
+<text x="579.4" y="302.5" font-size="12" font-weight="600" fill="#4b5345" text-anchor="middle">18+</text>
+<line x1="64.0" y1="324.0" x2="744.0" y2="324.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="355.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">anouk</text>
+<text x="360.0" y="355.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Gast</text>
+<rect x="560.0" y="339.0" width="38.9" height="22.0" rx="11" fill="#eef0ea"/>
+<text x="579.4" y="354.5" font-size="12" font-weight="600" fill="#4b5345" text-anchor="middle">18+</text>
+<rect x="65.0" y="376.0" width="678.0" height="52.0" rx="0" fill="#ecf7d4"/>
+<rect x="65.0" y="376.0" width="3.0" height="52.0" rx="0" fill="#3f6212"/>
+<line x1="64.0" y1="376.0" x2="744.0" y2="376.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="407.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">daan</text>
+<text x="360.0" y="407.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Gast</text>
+<rect x="560.0" y="391.0" width="73.7" height="22.0" rx="11" fill="#fdf1d8"/>
+<text x="596.8" y="406.5" font-size="12" font-weight="600" fill="#8a4b08" text-anchor="middle">Onder 18</text>
+<line x1="64.0" y1="428.0" x2="744.0" y2="428.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="459.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">jeroen</text>
+<text x="360.0" y="459.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Gast</text>
+<rect x="560.0" y="443.0" width="38.9" height="22.0" rx="11" fill="#eef0ea"/>
+<text x="579.4" y="458.5" font-size="12" font-weight="600" fill="#4b5345" text-anchor="middle">18+</text>
+<line x1="64.0" y1="480.0" x2="744.0" y2="480.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="511.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">pieter</text>
+<text x="360.0" y="511.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Gast</text>
+<rect x="560.0" y="495.0" width="38.9" height="22.0" rx="11" fill="#eef0ea"/>
+<text x="579.4" y="510.5" font-size="12" font-weight="600" fill="#4b5345" text-anchor="middle">18+</text>
+<line x1="64.0" y1="532.0" x2="744.0" y2="532.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="563.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">sanne</text>
+<text x="360.0" y="563.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Gast</text>
+<rect x="560.0" y="547.0" width="38.9" height="22.0" rx="11" fill="#eef0ea"/>
+<text x="579.4" y="562.5" font-size="12" font-weight="600" fill="#4b5345" text-anchor="middle">18+</text>
+<line x1="64.0" y1="584.0" x2="744.0" y2="584.0" stroke="#dfe3d8" stroke-width="1"/>
+<text x="80.0" y="615.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="start">tim</text>
+<text x="360.0" y="615.0" font-size="14" font-weight="400" fill="#5f6758" text-anchor="start">Gast</text>
+<rect x="560.0" y="599.0" width="73.7" height="22.0" rx="11" fill="#fdf1d8"/>
+<text x="596.8" y="614.5" font-size="12" font-weight="600" fill="#8a4b08" text-anchor="middle">Onder 18</text>
+<rect x="776.0" y="176.0" width="440.0" height="500.0" rx="16" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<text x="800.0" y="214.0" font-size="18" font-weight="700" fill="#151a12" text-anchor="start">Gebruiker wijzigen</text>
+<text x="800.0" y="252.0" font-size="13" font-weight="600" fill="#151a12" text-anchor="start">Gebruikersnaam</text>
+<rect x="800.0" y="260.0" width="392.0" height="44.0" rx="10" fill="#eef0ea" stroke="#dfe3d8" stroke-width="1"/>
+<text x="814.0" y="287.5" font-size="16" font-weight="400" fill="#5f6758" text-anchor="start">daan</text>
+<text x="800.0" y="336.0" font-size="13" font-weight="600" fill="#151a12" text-anchor="start">Rol</text>
+<rect x="800.0" y="344.0" width="392.0" height="44.0" rx="12" fill="#eef0ea"/>
+<rect x="804.0" y="348.0" width="128.0" height="36.0" rx="9" fill="#ffffff" stroke="#dfe3d8" stroke-width="1"/>
+<text x="868.0" y="371.0" font-size="14" font-weight="600" fill="#151a12" text-anchor="middle">Gast</text>
+<text x="996.0" y="371.0" font-size="14" font-weight="500" fill="#5f6758" text-anchor="middle">Medewerker</text>
+<text x="1124.0" y="371.0" font-size="14" font-weight="500" fill="#5f6758" text-anchor="middle">Beheerder</text>
+<text x="800.0" y="426.0" font-size="15" font-weight="500" fill="#151a12" text-anchor="start">18 jaar of ouder</text>
+<text x="800.0" y="446.0" font-size="13" font-weight="400" fill="#5f6758" text-anchor="start">Bepaalt of daan 18+-producten kan bestellen.</text>
+<rect x="1148.0" y="414.0" width="44.0" height="26.0" rx="13" fill="#dfe3d8"/>
+<circle cx="1161.0" cy="427.0" r="10" fill="#ffffff"/>
+<rect x="800.0" y="476.0" width="392.0" height="48.0" rx="12" fill="#151a12"/>
+<text x="996.0" y="505.2" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Opslaan</text>
+<line x1="800.0" y1="548.0" x2="1192.0" y2="548.0" stroke="#dfe3d8" stroke-width="1"/>
+<rect x="800.0" y="564.0" width="392.0" height="44.0" rx="12" fill="#ffffff" stroke="#b42318" stroke-width="1"/>
+<g transform="translate(891.6 577.0) scale(0.750)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 11v6M14 11v6M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5h6V7"/></g>
+<text x="917.6" y="591.2" font-size="15" font-weight="600" fill="#b42318" text-anchor="start">Gebruiker verwijderen</text>
+<g transform="translate(800.0 620.0) scale(0.667)" fill="none" stroke="#5f6758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></g>
+<text x="822.0" y="633.0" font-size="13" font-weight="400" fill="#5f6758" text-anchor="start">Kan niet: daan heeft al bestellingen geplaatst.</text>
+</svg>
