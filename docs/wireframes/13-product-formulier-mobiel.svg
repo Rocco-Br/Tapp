@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="360" height="760" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Productformulier, mobiel (beheerder)</title>
+<rect width="360" height="760" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="360.0" height="56.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="56.0" x2="360.0" y2="56.0" stroke="#e5e5e5" stroke-width="1"/>
+<g transform="translate(10.0 16.0) scale(1.000)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></g>
+<text x="38.0" y="34.0" font-size="16" font-weight="500" fill="#111111" text-anchor="start">Producten</text>
+<g transform="translate(320.0 16.0) scale(1.000)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 11v6M14 11v6M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5h6V7"/></g>
+<text x="16.0" y="100.0" font-size="24" font-weight="700" fill="#111111" text-anchor="start">Frisdrank</text>
+<rect x="16.0" y="120.0" width="96.0" height="80.0" rx="10" fill="#f0f0f0"/>
+<g transform="translate(47.2 143.2) scale(1.400)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8z"/><path d="M6.5 9h11"/></g>
+<rect x="124.0" y="138.0" width="160.0" height="44.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<g transform="translate(138.2 151.0) scale(0.750)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></g>
+<text x="164.2" y="164.9" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Foto wijzigen</text>
+<text x="16.0" y="236.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Naam</text>
+<rect x="16.0" y="244.0" width="328.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="30.0" y="271.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">Frisdrank</text>
+<text x="16.0" y="320.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Beschrijving</text>
+<rect x="16.0" y="328.0" width="328.0" height="64.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="30.0" y="356.0" font-size="16" font-weight="400" fill="#111111" text-anchor="start">Koud uit de koelkast, 33 cl</text>
+<text x="16.0" y="420.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Categorie</text>
+<rect x="16.0" y="428.0" width="156.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="30.0" y="455.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">Fris</text>
+<text x="188.0" y="420.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Prijs (€)</text>
+<rect x="188.0" y="428.0" width="156.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="202.0" y="455.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">2,50</text>
+<text x="16.0" y="510.0" font-size="15" font-weight="500" fill="#111111" text-anchor="start">Alleen 18+</text>
+<rect x="300.0" y="492.0" width="44.0" height="26.0" rx="13" fill="#e5e5e5"/>
+<circle cx="313.0" cy="505.0" r="10" fill="#ffffff"/>
+<text x="16.0" y="550.0" font-size="15" font-weight="500" fill="#111111" text-anchor="start">Verborgen op het menu</text>
+<rect x="300.0" y="532.0" width="44.0" height="26.0" rx="13" fill="#e5e5e5"/>
+<circle cx="313.0" cy="545.0" r="10" fill="#ffffff"/>
+<text x="16.0" y="594.0" font-size="15" font-weight="700" fill="#111111" text-anchor="start">Optiegroepen</text>
+<text x="344.0" y="594.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">+ Groep</text>
+<rect x="16.0" y="606.0" width="328.0" height="72.0" rx="12" fill="#f5f5f5"/>
+<text x="32.0" y="630.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Smaak · kies 1</text>
+<rect x="32.0" y="642.0" width="50.2" height="26.0" rx="13" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="57.1" y="659.0" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">Cola</text>
+<rect x="88.2" y="642.0" width="57.7" height="26.0" rx="13" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="117.0" y="659.0" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">Fanta</text>
+<rect x="151.9" y="642.0" width="65.2" height="26.0" rx="13" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="184.5" y="659.0" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">Sprite</text>
+<rect x="223.1" y="642.0" width="72.8" height="26.0" rx="13" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="259.5" y="659.0" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">+ Optie</text>
+<rect x="0.0" y="696.0" width="360.0" height="64.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="696.0" x2="360.0" y2="696.0" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="16.0" y="706.0" width="328.0" height="44.0" rx="12" fill="#111111"/>
+<text x="180.0" y="733.2" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Opslaan</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Geen event, desktop (gast)</title>
+<rect width="1280" height="800" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1280.0" height="64.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="64.0" x2="1280.0" y2="64.0" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="32.0" y="18.0" width="28.0" height="28.0" rx="8" fill="#111111"/>
+<text x="46.0" y="38.0" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">t</text>
+<text x="68.0" y="39.0" font-size="20" font-weight="700" fill="#111111" text-anchor="start">tapp</text>
+<rect x="136.0" y="16.0" width="60.4" height="32.0" rx="16" fill="#f5f5f5"/>
+<text x="150.0" y="37.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Menu</text>
+<text x="218.4" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Mijn bestellingen</text>
+<circle cx="1232.0" cy="32.0" r="16" fill="#f5f5f5"/>
+<text x="1232.0" y="37.1" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">S</text>
+<text x="1206.0" y="37.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">sanne</text>
+<rect x="1047.2" y="18.0" width="94.2" height="28.0" rx="14" fill="#f5f5f5"/>
+<text x="1059.2" y="37.0" font-size="13" font-weight="500" fill="#666666" text-anchor="start">Geen event</text>
+<circle cx="640.0" cy="300.0" r="44" fill="#f5f5f5"/>
+<g transform="translate(620.0 280.0) scale(1.667)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></g>
+<text x="640.0" y="386.0" font-size="22" font-weight="700" fill="#111111" text-anchor="middle">Er loopt nu geen event</text>
+<text x="640.0" y="414.0" font-size="15" font-weight="400" fill="#666666" text-anchor="middle">Zodra de bar opengaat, kun je hier bestellen.</text>
+<text x="640.0" y="436.0" font-size="15" font-weight="400" fill="#666666" text-anchor="middle">Deze pagina ververst vanzelf.</text>
+<rect x="530.0" y="464.0" width="220.0" height="44.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="640.0" y="491.2" font-size="15" font-weight="600" fill="#111111" text-anchor="middle">Mijn bestellingen</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Mijn bestellingen, desktop</title>
+<rect width="1280" height="800" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1280.0" height="64.0" rx="0" fill="#ffffff"/>
+<line x1="0.0" y1="64.0" x2="1280.0" y2="64.0" stroke="#e5e5e5" stroke-width="1"/>
+<rect x="32.0" y="18.0" width="28.0" height="28.0" rx="8" fill="#111111"/>
+<text x="46.0" y="38.0" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">t</text>
+<text x="68.0" y="39.0" font-size="20" font-weight="700" fill="#111111" text-anchor="start">tapp</text>
+<text x="150.0" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Menu</text>
+<rect x="204.4" y="16.0" width="165.7" height="32.0" rx="16" fill="#f5f5f5"/>
+<text x="218.4" y="37.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Mijn bestellingen</text>
+<circle cx="1232.0" cy="32.0" r="16" fill="#f5f5f5"/>
+<text x="1232.0" y="37.1" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">S</text>
+<text x="1206.0" y="37.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">sanne</text>
+<rect x="999.1" y="18.0" width="142.3" height="28.0" rx="14" fill="#f5f5f5"/>
+<circle cx="1013.1" cy="32.0" r="4" fill="#15803d"/>
+<text x="1023.1" y="37.0" font-size="13" font-weight="500" fill="#666666" text-anchor="start">Verjaardag Sanne</text>
+<rect x="460.0" y="80.0" width="360.0" height="48.0" rx="12" fill="#111111"/>
+<circle cx="486.0" cy="104.0" r="11" fill="#15803d"/>
+<g transform="translate(478.0 96.0) scale(0.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g>
+<text x="506.0" y="109.0" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">Bestelling #14 geplaatst</text>
+<text x="64.0" y="168.0" font-size="32" font-weight="700" fill="#111111" text-anchor="start">Mijn bestellingen</text>
+<text x="64.0" y="192.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Verjaardag Sanne</text>
+<text x="64.0" y="230.0" font-size="13" font-weight="700" fill="#666666" text-anchor="start">Actief</text>
+<rect x="64.0" y="242.0" width="560.0" height="196.0" rx="14" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="80.0" y="274.0" font-size="20" font-weight="700" fill="#111111" text-anchor="start">#14</text>
+<text x="122.8" y="274.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">21:42</text>
+<rect x="555.2" y="257.0" width="52.8" height="22.0" rx="11" fill="#e8f0fe"/>
+<text x="581.6" y="272.5" font-size="12" font-weight="600" fill="#1d4ed8" text-anchor="middle">Nieuw</text>
+<line x1="88.0" y1="304.0" x2="600.0" y2="304.0" stroke="#e5e5e5" stroke-width="3"/>
+<line x1="88.0" y1="304.0" x2="88.0" y2="304.0" stroke="#111111" stroke-width="3"/>
+<circle cx="88.0" cy="304.0" r="8" fill="#111111"/>
+<g transform="translate(82.0 298.0) scale(0.500)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g>
+<text x="88.0" y="330.0" font-size="12" font-weight="600" fill="#111111" text-anchor="start">Nieuw</text>
+<circle cx="344.0" cy="304.0" r="7" fill="#ffffff" stroke="#e5e5e5" stroke-width="2"/>
+<text x="344.0" y="330.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">In bereiding</text>
+<circle cx="600.0" cy="304.0" r="7" fill="#ffffff" stroke="#e5e5e5" stroke-width="2"/>
+<text x="600.0" y="330.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end">Geserveerd</text>
+<line x1="80.0" y1="344.0" x2="608.0" y2="344.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="80.0" y="368.0" font-size="14" font-weight="400" fill="#111111" text-anchor="start">2× Hertog Jan</text>
+<text x="80.0" y="390.0" font-size="14" font-weight="400" fill="#111111" text-anchor="start">1× Frisdrank · Cola, met ijs</text>
+<text x="80.0" y="424.0" font-size="14" font-weight="500" fill="#666666" text-anchor="start">Totaal</text>
+<text x="608.0" y="424.0" font-size="15" font-weight="700" fill="#111111" text-anchor="end">€ 8,50</text>
+<rect x="656.0" y="242.0" width="560.0" height="174.0" rx="14" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="672.0" y="274.0" font-size="20" font-weight="700" fill="#111111" text-anchor="start">#12</text>
+<text x="714.8" y="274.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">21:31</text>
+<rect x="1098.5" y="257.0" width="101.5" height="22.0" rx="11" fill="#fdf1d8"/>
+<text x="1149.2" y="272.5" font-size="12" font-weight="600" fill="#8a4b08" text-anchor="middle">In bereiding</text>
+<line x1="680.0" y1="304.0" x2="1192.0" y2="304.0" stroke="#e5e5e5" stroke-width="3"/>
+<line x1="680.0" y1="304.0" x2="936.0" y2="304.0" stroke="#111111" stroke-width="3"/>
+<circle cx="680.0" cy="304.0" r="8" fill="#111111"/>
+<g transform="translate(674.0 298.0) scale(0.500)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g>
+<text x="680.0" y="330.0" font-size="12" font-weight="400" fill="#111111" text-anchor="start">Nieuw</text>
+<circle cx="936.0" cy="304.0" r="8" fill="#111111"/>
+<g transform="translate(930.0 298.0) scale(0.500)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g>
+<text x="936.0" y="330.0" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">In bereiding</text>
+<circle cx="1192.0" cy="304.0" r="7" fill="#ffffff" stroke="#e5e5e5" stroke-width="2"/>
+<text x="1192.0" y="330.0" font-size="12" font-weight="400" fill="#666666" text-anchor="end">Geserveerd</text>
+<line x1="672.0" y1="344.0" x2="1200.0" y2="344.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="672.0" y="368.0" font-size="14" font-weight="400" fill="#111111" text-anchor="start">2× Bitterballen</text>
+<text x="672.0" y="402.0" font-size="14" font-weight="500" fill="#666666" text-anchor="start">Totaal</text>
+<text x="1200.0" y="402.0" font-size="15" font-weight="700" fill="#111111" text-anchor="end">€ 11,00</text>
+<text x="64.0" y="470.0" font-size="13" font-weight="700" fill="#666666" text-anchor="start">Afgerond</text>
+<rect x="64.0" y="482.0" width="1152.0" height="200.0" rx="14" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+<text x="80.0" y="509.0" font-size="12" font-weight="600" fill="#666666" text-anchor="start">Bestelling</text>
+<text x="240.0" y="509.0" font-size="12" font-weight="600" fill="#666666" text-anchor="start">Tijd</text>
+<text x="380.0" y="509.0" font-size="12" font-weight="600" fill="#666666" text-anchor="start">Inhoud</text>
+<text x="872.0" y="509.0" font-size="12" font-weight="600" fill="#666666" text-anchor="start">Status</text>
+<text x="1200.0" y="509.0" font-size="12" font-weight="600" fill="#666666" text-anchor="end">Totaal</text>
+<line x1="64.0" y1="526.0" x2="1216.0" y2="526.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="80.0" y="557.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">#9</text>
+<text x="240.0" y="557.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">20:58</text>
+<text x="380.0" y="557.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">1× Huiswijn · rood</text>
+<rect x="872.0" y="541.0" width="87.6" height="22.0" rx="11" fill="#f0f0f0"/>
+<text x="915.8" y="556.5" font-size="12" font-weight="600" fill="#525252" text-anchor="middle">Geserveerd</text>
+<text x="1200.0" y="557.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">€ 4,00</text>
+<line x1="64.0" y1="578.0" x2="1216.0" y2="578.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="80.0" y="609.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">#7</text>
+<text x="240.0" y="609.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">20:31</text>
+<text x="380.0" y="609.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">1× Nacho's</text>
+<rect x="872.0" y="593.0" width="94.6" height="22.0" rx="11" fill="#fdecea"/>
+<text x="919.3" y="608.5" font-size="12" font-weight="600" fill="#b42318" text-anchor="middle">Geannuleerd</text>
+<text x="1200.0" y="609.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">€ 6,00</text>
+<line x1="64.0" y1="630.0" x2="1216.0" y2="630.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="80.0" y="661.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">#4</text>
+<text x="240.0" y="661.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">19:52</text>
+<text x="380.0" y="661.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">2× Spa rood</text>
+<rect x="872.0" y="645.0" width="87.6" height="22.0" rx="11" fill="#f0f0f0"/>
+<text x="915.8" y="660.5" font-size="12" font-weight="600" fill="#525252" text-anchor="middle">Geserveerd</text>
+<text x="1200.0" y="661.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">€ 4,00</text>
+</svg>

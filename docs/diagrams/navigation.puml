@@ -3,26 +3,37 @@ title Navigatie per rol
 start
 :Inloggen;
 if (Rol?) then (gast)
-  repeat
-    :Menu;
-    if (Product met opties?) then (ja)
-      :Opties kiezen;
-    endif
-    :Toevoegen aan winkelwagen;
-  repeat while (Nog iets toevoegen?) is (ja) not (Bestellen)
+  if (Loopt er een event?) then (ja)
+    repeat
+      :Menu;
+      if (Product met opties?) then (ja)
+        :Opties kiezen;
+      endif
+      :Toevoegen aan winkelwagen;
+    repeat while (Nog iets toevoegen?) is (ja) not (Bestellen)
+    :Melding "Bestelling geplaatst";
+  else (nee)
+    :Wachtscherm "Geen event";
+  endif
   :Mijn bestellingen;
 else (medewerker of beheerder)
-  :Bestellingen van het event;
+  :Bestellingenbord;
   split
+    :Bestellingdetail;
     :Status wijzigen;
   split again
-    :Menu (namens gast bestellen);
+    :Bestellen namens gast;
+    :Gast kiezen;
+    :Menu;
   split again
-    -[#c2410c,dashed]->
-    :Producten / Voorraad /\nEvents / Gebruikers;
+    :Voorraad;
+    note right: medewerker: alleen lezen
+  split again
+    -[#65a30d,dashed]->
+    :Meer: Producten /\nEvents / Gebruikers;
     note right: alleen beheerder
   end split
 endif
-:Uitloggen;
+:Account en uitloggen;
 stop
 @enduml
