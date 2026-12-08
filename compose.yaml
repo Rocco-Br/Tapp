@@ -1,0 +1,39 @@
+name: tapp
+
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: tapp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tapp}
+      POSTGRES_DB: tapp
+    volumes:
+      - db:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tapp"]
+      interval: 2s
+      retries: 15
+
+  api:
+    build: api
+    environment:
+      ConnectionStrings__Default: Host=db;Database=tapp;Username=tapp;Password=${POSTGRES_PASSWORD:-tapp}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: web
+    environment:
+      API_URL: http://api:8080
+      ORIGIN: ${ORIGIN:-http://localhost:8080}
+    ports:
+      - "8080:3000"
+    depends_on:
+      - api
+
+volumes:
+  db:
