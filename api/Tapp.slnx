@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="Tapp.Api.Tests/Tapp.Api.Tests.csproj" />
-  <Project Path="Tapp.Api/Tapp.Api.csproj" />
-</Solution>
