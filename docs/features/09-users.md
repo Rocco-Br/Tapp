@@ -30,14 +30,14 @@ States: loading, search without results, saving, the errors above.
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 9a | `HasOrders` in `UserDto`, so the list knows when delete is not possible, plus test | API |
-| 9b | `POST /api/users/{id}/password` (admin sets a new password), not for yourself, plus tests | API |
-| 9c | List with search | Frontend |
-| 9d | Create and edit (role, 18+), own account read-only | Frontend |
-| 9e | Delete with confirmation and the explanation for users with orders | Frontend |
-| 9f | Set a new password | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 9a | `HasOrders` in `UserDto`, so the list knows when delete is not possible, plus test | API | Should |
+| 9b | `POST /api/users/{id}/password` (admin sets a new password), not for yourself, plus tests | API | Should |
+| 9c | List with search | Frontend | Must |
+| 9d | Create and edit (role, 18+), own account read-only | Frontend | Must |
+| 9e | Delete with confirmation and the explanation for users with orders | Frontend | Should |
+| 9f | Set a new password | Frontend | Should |
 
 ## Missing in the API
 

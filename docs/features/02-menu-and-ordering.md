@@ -45,13 +45,13 @@ States: menu loading, empty menu ("Er staat nog niets op het menu"), empty cart 
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 2a | Show the menu: category buttons, headings, product rows, 18+ label and "Alleen 18+" | Frontend |
-| 2b | Cart store (per user in `localStorage`), + and stepper in the menu, cart bar | Frontend |
-| 2c | Open the cart (sheet on mobile, column on desktop): quantities, remove line, total, counter "x van max. 10" | Frontend |
-| 2d | Options dialog: one choice per group, quantity, add | Frontend |
-| 2e | Place the order: send, loading state, all error messages, waiting screen when no event, go to My orders | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 2a | Show the menu: category buttons, headings, product rows, 18+ label and "Alleen 18+" | Frontend | Must |
+| 2b | Cart store (per user in `localStorage`), + and stepper in the menu, cart bar | Frontend | Must |
+| 2c | Open the cart (sheet on mobile, column on desktop): quantities, remove line, total, counter "x van max. 10" | Frontend | Must |
+| 2d | Options dialog: one choice per group, quantity, add | Frontend | Should |
+| 2e | Place the order: send, loading state, all error messages, waiting screen when no event, go to My orders | Frontend | Must |
 
 ## Missing in the API
 

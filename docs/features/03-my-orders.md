@@ -29,11 +29,11 @@ States: loading, empty ("Nog niets besteld. Kies iets uit het menu." with button
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 3a | Dates as UTC with `Z` in all API responses (EF value converter or `DateTimeKind.Utc` on read), plus test | API |
-| 3b | List with active and finished orders, progress bar, confirmation message, empty state | Frontend |
-| 3c | Refresh every 10 s while the page is visible (`visibilitychange`) | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 3a | Dates as UTC with `Z` in all API responses (EF value converter or `DateTimeKind.Utc` on read), plus test | API | Must |
+| 3b | List with active and finished orders, progress bar, confirmation message, empty state | Frontend | Must |
+| 3c | Refresh every 10 s while the page is visible (`visibilitychange`) | Frontend | Should |
 
 ## Missing in the API
 

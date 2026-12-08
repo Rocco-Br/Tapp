@@ -32,13 +32,13 @@ States: loading, empty ("Nog geen producten." with a Nieuw button), saving, uplo
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 7a | Product list per category with labels | Frontend |
-| 7b | Form with the plain fields: add, edit, delete | Frontend |
-| 7c | Upload and replace the picture | Frontend |
-| 7d | Product stock usage | Frontend |
-| 7e | Option groups and options with their own stock usage | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 7a | Product list per category with labels | Frontend | Must |
+| 7b | Form with the plain fields: add, edit, delete | Frontend | Must |
+| 7c | Upload and replace the picture | Frontend | Could |
+| 7d | Product stock usage | Frontend | Must |
+| 7e | Option groups and options with their own stock usage | Frontend | Should |
 
 ## Missing in the API
 
