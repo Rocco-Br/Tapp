@@ -6,7 +6,7 @@ Legend: **MVP** = first release, **Later** = planned, not built yet.
 
 Tapp is an ordering app for home parties and small restaurants. Guests order food and drinks from their phone, and staff see orders arrive live.
 
-- Web app and installable PWA (same codebase). UI is clean and simple.
+- Web app and installable PWA (same codebase). UI is clean and simple: white, black text and buttons, thin grey lines, colour only for status. Light by default, dark as a choice under Account.
 - Scale: home use, max ~50 guests per event (usually ~25).
 - Language: Dutch first, English later.
 - No payments now. Orders store the price at order time so a tab/payment system can be added later without rewriting history.
@@ -23,6 +23,7 @@ Tapp is an ordering app for home parties and small restaurants. Guests order foo
 - Guests are created by an admin with a username and password. **MVP**
 - Each guest is flagged 18+ or not. The admin can set it at creation. **MVP**
 - A non-18+ guest can request 18+ access. The admin approves or denies. **MVP**
+- Users change their own password; the admin can set a new password for a user. **MVP**
 - QR code or magic-link login for guests. **Later**
 
 ## 3. Catalog
@@ -39,7 +40,7 @@ Tapp is an ordering app for home parties and small restaurants. Guests order foo
 - Stock items have a name, unit (bottle, ml, piece) and quantity. **MVP**
 - Rough tracking: ordering a product deducts the default amount for each linked ingredient. A plain item (for example a cola bottle) deducts itself. **MVP**
 - Manual stock correction (restock, waste, breakage) with a log entry. **MVP**
-- Low-stock indicator. **MVP**
+- Low-stock indicator with a threshold per stock item (default 5). **MVP**
 - Out-of-stock products are shown as unavailable or hidden. **Later**
 
 ## 5. Events
@@ -55,8 +56,7 @@ Tapp is an ordering app for home parties and small restaurants. Guests order foo
 - Staff (admin or employee) can place an order on a guest's behalf. **MVP**
 - Guests see their own order history and status for the event. **MVP**
 - Order status: new, preparing, served, cancelled. **MVP**
-- Kitchen/bar split: each product has a station. An event setting shows split queues or one combined queue. **MVP**
-- Live updates, so new orders and status changes appear without refreshing. **MVP**
+- Live updates (Server-Sent Events), so new orders and status changes appear without refreshing. Optional sound on the order board. **MVP**
 - Spam prevention: rate limit on placing orders and a maximum cart size, so 20 beers cannot be ordered in one second. No per-guest quantity limits. **MVP**
 
 ## 7. Admin panel and stats
@@ -66,7 +66,26 @@ Tapp is an ordering app for home parties and small restaurants. Guests order foo
 - Approve or deny 18+ requests. **MVP**
 - Stats per event: top products, per-guest totals, stock usage. **MVP**
 
-## 8. Later / backlog
+## 8. Feature breakdown
+
+Each feature is worked out in [`features/`](features/), with acceptance criteria, screens, rules, missing API parts and small build steps (one step per PR).
+
+| # | Feature |
+|---|---|
+| 01 | [App basis, login and account](features/01-app-basis-inloggen-account.md) |
+| 02 | [Menu and ordering (guest)](features/02-menu-en-bestellen.md) |
+| 03 | [My orders](features/03-mijn-bestellingen.md) |
+| 04 | [Order board and detail](features/04-bestellingenbord.md) |
+| 05 | [Ordering on behalf of a guest](features/05-bestellen-namens-gast.md) |
+| 06 | [Stock](features/06-voorraad.md) |
+| 07 | [Products](features/07-producten.md) |
+| 08 | [Events](features/08-events.md) |
+| 09 | [Users](features/09-gebruikers.md) |
+| 10 | [18+ requests](features/10-18plus-aanvragen.md) |
+| 11 | [Stats per event](features/11-statistieken.md) |
+| 12 | [Live updates](features/12-live-updates.md) |
+
+## 9. Later / backlog
 
 | Idea | Notes |
 |---|---|
@@ -81,3 +100,5 @@ Tapp is an ordering app for home parties and small restaurants. Guests order foo
 | Venues | Multiple venues, each with own data |
 | English | Dutch first; English translation later |
 | Order cancel/undo by guest | Short time window |
+| Kitchen/bar split | Station per product, split or combined queue per event |
+| Previous events in guest history | Guests only see the running event for now |

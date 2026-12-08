@@ -238,7 +238,7 @@ Per scherm staat de informatie in de volgorde waarin ze op het scherm staat, van
 | Winkelwagen | Gast, medewerker | Regels met opties, prijs en aantal, totaal, teller "x van max. 10 stuks" | Aantal wijzigen, regel verwijderen, bestellen |
 | Opties kiezen | Gast, medewerker | Foto, naam, prijs, beschrijving, per optiegroep de keuzes, aantal | Optie kiezen, aantal wijzigen, toevoegen |
 | Mijn bestellingen | Gast | Bevestiging na bestellen, actieve bestellingen met voortgang, afgeronde bestellingen | (alleen lezen) |
-| Account | Iedereen | Gebruikersnaam, rol, 18+, weergave (systeem, licht, donker) | Weergave kiezen, uitloggen |
+| Account | Iedereen | Gebruikersnaam, rol, 18+, weergave (licht, donker) | Weergave kiezen, uitloggen |
 | Geen event | Gast | Uitleg dat er nu geen event loopt | Naar mijn bestellingen |
 | Bestellingenbord | Medewerker | Event, per status (Nieuw, In bereiding, Geserveerd) de bestellingen met nummer, gast en wachttijd | Bestelling openen, bestellen namens gast |
 | Bestellingdetail | Medewerker | Nummer, status, gast, tijd, wie de bestelling plaatste, regels met opties en prijs, totaal | Volgende status, annuleren |
@@ -262,7 +262,7 @@ De navigatie hangt af van de rol en van de schermbreedte. Na inloggen komt een g
 | Beheerder | Bestellingen, Bestellen, Voorraad, Meer | Bestellingen, Bestellen, Voorraad, Producten, Events, Gebruikers |
 
 - **Tabbalk op mobiel.** Een tabbalk ligt onder de duim en laat altijd zien waar je bent. De beheerder heeft te veel onderdelen voor één balk, dus de minder gebruikte onderdelen (producten, events, gebruikers) staan onder *Meer*.
-- **Actieve plek.** Het actieve onderdeel heeft een limoenkleurig vlak achter het pictogram (mobiel) of de tekst (desktop).
+- **Actieve plek.** Het actieve onderdeel heeft een lichtgrijs vlak achter het pictogram (mobiel) of de tekst (desktop).
 - **Onderliggende schermen** zoals het bestellingdetail en het productformulier openen op mobiel als eigen pagina met een terugknop linksboven en zonder tabbalk. Op desktop openen ze naast de lijst, zodat de lijst in beeld blijft.
 - **Event in beeld.** Op desktop staat rechtsboven altijd welk event loopt (of "Geen event").
 
@@ -287,49 +287,47 @@ Bron: [`diagrams/navigation.puml`](diagrams/navigation.puml)
 
 ### 5.4 Kleurenschema
 
-Strak en modern, met kassasystemen zoals Square en apps zoals Linear als voorbeeld: neutraal groengrijs met één opvallende accentkleur, limoen. Limoen is fris en past bij een bar, en valt op zonder schreeuwerig te zijn. Er is een lichte en een donkere modus. De app volgt standaard de instelling van het apparaat (`prefers-color-scheme`), en onder Account of Meer kan de gebruiker hem vastzetten op licht of donker. Die keuze wordt in de browser bewaard.
+Wit, zwart en veel witruimte: een wit vlak, zwarte tekst en knoppen, en dunne grijze lijnen. Kleur komt alleen voor bij een status, zodat de aandacht daar vanzelf heen gaat. Licht is de standaard. Onder Account (of Meer) kan de gebruiker kiezen voor donker; die keuze wordt in de browser bewaard.
 
 | Rol | CSS-variabele | Licht | Donker | Gebruik |
 |---|---|---|---|---|
-| Achtergrond | `--color-bg` | `#f6f7f4` | `#0d0f0b` | Pagina-achtergrond |
-| Vlak | `--color-surface` | `#ffffff` | `#171a14` | Kaarten, balken, formulieren |
-| Verdiept vlak | `--color-sunken` | `#eef0ea` | `#20241c` | Bordkolommen, gesegmenteerde knoppen, alleen-lezen velden |
-| Tekst | `--color-text` | `#151a12` | `#eef2e8` | Gewone tekst |
-| Gedempte tekst | `--color-muted` | `#5f6758` | `#959e8d` | Beschrijvingen, labels, tijden |
-| Rand | `--color-border` | `#dfe3d8` | `#2c3226` | Randen en scheidingslijnen |
-| Primair | `--color-primary` | `#151a12` | `#bef264` | Hoofdknoppen, actieve categorie, winkelwagenbalk |
-| Tekst op primair | `--color-on-primary` | `#ffffff` | `#0d0f0b` | Tekst en pictogrammen op primair |
-| Limoen | `--color-lime` | `#bef264` | `#bef264` | Logo, teller in de winkelwagenbalk, nieuw-stip |
-| Accent vlak | `--color-accent-bg` | `#ecf7d4` | `#2a3a12` | Actieve navigatie, gekozen optie, status *Nieuw* |
-| Accent tekst | `--color-accent-text` | `#3f6212` | `#c9f27e` | Tekst op accent vlak, voortgangsbalk, links |
+| Achtergrond | `--color-bg` | `#ffffff` | `#0a0a0a` | Pagina-achtergrond |
+| Vlak | `--color-surface` | `#ffffff` | `#141414` | Kaarten, balken, formulieren |
+| Verdiept vlak | `--color-sunken` | `#f5f5f5` | `#1c1c1c` | Bordkolommen, gesegmenteerde knoppen, alleen-lezen velden |
+| Tekst | `--color-text` | `#111111` | `#f5f5f5` | Gewone tekst, logo |
+| Gedempte tekst | `--color-muted` | `#666666` | `#a3a3a3` | Beschrijvingen, labels, tijden |
+| Rand | `--color-border` | `#e5e5e5` | `#2a2a2a` | Randen en scheidingslijnen |
+| Primair | `--color-primary` | `#111111` | `#f5f5f5` | Hoofdknoppen, actieve categorie, winkelwagenbalk |
+| Tekst op primair | `--color-on-primary` | `#ffffff` | `#0a0a0a` | Tekst en pictogrammen op primair |
+| Actief vlak | `--color-accent-bg` | `#f5f5f5` | `#262626` | Actieve navigatie, gekozen optie, gekozen rij |
+| Nieuw | `--color-new-bg` / `--color-new-text` | `#e8f0fe` / `#1d4ed8` | `#172554` / `#93c5fd` | Status *Nieuw* |
 | Waarschuwing | `--color-warn-bg` / `--color-warn-text` | `#fdf1d8` / `#8a4b08` | `#3a2a0a` / `#fbbf24` | Status *In bereiding*, lange wachttijd, "Onder 18" |
 | Fout | `--color-danger-bg` / `--color-danger` | `#fdecea` / `#b42318` | `#3a1414` / `#f87171` | Foutmeldingen, *Geannuleerd*, "Bijna op", verwijderen |
-| Neutraal | `--color-neutral-bg` / `--color-neutral-text` | `#eef0ea` / `#4b5345` | `#262b21` / `#b5bdae` | Status *Geserveerd*, labels zoals 18+ |
-
-**Limoen als tekst alleen in donker.** Op wit heeft limoen een contrast van ongeveer 1,3 : 1, dus in de lichte modus is limoen alleen een vlak (logo, teller) en nooit de kleur van tekst. Knoppen zijn daar bijna zwart. In de donkere modus draait het om: de knoppen zijn limoen met donkere tekst.
+| Goed | `--color-ok` | `#15803d` | `#4ade80` | Stip bij lopend event en nieuwe bestelling, vinkje in meldingen |
+| Neutraal | `--color-neutral-bg` / `--color-neutral-text` | `#f0f0f0` / `#525252` | `#262626` / `#b5b5b5` | Status *Geserveerd*, labels zoals 18+ |
 
 **Contrast.** Alle tekstcombinaties halen WCAG 2.1 AA (≥ 4,5 : 1):
 
 | Combinatie | Licht | Donker |
 |---|---|---|
-| Tekst op achtergrond | 16,4 : 1 | 17,0 : 1 |
-| Gedempte tekst op achtergrond | 5,5 : 1 | 6,9 : 1 |
-| Tekst op primaire knop | 17,7 : 1 | 14,7 : 1 |
-| Accent tekst op accent vlak | 6,3 : 1 | 9,6 : 1 |
+| Tekst op achtergrond | 18,9 : 1 | 18,2 : 1 |
+| Gedempte tekst op achtergrond | 5,7 : 1 | 7,8 : 1 |
+| Tekst op primaire knop | 18,9 : 1 | 18,2 : 1 |
+| Nieuw | 5,8 : 1 | 8,1 : 1 |
 | Waarschuwing | 6,1 : 1 | 8,3 : 1 |
 | Fout op foutvlak | 5,7 : 1 | 5,9 : 1 |
-| Neutraal label | 7,0 : 1 | 7,5 : 1 |
+| Neutraal label | 6,9 : 1 | 7,4 : 1 |
 
 **Status altijd met tekst.** Een status heeft een eigen kleur, maar staat er ook altijd als woord bij. Zo werkt het ook voor kleurenblinde gebruikers:
 
 | Status | Kleur | Waarom |
 |---|---|---|
-| Nieuw | Accent (limoen) | Vraagt aandacht van de bar |
+| Nieuw | Blauw | Vraagt aandacht van de bar |
 | In bereiding | Waarschuwing (amber) | Is bezig, nog niet klaar |
 | Geserveerd | Neutraal (grijs) | Afgerond, geen actie meer |
 | Geannuleerd | Fout (rood) | Gaat niet door |
 
-De variabelen komen in [web/src/app.css](../web/src/app.css), zodat het schema op één plek te wijzigen is. De donkere waarden staan daar onder `@media (prefers-color-scheme: dark)` en onder `[data-theme="dark"]` voor de handmatige keuze. Op dit moment staat in `app.css` nog het eerste schema. Dat wordt vervangen zodra de frontend gebouwd wordt.
+De variabelen komen in [web/src/app.css](../web/src/app.css), zodat het schema op één plek te wijzigen is. De donkere waarden staan onder `[data-theme="dark"]`. Op dit moment staat in `app.css` nog het eerste schema. Dat wordt vervangen zodra de frontend gebouwd wordt.
 
 ### 5.5 Lettertypes en -groottes
 
@@ -364,7 +362,7 @@ De SVG's worden gemaakt met [`wireframes/genereer.py`](wireframes/genereer.py). 
 |---|---|
 | <img src="wireframes/01-inloggen-mobiel.svg" width="220" alt="Inloggen, mobiel"> | <img src="wireframes/01-inloggen-desktop.svg" width="560" alt="Inloggen, desktop"> |
 
-Mobiel toont de foutmelding na een verkeerd wachtwoord: een melding bovenaan en een rode rand met het aantal pogingen bij het veld. Op desktop staat links een donker vlak met de naam en de belofte van de app.
+Mobiel toont de foutmelding na een verkeerd wachtwoord: een melding bovenaan en een rode rand om het veld. Op desktop staat hetzelfde formulier gecentreerd op een wit vlak, zonder slogan of afbeelding.
 
 #### Menu en winkelwagen (gast)
 
@@ -381,7 +379,7 @@ Alle categorieën staan onder elkaar met een kop. De categorieknoppen blijven bo
 |---|---|
 | <img src="wireframes/04-opties-mobiel.svg" width="220" alt="Opties, mobiel"> | <img src="wireframes/04-opties-desktop.svg" width="560" alt="Opties, desktop"> |
 
-Per optiegroep staat "Kies 1", en elke optie is een grote tegel. De gekozen tegel heeft een vinkje, een accentrand en een accentvlak. De knop onderaan toont direct het bedrag. Opties hebben geen meerprijs, want het datamodel kent die niet.
+Per optiegroep staat "Kies 1", en elke optie is een grote tegel. De gekozen tegel heeft een vinkje, een zwarte rand en een grijs vlak. De knop onderaan toont direct het bedrag. Opties hebben geen meerprijs, want het datamodel kent die niet.
 
 #### Mijn bestellingen
 
@@ -397,7 +395,7 @@ Na het bestellen komt de gast hier, met bovenaan de melding "Bestelling #14 gepl
 |---|---|
 | <img src="wireframes/06-account-mobiel.svg" width="220" alt="Account, mobiel"> | <img src="wireframes/06-account-desktop.svg" width="560" alt="Account, desktop"> |
 
-Hier kiest de gebruiker tussen systeem, licht en donker, en logt uit. Op desktop opent dit scherm via de avatar rechtsboven.
+Hier kiest de gebruiker tussen licht en donker, en logt uit. Op desktop opent dit scherm via de avatar rechtsboven.
 
 #### Geen event
 
@@ -484,7 +482,7 @@ Een melding zegt wat er aan de hand is en wat de gebruiker kan doen, in gewone t
 
 | Situatie | Waar | Melding |
 |---|---|---|
-| Verkeerd wachtwoord | Inloggen, bovenaan en bij het veld | "Gebruikersnaam of wachtwoord klopt niet. Probeer het opnieuw." met het aantal pogingen dat over is |
+| Verkeerd wachtwoord | Inloggen, bovenaan en bij het veld | "Gebruikersnaam of wachtwoord klopt niet. Probeer het opnieuw." |
 | Te vaak fout ingelogd | Inloggen | "Te veel pogingen. Probeer het over een paar minuten opnieuw." |
 | Sessie verlopen | Elk scherm → inloggen | "Je bent uitgelogd. Log opnieuw in." De winkelwagen blijft bewaard. |
 | Geen event | Menu wordt wachtscherm | "Er loopt nu geen event" |
@@ -817,7 +815,7 @@ Dit overzicht koppelt de controllers aan de usecases en rollen.
 | A-01 | Bouw eerst de schermen voor UC-01 t/m UC-06 (gast en medewerker) en pas daarna de beheerschermen | Daarmee is een feest al te draaien; de beheerder kan in het begin de API gebruiken | Hoog |
 | A-02 | Valideer iedere pagina met de W3C-validator door de **gerenderde** HTML te plakken (rechtermuisklik, "Inspecteren", `<html>` kopiëren) | SvelteKit bouwt de pagina in de browser op; de validator ziet via een URL alleen het lege skelet | Hoog |
 | A-03 | Zet een reverse proxy met HTTPS vóór de container zodra de app buiten het eigen wifi-netwerk bereikbaar is | Wachtwoorden en de sessiecookie gaan nu onversleuteld over HTTP | Hoog (bij hosting) |
-| A-04 | Voeg live updates toe met SignalR (FE-15) | Medewerkers hoeven dan niet te verversen; dit zit al in ASP.NET Core | Middel |
+| A-04 | Voeg live updates toe met Server-Sent Events (FE-15) | Medewerkers hoeven dan niet te verversen; zit in ASP.NET Core 10 en vraagt geen extra pakket in de frontend | Middel |
 | A-05 | Bouw de 18+-aanvraag (FE-17) en een lage-voorraadmelding (FE-16) | Staan als MVP in de featurelijst, maar zijn niet nodig voor de kern | Middel |
 | A-06 | Leg de maximale lengtes uit 6.4 vast met `HasMaxLength` in het EF-model en controleer ze in de endpoints | SQLite controleert geen lengte; nu kan een extreem lange naam de lay-out breken | Middel |
 | A-07 | Maak een dagelijkse back-up van het volume `/data` | Eén bestand bevat alle gegevens | Middel |

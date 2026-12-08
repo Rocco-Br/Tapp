@@ -6,18 +6,20 @@ from xml.sax.saxutils import escape
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 LIGHT = dict(
-    bg='#f6f7f4', surface='#ffffff', sunken='#eef0ea', text='#151a12', muted='#5f6758',
-    border='#dfe3d8', primary='#151a12', on_primary='#ffffff', lime='#bef264',
-    accent_bg='#ecf7d4', accent_text='#3f6212', warn_bg='#fdf1d8', warn_text='#8a4b08',
-    danger='#b42318', danger_bg='#fdecea', neutral_bg='#eef0ea', neutral_text='#4b5345',
-    ph='#e7eae1', toast_bg='#151a12', toast_text='#ffffff', scrim='#0d0f0b',
+    bg='#ffffff', surface='#ffffff', sunken='#f5f5f5', text='#111111', muted='#666666',
+    border='#e5e5e5', primary='#111111', on_primary='#ffffff', brand='#111111',
+    accent_bg='#f5f5f5', accent_text='#111111', new_bg='#e8f0fe', new_text='#1d4ed8',
+    warn_bg='#fdf1d8', warn_text='#8a4b08', ok='#15803d',
+    danger='#b42318', danger_bg='#fdecea', neutral_bg='#f0f0f0', neutral_text='#525252',
+    ph='#f0f0f0', toast_bg='#111111', toast_text='#ffffff', scrim='#000000',
 )
 DARK = dict(
-    bg='#0d0f0b', surface='#171a14', sunken='#20241c', text='#eef2e8', muted='#959e8d',
-    border='#2c3226', primary='#bef264', on_primary='#0d0f0b', lime='#bef264',
-    accent_bg='#2a3a12', accent_text='#c9f27e', warn_bg='#3a2a0a', warn_text='#fbbf24',
-    danger='#f87171', danger_bg='#3a1414', neutral_bg='#262b21', neutral_text='#b5bdae',
-    ph='#262b21', toast_bg='#eef2e8', toast_text='#0d0f0b', scrim='#000000',
+    bg='#0a0a0a', surface='#141414', sunken='#1c1c1c', text='#f5f5f5', muted='#a3a3a3',
+    border='#2a2a2a', primary='#f5f5f5', on_primary='#0a0a0a', brand='#f5f5f5',
+    accent_bg='#262626', accent_text='#f5f5f5', new_bg='#172554', new_text='#93c5fd',
+    warn_bg='#3a2a0a', warn_text='#fbbf24', ok='#4ade80',
+    danger='#f87171', danger_bg='#3a1414', neutral_bg='#262626', neutral_text='#b5b5b5',
+    ph='#262626', toast_bg='#f5f5f5', toast_text='#0a0a0a', scrim='#000000',
 )
 
 # Lijnpictogrammen op een raster van 24 x 24.
@@ -109,11 +111,11 @@ class S:
 
 def logo(s, x, y, big=False):
     if big:
-        s.rect(x - 36, y, 72, 72, s['lime'], rx=20)
-        s.text(x, y + 50, 't', 44, 800, '#0d0f0b', 'middle')
+        s.rect(x - 36, y, 72, 72, s['brand'], rx=20)
+        s.text(x, y + 50, 't', 44, 800, s['on_primary'], 'middle')
         return
-    s.rect(x, y, 28, 28, s['lime'], rx=8)
-    s.text(x + 14, y + 20, 't', 18, 800, '#0d0f0b', 'middle')
+    s.rect(x, y, 28, 28, s['brand'], rx=8)
+    s.text(x + 14, y + 20, 't', 18, 800, s['on_primary'], 'middle')
     s.text(x + 36, y + 21, 'tapp', 20, 700)
 
 
@@ -174,7 +176,7 @@ def topnav(s, links, active, initial='S', name='sanne', event='Verjaardag Sanne'
     if event:
         w = tw(event, 13) + 30
         s.rect(ex - w, 18, w, 28, s['sunken'], rx=14)
-        s.circle(ex - w + 14, 32, 4, s['lime'] if s.th is DARK else '#65a30d')
+        s.circle(ex - w + 14, 32, 4, s['ok'])
         s.text(ex - w + 24, 37, event, 13, 500, s['muted'])
     else:
         w = tw('Geen event', 13) + 24
@@ -188,7 +190,7 @@ def button(s, x, y, w, label, kind='primary', h=44, icon=None, size=15):
         'secondary': (s['surface'], s['text'], s['border']),
         'danger': (s['surface'], s['danger'], s['danger']),
         'ghost': ('none', s['text'], None),
-        'lime': (s['lime'], '#0d0f0b', None),
+        'inverse': (s['on_primary'], s['primary'], None),
     }[kind]
     s.rect(x, y, w, h, fill, rx=12, stroke=stroke)
     tx = x + w / 2
@@ -211,7 +213,7 @@ def chip(s, x, y, label, active=False):
     return w
 
 
-PILL = {'new': ('accent_bg', 'accent_text'), 'prep': ('warn_bg', 'warn_text'),
+PILL = {'new': ('new_bg', 'new_text'), 'prep': ('warn_bg', 'warn_text'),
         'served': ('neutral_bg', 'neutral_text'), 'cancel': ('danger_bg', 'danger'),
         'neutral': ('neutral_bg', 'neutral_text'), 'low': ('danger_bg', 'danger')}
 STATUS = {'Nieuw': 'new', 'In bereiding': 'prep', 'Geserveerd': 'served', 'Geannuleerd': 'cancel'}
@@ -296,8 +298,8 @@ def segmented(s, x, y, w, items, active, h=44, size=14):
 
 def toast(s, x, y, w, msg):
     s.rect(x, y, w, 48, s['toast_bg'], rx=12)
-    s.circle(x + 26, y + 24, 11, s['lime'])
-    s.icon('check', x + 18, y + 16, 16, '#0d0f0b')
+    s.circle(x + 26, y + 24, 11, s['ok'])
+    s.icon('check', x + 18, y + 16, 16, s['toast_bg'])
     s.text(x + 46, y + 29, msg, 14, 600, s['toast_text'])
 
 
@@ -430,8 +432,8 @@ def menu_mobile(s, adult=True, cart=True):
     if cart:
         bar_y = s.h - 64 - 68
         s.rect(12, bar_y, 336, 56, s['primary'], rx=16)
-        s.circle(42, bar_y + 28, 14, s['lime'] if s.th is LIGHT else '#0d0f0b')
-        s.text(42, bar_y + 33, '3' if adult else '1', 14, 700, '#0d0f0b' if s.th is LIGHT else s['lime'], 'middle')
+        s.circle(42, bar_y + 28, 14, s['on_primary'])
+        s.text(42, bar_y + 33, '3' if adult else '1', 14, 700, s['primary'], 'middle')
         s.text(66, bar_y + 33, 'Bekijk winkelwagen', 15, 600, s['on_primary'])
         s.text(332, bar_y + 33, '€ 8,50' if adult else '€ 2,00', 15, 700, s['on_primary'], 'end')
     tabbar(s, GUEST_TABS, 'Menu')
@@ -649,7 +651,7 @@ def account_body(s, x, y, w):
         s.text(x + w - 16, ry + 30, v, 14, 600, anchor='end')
     y += 228
     section(s, x, y, 'Weergave')
-    segmented(s, x, y + 12, w, ['Systeem', 'Licht', 'Donker'], 'Systeem')
+    segmented(s, x, y + 12, w, ['Licht', 'Donker'], 'Licht')
     s.text(x, y + 80, 'Volgt nu de instelling van je apparaat.', 13, 400, s['muted'])
     button(s, x, y + 108, w, 'Uitloggen', 'danger', icon='logout')
 
@@ -699,24 +701,18 @@ def gen_login():
     s.text(180, 262, 'Log in om te bestellen', 15, 400, s['muted'], 'middle')
     banner(s, 24, 296, 312, ['Gebruikersnaam of wachtwoord', 'klopt niet. Probeer het opnieuw.'])
     field(s, 24, 400, 312, 'Gebruikersnaam', 'sanne')
-    field(s, 24, 484, 312, 'Wachtwoord', '••••••••', error='Nog 3 pogingen', right_icon='eye')
+    field(s, 24, 484, 312, 'Wachtwoord', '••••••••', error='Controleer je wachtwoord', right_icon='eye')
     button(s, 24, 590, 312, 'Inloggen', h=52)
     s.text(180, 684, 'Geen account? Vraag het aan de gastheer.', 13, 400, s['muted'], 'middle')
     s.save()
     s = S('01-inloggen-desktop', 1280, 800, LIGHT, 'Inloggen, desktop')
-    s.rect(0, 0, 560, 800, '#151a12')
-    s.rect(64, 64, 40, 40, LIGHT['lime'], rx=12)
-    s.text(84, 92, 't', 26, 800, '#0d0f0b', 'middle')
-    s.text(116, 93, 'tapp', 26, 700, '#ffffff')
-    s.text(64, 560, 'Bestellen zonder', 44, 700, '#ffffff')
-    s.text(64, 614, 'rondlopen.', 44, 700, LIGHT['lime'])
-    s.text(64, 660, 'Gasten bestellen zelf, de bar ziet het direct.', 16, 400, '#b5bdae')
-    s.text(720, 260, 'Inloggen', 32, 700)
-    s.text(720, 290, 'Met de gegevens van de gastheer.', 15, 400, s['muted'])
-    field(s, 720, 340, 400, 'Gebruikersnaam', 'sanne')
-    field(s, 720, 424, 400, 'Wachtwoord', '••••••••', right_icon='eye')
-    button(s, 720, 508, 400, 'Inloggen', h=52)
-    s.text(720, 600, 'Na 5 foute pogingen wacht je even voordat je opnieuw kunt.', 13, 400, s['muted'])
+    logo(s, 640, 140, big=True)
+    s.text(640, 280, 'Inloggen', 32, 700, anchor='middle')
+    s.text(640, 310, 'Met de gegevens van de gastheer.', 15, 400, s['muted'], 'middle')
+    field(s, 440, 350, 400, 'Gebruikersnaam', 'sanne')
+    field(s, 440, 434, 400, 'Wachtwoord', '••••••••', right_icon='eye')
+    button(s, 440, 518, 400, 'Inloggen', h=52)
+    s.text(640, 610, 'Na 5 foute pogingen wacht je even voordat je opnieuw kunt.', 13, 400, s['muted'], 'middle')
     s.save()
 
 
@@ -738,7 +734,7 @@ def board_card(s, x, y, w, c):
     s.icon('clock', x + 80, y + 40, 15, col)
     s.text(x + 100, y + 52, ago, 13, 600 if flag == 'late' else 400, col)
     if flag == 'dot':
-        s.circle(x + w - 52, y + 36, 5, s['lime'] if s.th is DARK else '#65a30d')
+        s.circle(x + w - 52, y + 36, 5, s['ok'])
     s.icon('chevron-right', x + w - 36, y + 24, 24, s['muted'])
 
 
@@ -888,7 +884,7 @@ def gen_on_behalf():
     s.rect(436, 712, 780, 64, s['primary'], rx=16)
     s.text(460, 750, '1 item · namens sanne', 15, 600, s['on_primary'])
     s.text(1020, 750, '€ 2,50', 16, 700, s['on_primary'], 'end')
-    button(s, 1048, 724, 156, 'Bestellen', 'lime', h=40)
+    button(s, 1048, 724, 156, 'Bestellen', 'inverse', h=40)
     s.save()
 
 
@@ -1148,7 +1144,7 @@ def gen_more():
         s.icon('chevron-right', 308, ry + 16, 24, s['muted'])
     section(s, 16, 360, 'Account')
     card(s, 16, 372, 328, 56 * 3)
-    for i, (ic, l, v) in enumerate([('user', 'Account', 'rocco'), ('sun', 'Weergave', 'Systeem'), ('logout', 'Uitloggen', None)]):
+    for i, (ic, l, v) in enumerate([('user', 'Account', 'rocco'), ('sun', 'Weergave', 'Licht'), ('logout', 'Uitloggen', None)]):
         ry = 372 + i * 56
         if i:
             s.line(56, ry, 328, ry)
