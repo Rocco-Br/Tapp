@@ -68,21 +68,21 @@ Tapp is an ordering app for home parties and small restaurants. Guests order foo
 
 ## 8. Feature breakdown
 
-Each feature is worked out in [`features/`](features/), with acceptance criteria, screens, rules, missing API parts and small build steps (one step per PR).
+Each feature is worked out in [`features/`](features/), with acceptance criteria, screens, rules, missing API parts and small build steps (one step per PR). Quoted UI texts are the Dutch app copy.
 
 | # | Feature |
 |---|---|
-| 01 | [App basis, login and account](features/01-app-basis-inloggen-account.md) |
-| 02 | [Menu and ordering (guest)](features/02-menu-en-bestellen.md) |
-| 03 | [My orders](features/03-mijn-bestellingen.md) |
-| 04 | [Order board and detail](features/04-bestellingenbord.md) |
-| 05 | [Ordering on behalf of a guest](features/05-bestellen-namens-gast.md) |
-| 06 | [Stock](features/06-voorraad.md) |
-| 07 | [Products](features/07-producten.md) |
+| 01 | [App basis, login and account](features/01-app-basics-login-account.md) |
+| 02 | [Menu and ordering (guest)](features/02-menu-and-ordering.md) |
+| 03 | [My orders](features/03-my-orders.md) |
+| 04 | [Order board and detail](features/04-order-board.md) |
+| 05 | [Ordering on behalf of a guest](features/05-order-on-behalf.md) |
+| 06 | [Stock](features/06-stock.md) |
+| 07 | [Products](features/07-products.md) |
 | 08 | [Events](features/08-events.md) |
-| 09 | [Users](features/09-gebruikers.md) |
-| 10 | [18+ requests](features/10-18plus-aanvragen.md) |
-| 11 | [Stats per event](features/11-statistieken.md) |
+| 09 | [Users](features/09-users.md) |
+| 10 | [18+ requests](features/10-18plus-requests.md) |
+| 11 | [Stats per event](features/11-event-stats.md) |
 | 12 | [Live updates](features/12-live-updates.md) |
 
 ## 9. Later / backlog

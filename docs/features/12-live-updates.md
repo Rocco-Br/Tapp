@@ -1,40 +1,40 @@
 # 12 Live updates
 
-**Doel:** wijzigingen verschijnen zonder te verversen: nieuwe bestellingen op het bord, de voortgang bij de gast, en wijzigingen in menu en event.
+**Goal:** changes appear without refreshing: new orders on the board, progress for the guest, and changes to the menu and event.
 
-**Rol:** iedereen.
+**Role:** everyone.
 
-## Acceptatiecriteria
+## Acceptance criteria
 
-- De server stuurt via Server-Sent Events een seintje als er iets verandert. Het seintje bevat geen gegevens, alleen wat er veranderde. De frontend haalt daarna de betreffende lijst opnieuw op via de bestaande endpoints, dus de rechten blijven zoals ze zijn.
-- Seintjes: `orders` (bestelling geplaatst of status gewijzigd), `menu` (product gewijzigd, verborgen of verwijderd), `event` (gestart of gestopt), `age-requests` (aanvraag gedaan of afgehandeld, alleen voor de beheerder).
-- Live schermen: bord en detail, Mijn bestellingen, menu (inclusief overgang naar het wachtscherm als het event stopt) en de 18+-teller.
-- Bord: bij een nieuwe bestelling een kort geluid, met een aan/uit-knop op het bord. Standaard uit; de keuze wordt in de browser bewaard. Geluid start pas na een klik (browserregel).
-- Valt de verbinding weg, dan maakt de browser automatisch opnieuw verbinding (`EventSource`), en de 10 s-polling uit feature 03 en 04 blijft als vangnet.
-- Op desktop staat bij het eventlabel een klein "Live"-teken zolang de verbinding er is.
+- The server sends a signal through Server-Sent Events when something changes. The signal carries no data, only what changed. The frontend then reloads that list through the existing endpoints, so permissions stay as they are.
+- Signals: `orders` (order placed or status changed), `menu` (product changed, hidden or deleted), `event` (started or stopped), `age-requests` (request made or handled, admin only).
+- Live screens: board and detail, My orders, menu (including the switch to the waiting screen when the event stops) and the 18+ counter.
+- Board: a short sound on a new order, with an on/off toggle on the board. Off by default; the choice is stored in the browser. Sound only starts after a click (browser rule).
+- If the connection drops, the browser reconnects automatically (`EventSource`), and the 10 s polling from features 03 and 04 stays as a fallback.
+- On desktop a small "Live" mark sits next to the event label while connected.
 
-## Schermen
+## Screens
 
-Geen nieuwe schermen.
+No new screens.
 
-## Regels
+## Rules
 
-- Alleen ingelogde gebruikers kunnen de stream openen.
-- Een gast krijgt alleen `orders`, `menu` en `event`; personeel ook de rest.
+- Only logged-in users can open the stream.
+- A guest only gets `orders`, `menu` and `event`; staff get the rest too.
 
-## Bouwstappen
+## Build steps
 
-| Stap | Wat | Soort |
+| Step | What | Type |
 |---|---|---|
-| 12a | `GET /api/live` (SSE, `TypedResults.ServerSentEvents`) met een singleton die seintjes doorgeeft, plus test | API |
-| 12b | Seintjes versturen vanuit bestellingen, producten, events en 18+-aanvragen | API |
-| 12c | Frontend: één `EventSource` in de app-basis, schermen abonneren zich en halen opnieuw op; polling blijft als vangnet | Frontend |
-| 12d | Geluid bij nieuwe bestelling op het bord, met aan/uit | Frontend |
+| 12a | `GET /api/live` (SSE, `TypedResults.ServerSentEvents`) with a singleton that passes signals on, plus test | API |
+| 12b | Send signals from orders, products, events and 18+ requests | API |
+| 12c | Frontend: one `EventSource` in the app basics, screens subscribe and reload; polling stays as fallback | Frontend |
+| 12d | Sound on a new order on the board, with on/off | Frontend |
 
-## Ontbrekend in de API
+## Missing in the API
 
-- De stream en de seintjes (12a, 12b).
+- The stream and the signals (12a, 12b).
 
-## Open punten
+## Open points
 
-- Achter een reverse proxy (A-03) moet buffering uit staan voor `/api/live`.
+- Behind a reverse proxy (A-03) buffering must be off for `/api/live`.

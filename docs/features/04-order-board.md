@@ -1,0 +1,51 @@
+# 04 Order board and detail
+
+**Goal:** staff see all orders of the running event and move them forward (UC-05, UC-06).
+
+**Role:** employee and admin.
+
+## Acceptance criteria
+
+- Three columns (desktop) or tabs with a counter (mobile): New, Preparing, Served.
+- A card shows number, guest name and waiting time ("2 min geleden"). After 10 minutes in New or Preparing the waiting time turns amber.
+- An order that arrived since the previous refresh gets a green dot.
+- New and Preparing: oldest first. Served and Cancelled share the last column, newest first, the last 5 with "Toon alle n".
+- The board refreshes every 10 seconds while visible (feature 12 replaces this).
+- Tapping a card opens the detail: number, status, guest, time, who placed it, lines with options and price, total.
+- In the detail: a button for the next step (Start bereiding, Geserveerd), Cancel after confirmation, and one step back (Preparing → New, Served → Preparing).
+- Cancelled is final.
+- Desktop: detail as a panel on the right, the board stays visible. Mobile: own page with a back button.
+- Button "Bestellen namens gast" to feature 05.
+
+## Screens
+
+| Screen | Wireframes |
+|---|---|
+| Board | `08-bord-mobiel.svg`, `08-bord-desktop.svg`, `08-bord-desktop-donker.svg` (empty column) |
+| Detail | `09-bestelling-detail-mobiel.svg`, `09-bestelling-detail-desktop.svg` |
+
+States: loading, empty column ("Geen nieuwe bestellingen. Nieuwe bestellingen verschijnen hier vanzelf."), no event ("Er loopt nu geen event" with a link to Events for the admin), status change failed (message, status unchanged).
+
+## Rules
+
+- Running event only.
+- Transitions: New ↔ Preparing ↔ Served, and from New or Preparing to Cancelled. The server enforces this.
+- Cancelling does not return stock (rough tracking, see UC-03).
+
+## Build steps
+
+| Step | What | Type |
+|---|---|---|
+| 4a | `GuestName` and `PlacedByName` in `OrderDto` (also used by My orders and stats), plus test | API |
+| 4b | `PATCH /api/orders/{id}/status` only allows valid transitions, otherwise 409, plus tests | API |
+| 4c | Board: columns/tabs, cards, waiting time, dot, empty state, 10 s refresh | Frontend |
+| 4d | Detail: panel or page, lines and total, next step, back, cancel with confirmation | Frontend |
+
+## Missing in the API
+
+- Guest and placer names on the order (4a).
+- Check on status transitions; today any status can go to any status (4b).
+
+## Open points
+
+- The kitchen/bar split moved to Later.
