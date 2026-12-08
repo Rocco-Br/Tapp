@@ -39,7 +39,7 @@ Build in this order: all Must steps first (top to bottom), then Should, then Cou
 | My orders | Dates as UTC, guest's own order list with status | 3a, 3b |
 | Order board | Guest names on orders, board with 10 s refresh, detail with status actions | 4a, 4c, 4d |
 
-Already built in the API and part of the MVP: 18+ check on orders, price stored per order line, rough stock deduction, rate limit and max 10 items per order, hiding products.
+Also part of the MVP, enforced by the API: 18+ check on orders, price stored per order line, rough stock deduction, rate limit and max 10 items per order, hiding products.
 
 ### Should
 
