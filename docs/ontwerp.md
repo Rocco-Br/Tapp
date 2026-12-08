@@ -60,7 +60,7 @@ De beheerder is tegelijk opdrachtgever. De eisen zijn verzameld door het huidige
 
 ### 2.2 Functionele eisen
 
-Prioriteit volgens MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (nu niet).
+Prioriteit volgens MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (nu niet). De Must-eisen vormen samen de MVP. De volgorde van bouwen staat in [FEATURES.md](FEATURES.md).
 
 | ID | Eis | Rol | Prio | Status |
 |---|---|---|---|---|
@@ -68,21 +68,21 @@ Prioriteit volgens MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (nu niet).
 | FE-02 | Er is geen openbare registratie: de beheerder maakt accounts aan, kiest de rol en geeft aan of iemand 18+ is | Admin | M | Gebouwd (API) |
 | FE-03 | De beheerder kan gebruikers bekijken, wijzigen (rol, 18+) en verwijderen | Admin | M | Gebouwd (API) |
 | FE-04 | De beheerder beheert producten: naam, omschrijving, categorie, prijs, foto, 18+, verborgen | Admin | M | Gebouwd (API) |
-| FE-05 | Een product kan optiegroepen hebben (bijvoorbeeld "Type: Zero of Normaal"); de gast kiest precies één optie per groep | Admin, gast | M | Gebouwd (API) |
+| FE-05 | Een product kan optiegroepen hebben (bijvoorbeeld "Type: Zero of Normaal"); de gast kiest precies één optie per groep | Admin, gast | S | Gebouwd (API) |
 | FE-06 | De beheerder beheert voorraaditems (naam, eenheid) en past de hoeveelheid aan met een reden; iedere aanpassing wordt gelogd | Admin | M | Gebouwd (API) |
 | FE-07 | Een product of optie verbruikt één of meer voorraaditems met een vaste hoeveelheid; bij een bestelling wordt dat automatisch afgeboekt | Systeem | M | Gebouwd (API) |
 | FE-08 | De beheerder start en stopt een event; bij het starten kiest de beheerder "voorraad meenemen" of "leeg beginnen" | Admin | M | Gebouwd (API) |
 | FE-09 | Een gast plaatst een bestelling voor zichzelf binnen het lopende event | Gast | M | Gebouwd (API) |
-| FE-10 | Een medewerker plaatst een bestelling namens een gast | Medewerker | M | Gebouwd (API) |
+| FE-10 | Een medewerker plaatst een bestelling namens een gast | Medewerker | S | Gebouwd (API) |
 | FE-11 | Producten met 18+ kunnen alleen besteld worden voor gasten met 18+, ook als een medewerker de bestelling plaatst | Systeem | M | Gebouwd (API) |
 | FE-12 | Een gast ziet de eigen bestellingen met status; medewerkers zien alle bestellingen van het lopende event | Alle | M | Gebouwd (API) |
 | FE-13 | Medewerkers wijzigen de status van een bestelling | Medewerker | M | Gebouwd (API) |
 | FE-14 | De interface voor al het bovenstaande, bruikbaar op telefoon en laptop | Alle | M | In ontwikkeling |
-| FE-15 | Bestellingen en statuswijzigingen verschijnen live, zonder te verversen | Alle | S | Gepland |
-| FE-16 | Indicatie van lage voorraad | Admin | S | Gepland |
-| FE-17 | Een gast zonder 18+ kan 18+ aanvragen; de beheerder keurt goed of af | Gast, admin | S | Gepland |
-| FE-18 | Statistieken per event: top-producten, totaal per gast, voorraadverbruik | Admin | S | Gepland |
-| FE-19 | Aparte wachtrijen voor bar en keuken | Medewerker | C | Gepland |
+| FE-15 | Bestellingen en statuswijzigingen verschijnen live, zonder te verversen | Alle | C | Gepland |
+| FE-16 | Indicatie van lage voorraad | Admin | M | Gepland |
+| FE-17 | Een gast zonder 18+ kan 18+ aanvragen; de beheerder keurt goed of af | Gast, admin | C | Gepland |
+| FE-18 | Statistieken per event: top-producten, totaal per gast, voorraadverbruik | Admin | C | Gepland |
+| FE-19 | Aparte wachtrijen voor bar en keuken | Medewerker | W | Later |
 | FE-20 | Inloggen met QR-code of magic link | Gast | C | Later |
 | FE-21 | Betalen of een openstaande rekening per gast | Gast, admin | W | Later |
 
@@ -815,8 +815,8 @@ Dit overzicht koppelt de controllers aan de usecases en rollen.
 | A-01 | Bouw eerst de schermen voor UC-01 t/m UC-06 (gast en medewerker) en pas daarna de beheerschermen | Daarmee is een feest al te draaien; de beheerder kan in het begin de API gebruiken | Hoog |
 | A-02 | Valideer iedere pagina met de W3C-validator door de **gerenderde** HTML te plakken (rechtermuisklik, "Inspecteren", `<html>` kopiëren) | SvelteKit bouwt de pagina in de browser op; de validator ziet via een URL alleen het lege skelet | Hoog |
 | A-03 | Zet een reverse proxy met HTTPS vóór de container zodra de app buiten het eigen wifi-netwerk bereikbaar is | Wachtwoorden en de sessiecookie gaan nu onversleuteld over HTTP | Hoog (bij hosting) |
-| A-04 | Voeg live updates toe met Server-Sent Events (FE-15) | Medewerkers hoeven dan niet te verversen; zit in ASP.NET Core 10 en vraagt geen extra pakket in de frontend | Middel |
-| A-05 | Bouw de 18+-aanvraag (FE-17) en een lage-voorraadmelding (FE-16) | Staan als MVP in de featurelijst, maar zijn niet nodig voor de kern | Middel |
+| A-04 | Voeg na de MVP live updates toe met Server-Sent Events (FE-15) | Medewerkers hoeven dan niet te verversen; zit in ASP.NET Core 10 en vraagt geen extra pakket in de frontend | Middel |
+| A-05 | Bouw de 18+-aanvraag (FE-17) en de statistieken (FE-18) pas na de MVP | Could-eisen: handig, maar niet nodig om een feest te draaien | Laag |
 | A-06 | Leg de maximale lengtes uit 6.4 vast met `HasMaxLength` in het EF-model en controleer ze in de endpoints | SQLite controleert geen lengte; nu kan een extreem lange naam de lay-out breken | Middel |
 | A-07 | Maak een dagelijkse back-up van het volume `/data` | Eén bestand bevat alle gegevens | Middel |
 | A-08 | Overweeg Postgres pas bij meerdere locaties of honderden gelijktijdige gebruikers | SQLite is ruim voldoende voor 50 gasten; overstappen is een EF-migratie | Laag |

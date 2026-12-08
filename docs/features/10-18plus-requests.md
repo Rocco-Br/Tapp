@@ -28,12 +28,12 @@ States: requesting, request pending, rejected, approved (button gone, 18+ label)
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 10a | Field `AgeRequest` (None, Pending, Rejected) on `AppUser`, migration; in `/api/auth/me` and `UserDto` | API |
-| 10b | `POST /api/auth/age-request` (guest), `POST /api/users/{id}/age-request/approve` and `/reject` (admin), plus tests | API |
-| 10c | Request on Account and link in the menu | Frontend |
-| 10d | Requests block on Users and counter in the navigation | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 10a | Field `AgeRequest` (None, Pending, Rejected) on `AppUser`, migration; in `/api/auth/me` and `UserDto` | API | Could |
+| 10b | `POST /api/auth/age-request` (guest), `POST /api/users/{id}/age-request/approve` and `/reject` (admin), plus tests | API | Could |
+| 10c | Request on Account and link in the menu | Frontend | Could |
+| 10d | Requests block on Users and counter in the navigation | Frontend | Could |
 
 ## Missing in the API
 

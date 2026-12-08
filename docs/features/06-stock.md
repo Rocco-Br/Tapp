@@ -26,18 +26,18 @@ States: loading, empty ("Nog geen voorraaditems." with a Nieuw button for the ad
 ## Rules
 
 - Whole numbers (bottles, pieces, ml).
-- Threshold defaults to 5, set per item.
+- Threshold defaults to 5, set per item. Until 6a is built the UI uses a fixed 5.
 - Orders deduct automatically and stop at 0 (UC-03); that does not go into the stock log.
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 6a | `LowAt` (threshold, default 5) on `StockItem`, in request and DTO, migration, plus test | API |
-| 6b | Stock list with "Bijna op", read-only for employees | Frontend |
-| 6c | Add, edit and delete items (admin) | Frontend |
-| 6d | Correction with plus/minus and quick reasons | Frontend |
-| 6e | Stock log per item | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 6a | `LowAt` (threshold, default 5) on `StockItem`, in request and DTO, migration, plus test | API | Could |
+| 6b | Stock list with "Bijna op", read-only for employees | Frontend | Must |
+| 6c | Add, edit and delete items (admin) | Frontend | Must |
+| 6d | Correction with plus/minus and quick reasons | Frontend | Must |
+| 6e | Stock log per item | Frontend | Should |
 
 ## Missing in the API
 

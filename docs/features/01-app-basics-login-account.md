@@ -38,16 +38,16 @@ States: logging in (button shows loading, cannot be clicked twice), error, locke
 
 One step is one sub-chat and one PR.
 
-| Step | What | Type |
-|---|---|---|
-| 1a | `POST /api/auth/login` returns 423 for a locked account (`result.IsLockedOut`), plus test | API |
-| 1b | `POST /api/auth/password` (current and new password) for the logged-in user, plus tests | API |
-| 1c | Frontend basics: colour variables from 5.4 and font sizes from 5.5 in `app.css`, API client with cookies that sends 401 to `/inloggen`, session from `GET /api/auth/me` | Frontend |
-| 1d | Navigation per role: tab bar, top bar with event label, and the More screen for the admin | Frontend |
-| 1e | Login screen with error and lockout messages, redirect per role | Frontend |
-| 1f | Account screen: show details and log out | Frontend |
-| 1g | Light or dark theme (`data-theme` on `<html>`, choice in `localStorage`) | Frontend |
-| 1h | Change password on the account screen | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 1a | `POST /api/auth/login` returns 423 for a locked account (`result.IsLockedOut`), plus test | API | Could |
+| 1b | `POST /api/auth/password` (current and new password) for the logged-in user, plus tests | API | Could |
+| 1c | Frontend basics: colour variables from 5.4 and font sizes from 5.5 in `app.css`, API client with cookies that sends 401 to `/inloggen`, session from `GET /api/auth/me` | Frontend | Must |
+| 1d | Navigation per role: tab bar, top bar with event label, and the More screen for the admin | Frontend | Must |
+| 1e | Login screen with error and lockout messages, redirect per role | Frontend | Must |
+| 1f | Account screen: show details and log out | Frontend | Must |
+| 1g | Light or dark theme (`data-theme` on `<html>`, choice in `localStorage`) | Frontend | Could |
+| 1h | Change password on the account screen | Frontend | Could |
 
 ## Missing in the API
 

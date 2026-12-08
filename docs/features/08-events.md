@@ -29,11 +29,11 @@ States: loading, never had an event ("Nog geen events."), empty name ("Vul een n
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 8a | Show the running event and stop it with confirmation | Frontend |
-| 8b | Start form with the stock choice | Frontend |
-| 8c | List of previous events (clickable once feature 11 exists) | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 8a | Show the running event and stop it with confirmation | Frontend | Must |
+| 8b | Start form with the stock choice | Frontend | Must |
+| 8c | List of previous events (clickable once feature 11 exists) | Frontend | Could |
 
 ## Missing in the API
 

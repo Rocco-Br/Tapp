@@ -27,12 +27,12 @@ States: loading, event without orders ("In dit event is nog niets besteld."), ev
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 11a | Store the deduction per order (table `OrderStock`: order, stock item, amount) when placing, migration, plus test | API |
-| 11b | `GET /api/events/{id}/stats` with key figures, per product, per guest and stock usage, plus tests | API |
-| 11c | Stats screen with tiles and tables | Frontend |
-| 11d | Bar chart of the top 10 products | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 11a | Store the deduction per order (table `OrderStock`: order, stock item, amount) when placing, migration, plus test | API | Could |
+| 11b | `GET /api/events/{id}/stats` with key figures, per product, per guest and stock usage, plus tests | API | Could |
+| 11c | Stats screen with tiles and tables | Frontend | Could |
+| 11d | Bar chart of the top 10 products | Frontend | Could |
 
 ## Missing in the API
 

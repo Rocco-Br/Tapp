@@ -28,12 +28,12 @@ States: guest list loading, no guests ("Er zijn nog geen gasten. Een beheerder m
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 5a | `GET /api/guests` for staff: id, username and 18+ of all guests, alphabetical, plus test | API |
-| 5b | `POST /api/orders` rejects a `GuestId` that is not a guest (400), plus test | API |
-| 5c | Pick guest: list with search and 18+ labels | Frontend |
-| 5d | Reuse menu and cart with the on-behalf bar, Andere gast, back to the board after ordering | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 5a | `GET /api/guests` for staff: id, username and 18+ of all guests, alphabetical, plus test | API | Should |
+| 5b | `POST /api/orders` rejects a `GuestId` that is not a guest (400), plus test | API | Should |
+| 5c | Pick guest: list with search and 18+ labels | Frontend | Should |
+| 5d | Reuse menu and cart with the on-behalf bar, Andere gast, back to the board after ordering | Frontend | Should |
 
 ## Missing in the API
 

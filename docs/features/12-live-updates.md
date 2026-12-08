@@ -24,12 +24,12 @@ No new screens.
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 12a | `GET /api/live` (SSE, `TypedResults.ServerSentEvents`) with a singleton that passes signals on, plus test | API |
-| 12b | Send signals from orders, products, events and 18+ requests | API |
-| 12c | Frontend: one `EventSource` in the app basics, screens subscribe and reload; polling stays as fallback | Frontend |
-| 12d | Sound on a new order on the board, with on/off | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 12a | `GET /api/live` (SSE, `TypedResults.ServerSentEvents`) with a singleton that passes signals on, plus test | API | Could |
+| 12b | Send signals from orders, products, events and 18+ requests | API | Could |
+| 12c | Frontend: one `EventSource` in the app basics, screens subscribe and reload; polling stays as fallback | Frontend | Could |
+| 12d | Sound on a new order on the board, with on/off | Frontend | Could |
 
 ## Missing in the API
 

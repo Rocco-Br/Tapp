@@ -34,12 +34,12 @@ States: loading, empty column ("Geen nieuwe bestellingen. Nieuwe bestellingen ve
 
 ## Build steps
 
-| Step | What | Type |
-|---|---|---|
-| 4a | `GuestName` and `PlacedByName` in `OrderDto` (also used by My orders and stats), plus test | API |
-| 4b | `PATCH /api/orders/{id}/status` only allows valid transitions, otherwise 409, plus tests | API |
-| 4c | Board: columns/tabs, cards, waiting time, dot, empty state, 10 s refresh | Frontend |
-| 4d | Detail: panel or page, lines and total, next step, back, cancel with confirmation | Frontend |
+| Step | What | Type | Priority |
+|---|---|---|---|
+| 4a | `GuestName` and `PlacedByName` in `OrderDto` (also used by My orders and stats), plus test | API | Must |
+| 4b | `PATCH /api/orders/{id}/status` only allows valid transitions, otherwise 409, plus tests | API | Should |
+| 4c | Board: columns/tabs, cards, waiting time, dot, empty state, 10 s refresh | Frontend | Must |
+| 4d | Detail: panel or page, lines and total, next step, back, cancel with confirmation | Frontend | Must |
 
 ## Missing in the API
 
