@@ -31,8 +31,17 @@ On startup, if `Admin__Password` is set and no admin exists, an admin is created
 ## Run
 
 ```bash
-docker build -t tapp .
-docker run -p 8080:8080 -v tapp-data:/data -e Admin__Password=change-me tapp
+docker compose up --build
 ```
 
-Development: `dotnet run` in `api/Tapp.Api` (port 5000) and `npm run dev` in `web/`, which proxies `/api` to the API.
+The app runs at http://localhost:8080. Set `POSTGRES_PASSWORD` to change the database password, and `ORIGIN` when the app is reached on another address.
+
+Development:
+
+```bash
+docker compose up -d db
+cd api/Tapp.Api && dotnet run
+cd web && npm run dev
+```
+
+The API runs at http://localhost:5105, with its OpenAPI reference at `/scalar`. The web dev server forwards `/api` to it. After changing the API, run `npm run api:types` in `web/` to regenerate the TypeScript types. `dotnet test` in `api/` needs Docker, because the tests start their own Postgres.
