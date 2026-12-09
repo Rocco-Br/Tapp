@@ -14,16 +14,28 @@
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"api:types": "npx -y openapi-typescript@7.13.0 http://localhost:5105/openapi/v1.json -o src/lib/api/schema.d.ts"
+		"api:types": "npx -y openapi-typescript@7.13.0 http://localhost:5105/openapi/v1.json -o src/lib/api/schema.d.ts",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write .",
+		"validate:html": "node scripts/validate-html.js"
 	},
 	"devDependencies": {
+		"@eslint/js": "^10.0.1",
 		"@sveltejs/adapter-node": "^6.0.2",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@types/node": "^24",
+		"eslint": "^10.15.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-svelte": "^3.24.1",
+		"globals": "^17.14.0",
+		"html-validate": "^11.27.0",
+		"prettier": "^3.10.1",
+		"prettier-plugin-svelte": "^4.1.1",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.72.2",
 		"vite": "^8.3.8"
 	}
 }
