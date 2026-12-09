@@ -29,7 +29,7 @@ States: logging in (button shows loading, cannot be clicked twice), error, locke
 
 ## Rules
 
-- Password: at least 6 characters, no other requirements (see `AuthSetup`).
+- Password: at least 6 characters, no other requirements (Identity password options).
 - Changing the password asks for the current password and the new one twice.
 - The username cannot be changed.
 - UI text is Dutch.

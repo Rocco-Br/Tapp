@@ -4,28 +4,28 @@ Three small diagrams of the minimal stack. See the [README](../README.md) for th
 
 ## 1. Components
 
-Everything runs in one Docker container. The API serves the built SvelteKit files from the same origin, so there is no CORS and the Identity cookie just works. Dashed boxes are planned, not built yet.
+Three containers started with `docker compose`. The browser only talks to `web`, which renders pages on the server and forwards `/api` to the API. Everything is on one origin, so there is no CORS and the Identity cookie just works. Dashed boxes are planned, not built yet.
 
 ```mermaid
 flowchart LR
-    phone["Guest / staff phone<br/>SvelteKit SPA (static files)"]
+    phone["Guest / staff phone<br/>browser"]
     pwa["PWA install"]:::planned
 
-    subgraph container["One Docker container"]
-        api["ASP.NET Core API<br/>Identity cookie auth<br/>REST endpoints<br/>serves the built frontend"]
-        signalr["SignalR live feed"]:::planned
-        subgraph vol["/data volume"]
-            db[("SQLite file<br/>tapp.db")]
-            pics["pictures folder"]
-        end
+    subgraph compose["docker compose"]
+        web["web<br/>SvelteKit on Node (SSR)<br/>forwards /api"]
+        api["api<br/>ASP.NET Core<br/>Identity cookie auth<br/>REST endpoints, OpenAPI"]
+        sse["Server-Sent Events"]:::planned
+        db[("db<br/>PostgreSQL")]
+        pics["pictures volume"]:::planned
     end
 
-    phone -- "HTTPS, same origin" --> api
+    phone -- "HTTPS, same origin" --> web
     pwa -.-> phone
-    api -- "EF Core" --> db
-    api -- "product pictures" --> pics
-    api -.-> signalr
-    signalr -.-> phone
+    web -- "HTTP, JSON" --> api
+    api -- "EF Core (Npgsql)" --> db
+    api -.-> pics
+    api -.-> sse
+    sse -.-> web
 
     classDef planned stroke-dasharray: 5 5
 ```
@@ -38,7 +38,7 @@ flowchart LR
 sequenceDiagram
     actor Guest
     participant API
-    participant DB as SQLite
+    participant DB as PostgreSQL
 
     Guest->>API: POST /api/orders (lines, option ids)
     API->>API: Logged in, rate limit (5 per 10 s per user)
