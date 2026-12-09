@@ -42,3 +42,12 @@ cd web && npm run dev
 ```
 
 The API runs at http://localhost:5105, with its OpenAPI reference at `/scalar`. The web dev server forwards `/api` to it. After changing the API, run `npm run api:types` in `web/` to regenerate the TypeScript types. `dotnet test` in `api/` needs Docker, because the tests start their own Postgres.
+
+Checks (also run by CI on every pull request):
+
+```bash
+cd api && dotnet format --verify-no-changes && dotnet test
+cd web && npm run lint && npm run check && npm run build && npm run validate:html
+```
+
+`npm run format` fixes the formatting of the web app, `dotnet format` that of the API. `validate:html` starts the built app and checks the server-rendered pages with `html-validate`; add new pages to the list in `web/scripts/validate-html.js`.
