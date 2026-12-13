@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import { FileSystemConfigLoader, HtmlValidate, formatterFactory } from 'html-validate';
 
-const pages = ['/'];
+const pages = ['/', '/inloggen'];
 const port = 4173;
 const base = `http://localhost:${port}`;
 
