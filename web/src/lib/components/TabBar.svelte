@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { isActive, type NavItem } from '#lib/session.js';
+	import { isItemActive, type NavItem } from '#lib/session.js';
 	import Icon from './Icon.svelte';
 
 	let { items }: { items: NavItem[] } = $props();
@@ -10,7 +10,7 @@
 	{#each items as item (item.href)}
 		<a
 			href={item.href}
-			aria-current={isActive(page.url.pathname, item.href) ? 'page' : undefined}
+			aria-current={isItemActive(page.url.pathname, item) ? 'page' : undefined}
 		>
 			<span class="icon"><Icon name={item.icon} /></span>
 			{item.label}
