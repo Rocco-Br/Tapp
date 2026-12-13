@@ -57,6 +57,29 @@ public class AuthTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Password_change_ends_existing_session()
+    {
+        using (var scope = api.Services.CreateScope())
+        {
+            var users = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+            var user = new AppUser { UserName = "rotate-me" };
+            await users.CreateAsync(user, "secret");
+            await users.AddToRoleAsync(user, Roles.Guest);
+        }
+        var client = api.CreateClient();
+        await Login(client, "rotate-me", "secret");
+
+        using (var scope = api.Services.CreateScope())
+        {
+            var users = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+            await users.ChangePasswordAsync((await users.FindByNameAsync("rotate-me"))!, "secret", "secret2");
+        }
+        var me = await client.GetAsync("/api/auth/me");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode);
+    }
+
+    [Fact]
     public async Task Me_without_cookie_returns_401()
     {
         var response = await api.CreateClient().GetAsync("/api/auth/me");
