@@ -19,7 +19,10 @@
 	<header>
 		<div>
 			<h1>Gebruikers</h1>
-			<p class="muted">{data.users.length} gebruikers</p>
+			<p class="muted">
+				{data.users.length}
+				{data.users.length === 1 ? 'gebruiker' : 'gebruikers'}
+			</p>
 		</div>
 	</header>
 
@@ -122,6 +125,7 @@
 	.name {
 		grid-area: name;
 		font-weight: 600;
+		overflow-wrap: anywhere;
 	}
 
 	.role {
