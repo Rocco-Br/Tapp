@@ -114,6 +114,10 @@ public static class UserEndpoints
 
             var token = await users.GeneratePasswordResetTokenAsync(user);
             var result = await users.ResetPasswordAsync(user, token, request.Password ?? "");
+            if (result.Succeeded && await users.IsLockedOutAsync(user))
+            {
+                result = await users.SetLockoutEndDateAsync(user, null);
+            }
             return result.Succeeded ? TypedResults.NoContent() : Problem(result);
         });
     }

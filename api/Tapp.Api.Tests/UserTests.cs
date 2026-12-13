@@ -206,6 +206,23 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Set_password_lifts_lockout()
+    {
+        var user = await CreateUser("locked-out", Roles.Guest);
+        using (var scope = api.Services.CreateScope())
+        {
+            var users = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
+            await users.SetLockoutEndDateAsync((await users.FindByIdAsync(user.Id))!, DateTimeOffset.UtcNow.AddMinutes(5));
+        }
+        var client = await LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync($"/api/users/{user.Id}/password", new SetPasswordRequest("new-secret"));
+
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        await LoginAs("locked-out", "new-secret");
+    }
+
+    [Fact]
     public async Task Set_own_password_is_forbidden()
     {
         var client = await LoginAsAdmin();
