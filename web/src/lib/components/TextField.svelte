@@ -63,6 +63,11 @@
 		border-color: var(--color-text);
 	}
 
+	.control:has(input:read-only) {
+		background: var(--color-sunken);
+		color: var(--color-muted);
+	}
+
 	.control.invalid {
 		border-color: var(--color-danger);
 	}

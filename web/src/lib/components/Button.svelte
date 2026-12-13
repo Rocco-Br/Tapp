@@ -8,20 +8,35 @@
 		variant = 'primary',
 		icon,
 		loading = false,
+		href,
 		children,
 		...rest
 	}: HTMLButtonAttributes & {
-		variant?: 'primary' | 'danger';
+		variant?: 'primary' | 'secondary' | 'danger';
 		icon?: IconName;
 		loading?: boolean;
+		href?: string;
 		children: Snippet;
 	} = $props();
 </script>
 
-<button {...rest} class="button {variant}" disabled={loading || rest.disabled} aria-busy={loading}>
+{#snippet content()}
 	{#if icon}<Icon name={icon} size={18} />{/if}
 	{@render children()}
-</button>
+{/snippet}
+
+{#if href}
+	<a {href} class="button {variant}">{@render content()}</a>
+{:else}
+	<button
+		{...rest}
+		class="button {variant}"
+		disabled={loading || rest.disabled}
+		aria-busy={loading}
+	>
+		{@render content()}
+	</button>
+{/if}
 
 <style>
 	.button {
@@ -35,6 +50,7 @@
 		border-radius: var(--radius);
 		font-size: var(--size-button);
 		font-weight: 600;
+		text-decoration: none;
 		cursor: pointer;
 	}
 
@@ -47,6 +63,12 @@
 		border: 0;
 		background: var(--color-primary);
 		color: var(--color-on-primary);
+	}
+
+	.secondary {
+		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+		color: var(--color-text);
 	}
 
 	.danger {

@@ -8,7 +8,7 @@
 
 - Alphabetical list with username, role and 18+, with a search field on name.
 - New: username, password (with Tonen), role (Guest, Employee, Admin), 18+ toggle.
-- Edit: role and 18+. The username is read-only.
+- Edit: username, role and 18+. A renamed user logs in with the new name.
 - Set a new password for an existing user, with Tonen.
 - Delete after confirmation. If the user has orders, the button is disabled with "Kan niet: … heeft al bestellingen geplaatst."
 - The admin cannot edit or delete their own account here; that form is read-only with a pointer to Account.
@@ -38,11 +38,11 @@ States: loading, search without results, saving, the errors above.
 | 9d | Create and edit (role, 18+), own account read-only | Frontend | Must |
 | 9e | Delete with confirmation and the explanation for users with orders | Frontend | Should |
 | 9f | Set a new password | Frontend | Should |
+| 9g | Rename a user via `username` in `PUT /api/users/{id}`, plus tests | API + Frontend | Should |
 
 ## Missing in the API
 
 - Whether a user has orders (9a). Without it the frontend only finds out after a failed delete.
-- Password reset by the admin (9b).
 
 ## Open points
 

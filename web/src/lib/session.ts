@@ -3,7 +3,7 @@ import type { IconName } from '#lib/components/icons.js';
 
 export type User = components['schemas']['MeResponse'];
 
-export type NavItem = { href: string; label: string; icon: IconName };
+export type NavItem = { href: string; label: string; icon: IconName; sub?: string[] };
 
 export const roleLabels: Record<string, string> = {
 	Admin: 'Beheerder',
@@ -29,7 +29,15 @@ export const adminItems: NavItem[] = [
 export function navFor(user: User): { tabs: NavItem[]; top: NavItem[] } {
 	if (user.role === 'Admin') {
 		return {
-			tabs: [...staff, { href: '/meer', label: 'Meer', icon: 'dots' }],
+			tabs: [
+				...staff,
+				{
+					href: '/meer',
+					label: 'Meer',
+					icon: 'dots',
+					sub: adminItems.map((item) => item.href)
+				}
+			],
 			top: [...staff, ...adminItems]
 		};
 	}
@@ -44,3 +52,6 @@ export function navFor(user: User): { tabs: NavItem[]; top: NavItem[] } {
 
 export const isActive = (path: string, href: string) =>
 	path === href || path.startsWith(href + '/');
+
+export const isItemActive = (path: string, item: NavItem) =>
+	[item.href, ...(item.sub ?? [])].some((href) => isActive(path, href));
