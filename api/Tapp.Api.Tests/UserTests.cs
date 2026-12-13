@@ -145,4 +145,39 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Contains("InvalidRole", await ErrorCodes(response));
     }
+
+    [Fact]
+    public async Task Delete_removes_user()
+    {
+        var user = await CreateUser("delete-me", Roles.Guest);
+        var client = await LoginAsAdmin();
+
+        var response = await client.DeleteAsync($"/api/users/{user.Id}");
+        var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
+
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        Assert.DoesNotContain(users!, u => u.Id == user.Id);
+    }
+
+    [Fact]
+    public async Task Delete_own_account_is_forbidden()
+    {
+        var client = await LoginAsAdmin();
+        var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
+        var me = users!.Single(u => u.Username == ApiFactory.AdminUsername);
+
+        var response = await client.DeleteAsync($"/api/users/{me.Id}");
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Delete_unknown_user_returns_404()
+    {
+        var client = await LoginAsAdmin();
+
+        var response = await client.DeleteAsync("/api/users/unknown");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
 }

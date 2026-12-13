@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import Alert from '#lib/components/Alert.svelte';
 	import Button from '#lib/components/Button.svelte';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
 	import Switch from '#lib/components/Switch.svelte';
@@ -42,6 +43,7 @@
 	<h2>{user ? 'Gebruiker wijzigen' : 'Nieuwe gebruiker'}</h2>
 	<form
 		method="POST"
+		action={user ? '?/save' : undefined}
 		use:enhance={() => {
 			submitting = true;
 			return async ({ update }) => {
@@ -98,6 +100,19 @@
 			<Button loading={submitting}>{submitting ? 'Bezig met opslaan…' : 'Opslaan'}</Button>
 		{/if}
 	</form>
+	{#if user && !self}
+		<div class="delete">
+			<ConfirmDialog
+				trigger="Gebruiker verwijderen"
+				icon="trash"
+				title="{user.username} verwijderen?"
+				confirm="Verwijderen"
+				action="?/delete"
+			>
+				{user.username} kan daarna niet meer inloggen. Dit kun je niet ongedaan maken.
+			</ConfirmDialog>
+		</div>
+	{/if}
 </section>
 
 <style>
@@ -124,6 +139,12 @@
 	form {
 		display: grid;
 		gap: 1.25rem;
+	}
+
+	.delete {
+		margin-top: 1.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-border);
 	}
 
 	.self {

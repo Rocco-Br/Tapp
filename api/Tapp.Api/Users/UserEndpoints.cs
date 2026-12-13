@@ -81,6 +81,22 @@ public static class UserEndpoints
                 ? TypedResults.Ok(new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus))
                 : Problem(result);
         });
+
+        group.MapDelete("/{id}", async Task<Results<NoContent, NotFound, ForbidHttpResult, ValidationProblem>> (
+            string id, ClaimsPrincipal principal, UserManager<AppUser> users) =>
+        {
+            if (id == users.GetUserId(principal))
+            {
+                return TypedResults.Forbid();
+            }
+            if (await users.FindByIdAsync(id) is not { } user)
+            {
+                return TypedResults.NotFound();
+            }
+
+            var result = await users.DeleteAsync(user);
+            return result.Succeeded ? TypedResults.NoContent() : Problem(result);
+        });
     }
 
     private static ValidationProblem InvalidRole() =>

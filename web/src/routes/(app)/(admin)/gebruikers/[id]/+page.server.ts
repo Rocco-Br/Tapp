@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ params, parent, locals, url }) => {
 };
 
 export const actions: Actions = {
-	default: async (event) => {
+	save: async (event) => {
 		const form = await event.request.formData();
 		const body: components['schemas']['UpdateUserRequest'] = {
 			role: field(form, 'role'),
@@ -26,5 +26,10 @@ export const actions: Actions = {
 		if (response.ok) redirect(303, `/gebruikers/${event.params.id}?opgeslagen`);
 		if (response.status === 404) error(404, 'Deze gebruiker bestaat niet.');
 		return fail(400, { errors: await userErrors(response) });
+	},
+	delete: async (event) => {
+		const response = await api(event, `/api/users/${event.params.id}`, { method: 'DELETE' });
+		if (response.ok || response.status === 404) redirect(303, '/gebruikers');
+		return fail(400, { errors: { form: 'Verwijderen lukt nu niet. Probeer het opnieuw.' } });
 	}
 };
