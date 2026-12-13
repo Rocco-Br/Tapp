@@ -1,24 +1,45 @@
+import { redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
+import { expiredUrl } from '#lib/server/api.js';
+import type { User } from '#lib/session.js';
 
 const apiUrl = process.env.API_URL ?? 'http://localhost:5105';
+const sessionCookie = '.AspNetCore.Identity.Application';
 
-export const handle: Handle = async ({ event, resolve }) => {
-	if (!event.url.pathname.startsWith('/api/')) return resolve(event);
-
-	const headers = new Headers(event.request.headers);
+async function proxy(request: Request, url: URL) {
+	const headers = new Headers(request.headers);
 	headers.delete('host');
-	const response = await fetch(new URL(event.url.pathname + event.url.search, apiUrl), {
-		method: event.request.method,
-		headers,
-		body: event.request.body,
-		redirect: 'manual',
-		// @ts-expect-error duplex is required by Node to stream a request body
-		duplex: 'half'
-	});
+	let response: Response;
+	try {
+		response = await fetch(new URL(url.pathname + url.search, apiUrl), {
+			method: request.method,
+			headers,
+			body: request.body,
+			redirect: 'manual',
+			// @ts-expect-error duplex is required by Node to stream a request body
+			duplex: 'half'
+		});
+	} catch {
+		return new Response(null, { status: 502 });
+	}
 
 	// fetch already decompressed the body, so these would be wrong
 	const responseHeaders = new Headers(response.headers);
 	responseHeaders.delete('content-encoding');
 	responseHeaders.delete('content-length');
 	return new Response(response.body, { status: response.status, headers: responseHeaders });
+}
+
+export const handle: Handle = async ({ event, resolve }) => {
+	if (event.url.pathname.startsWith('/api/')) return proxy(event.request, event.url);
+
+	const me = await event.fetch('/api/auth/me');
+	event.locals.user = me.ok ? ((await me.json()) as User) : null;
+
+	if (!event.locals.user && event.url.pathname !== '/inloggen') {
+		const expired = me.status === 401 && event.cookies.get(sessionCookie) !== undefined;
+		redirect(303, expired ? expiredUrl : '/inloggen');
+	}
+
+	return resolve(event);
 };
