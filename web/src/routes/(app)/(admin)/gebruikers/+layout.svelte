@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import Badge from '#lib/components/Badge.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import SearchField from '#lib/components/SearchField.svelte';
 	import { roleLabels } from '#lib/session.js';
 	import type { LayoutProps } from './$types';
@@ -24,6 +26,11 @@
 				{data.users.length === 1 ? 'gebruiker' : 'gebruikers'}
 			</p>
 		</div>
+		<div class="new">
+			<Button href="/gebruikers/nieuw" icon="plus">
+				<span class="short">Nieuw</span><span class="long">Nieuwe gebruiker</span>
+			</Button>
+		</div>
 	</header>
 
 	<section class="list" aria-label="Gebruikers">
@@ -39,19 +46,26 @@
 				</div>
 				<ul>
 					{#each users as user (user.id)}
-						<li class="row">
-							<span class="avatar" aria-hidden="true">{user.username[0]}</span>
-							<span class="name">
-								{user.username}{#if user.username === data.user.username}&nbsp;(jij){/if}
-							</span>
-							<span class="role">{roleLabels[user.role]}</span>
-							<span class="age">
-								{#if user.is18Plus}
-									<Badge>18+</Badge>
-								{:else}
-									<Badge tone="warn">Onder 18</Badge>
-								{/if}
-							</span>
+						<li>
+							<a
+								class="row"
+								href="/gebruikers/{user.id}"
+								aria-current={user.id === page.params.id ? 'page' : undefined}
+							>
+								<span class="avatar" aria-hidden="true">{user.username[0]}</span>
+								<span class="name">
+									{user.username}{#if user.username === data.user.username}&nbsp;(jij){/if}
+								</span>
+								<span class="role">{roleLabels[user.role]}</span>
+								<span class="age">
+									{#if user.is18Plus}
+										<Badge>18+</Badge>
+									{:else}
+										<Badge tone="warn">Onder 18</Badge>
+									{/if}
+								</span>
+								<Icon name="chevron-right" />
+							</a>
 						</li>
 					{/each}
 				</ul>
@@ -99,8 +113,8 @@
 
 	.row {
 		display: grid;
-		grid-template-columns: auto 1fr auto;
-		grid-template-areas: 'avatar name age' 'avatar role age';
+		grid-template-columns: auto 1fr auto auto;
+		grid-template-areas: 'avatar name age chevron' 'avatar role age chevron';
 		align-items: center;
 		column-gap: 0.875rem;
 		padding: 0.75rem 1rem;
@@ -138,6 +152,27 @@
 		grid-area: age;
 	}
 
+	.row > :global(svg) {
+		grid-area: chevron;
+		color: var(--color-muted);
+	}
+
+	.row[aria-current='page'] {
+		background: var(--color-accent-bg);
+		box-shadow: inset 3px 0 var(--color-primary);
+	}
+
+	.new {
+		position: fixed;
+		right: 1rem;
+		bottom: calc(var(--tabbar-height) + 1rem);
+		z-index: 1;
+	}
+
+	.long {
+		display: none;
+	}
+
 	.empty {
 		margin: 0;
 		padding: 2rem 1rem;
@@ -145,6 +180,10 @@
 	}
 
 	@media (max-width: 63.999rem) {
+		.list {
+			padding-bottom: 4.5rem;
+		}
+
 		.users:not(.detail) .panel,
 		.detail header,
 		.detail .list {
@@ -162,6 +201,18 @@
 
 		header {
 			grid-column: 1 / -1;
+		}
+
+		.new {
+			position: static;
+		}
+
+		.short {
+			display: none;
+		}
+
+		.long {
+			display: inline;
 		}
 
 		.row {
@@ -188,7 +239,8 @@
 			font-size: inherit;
 		}
 
-		.avatar {
+		.avatar,
+		.row > :global(svg) {
 			display: none;
 		}
 

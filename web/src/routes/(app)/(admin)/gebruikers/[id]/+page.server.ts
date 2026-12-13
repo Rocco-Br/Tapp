@@ -1,0 +1,30 @@
+import { error, fail, redirect } from '@sveltejs/kit';
+import type { components } from '#lib/api/schema.js';
+import { api, jsonBody } from '#lib/server/api.js';
+import { field, userErrors } from '#lib/server/users.js';
+import type { Actions, PageServerLoad } from './$types';
+
+export const load: PageServerLoad = async ({ params, parent, locals, url }) => {
+	const { users } = await parent();
+	const selected = users.find((user) => user.id === params.id);
+	if (!selected) error(404, 'Deze gebruiker bestaat niet.');
+	return {
+		selected,
+		self: selected.username === locals.user!.username,
+		saved: url.searchParams.has('opgeslagen')
+	};
+};
+
+export const actions: Actions = {
+	default: async (event) => {
+		const form = await event.request.formData();
+		const body: components['schemas']['UpdateUserRequest'] = {
+			role: field(form, 'role'),
+			is18Plus: form.has('is18Plus')
+		};
+		const response = await api(event, `/api/users/${event.params.id}`, jsonBody('PUT', body));
+		if (response.ok) redirect(303, `/gebruikers/${event.params.id}?opgeslagen`);
+		if (response.status === 404) error(404, 'Deze gebruiker bestaat niet.');
+		return fail(400, { errors: await userErrors(response) });
+	}
+};

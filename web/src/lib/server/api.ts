@@ -7,3 +7,9 @@ export async function api(event: RequestEvent, path: string, init?: RequestInit)
 	if (response.status === 401) redirect(303, expiredUrl);
 	return response;
 }
+
+export const jsonBody = (method: string, body: unknown): RequestInit => ({
+	method,
+	headers: { 'content-type': 'application/json' },
+	body: JSON.stringify(body)
+});

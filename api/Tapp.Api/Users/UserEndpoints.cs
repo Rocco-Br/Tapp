@@ -1,3 +1,6 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
@@ -5,6 +8,10 @@ using Tapp.Api.Data;
 namespace Tapp.Api.Users;
 
 public record UserDto(string Id, string Username, string Role, bool Is18Plus);
+
+public record CreateUserRequest(string Username, string Password, string Role, bool Is18Plus);
+
+public record UpdateUserRequest(string Role, bool Is18Plus);
 
 public static class UserEndpoints
 {
@@ -22,5 +29,65 @@ public static class UserEndpoints
                     .FirstOrDefault() ?? Roles.Guest,
                 u.Is18Plus))
             .ToListAsync()));
+
+        group.MapPost("/", async Task<Results<Created<UserDto>, ValidationProblem>> (
+            CreateUserRequest request, UserManager<AppUser> users) =>
+        {
+            if (!Roles.All.Contains(request.Role))
+            {
+                return InvalidRole();
+            }
+
+            var user = new AppUser { UserName = request.Username, Is18Plus = request.Is18Plus };
+            var result = await users.CreateAsync(user, request.Password ?? "");
+            if (result.Succeeded)
+            {
+                result = await users.AddToRoleAsync(user, request.Role);
+            }
+
+            return result.Succeeded
+                ? TypedResults.Created($"/api/users/{user.Id}", new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus))
+                : Problem(result);
+        });
+
+        group.MapPut("/{id}", async Task<Results<Ok<UserDto>, NotFound, ForbidHttpResult, ValidationProblem>> (
+            string id, UpdateUserRequest request, ClaimsPrincipal principal, UserManager<AppUser> users) =>
+        {
+            if (id == users.GetUserId(principal))
+            {
+                return TypedResults.Forbid();
+            }
+            if (!Roles.All.Contains(request.Role))
+            {
+                return InvalidRole();
+            }
+            if (await users.FindByIdAsync(id) is not { } user)
+            {
+                return TypedResults.NotFound();
+            }
+
+            user.Is18Plus = request.Is18Plus;
+            var result = await users.UpdateAsync(user);
+            if (result.Succeeded)
+            {
+                result = await users.RemoveFromRolesAsync(user, await users.GetRolesAsync(user));
+            }
+            if (result.Succeeded)
+            {
+                result = await users.AddToRoleAsync(user, request.Role);
+            }
+
+            return result.Succeeded
+                ? TypedResults.Ok(new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus))
+                : Problem(result);
+        });
     }
+
+    private static ValidationProblem InvalidRole() =>
+        Problem(IdentityResult.Failed(new IdentityError { Code = "InvalidRole", Description = "Unknown role." }));
+
+    private static ValidationProblem Problem(IdentityResult result) =>
+        TypedResults.ValidationProblem(result.Errors
+            .GroupBy(e => e.Code)
+            .ToDictionary(g => g.Key, g => g.Select(e => e.Description).ToArray()));
 }

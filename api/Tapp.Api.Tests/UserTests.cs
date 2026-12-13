@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Tapp.Api.Auth;
@@ -62,5 +63,86 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
         var response = await api.CreateClient().GetAsync("/api/users");
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    private static async Task<string[]> ErrorCodes(HttpResponseMessage response)
+    {
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<HttpValidationProblemDetails>();
+        return [.. problem!.Errors.Keys];
+    }
+
+    [Fact]
+    public async Task Create_adds_user_who_can_log_in()
+    {
+        var client = await LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest("new-guest", "secret", Roles.Guest, true));
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var created = await response.Content.ReadFromJsonAsync<UserDto>();
+        Assert.Equal(new UserDto(created!.Id, "new-guest", Roles.Guest, true), created);
+        var guest = await LoginAs("new-guest", "secret");
+        Assert.Equal(new MeResponse("new-guest", Roles.Guest, true), await guest.GetFromJsonAsync<MeResponse>("/api/auth/me"));
+    }
+
+    [Theory]
+    [InlineData("taken", "secret", "Guest", "DuplicateUserName")]
+    [InlineData("short-password", "12345", "Guest", "PasswordTooShort")]
+    [InlineData("bad-role", "secret", "Owner", "InvalidRole")]
+    public async Task Create_returns_identity_error_code(string username, string password, string role, string code)
+    {
+        await CreateUser("taken", Roles.Guest);
+        var client = await LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username, password, role, false));
+
+        Assert.Contains(code, await ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Update_changes_role_and_18plus()
+    {
+        var user = await CreateUser("promote-me", Roles.Guest);
+        var client = await LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest(Roles.Employee, true));
+        var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains(new UserDto(user.Id, "promote-me", Roles.Employee, true), users!);
+    }
+
+    [Fact]
+    public async Task Update_own_account_is_forbidden()
+    {
+        var client = await LoginAsAdmin();
+        var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
+        var me = users!.Single(u => u.Username == ApiFactory.AdminUsername);
+
+        var response = await client.PutAsJsonAsync($"/api/users/{me.Id}", new UpdateUserRequest(Roles.Guest, false));
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Update_unknown_user_returns_404()
+    {
+        var client = await LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync("/api/users/unknown", new UpdateUserRequest(Roles.Guest, false));
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Update_with_unknown_role_returns_error_code()
+    {
+        var user = await CreateUser("keep-role", Roles.Guest);
+        var client = await LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("Owner", false));
+
+        Assert.Contains("InvalidRole", await ErrorCodes(response));
     }
 }
