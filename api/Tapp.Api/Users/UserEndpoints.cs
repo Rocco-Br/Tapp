@@ -13,6 +13,8 @@ public record CreateUserRequest(string Username, string Password, string Role, b
 
 public record UpdateUserRequest(string Role, bool Is18Plus);
 
+public record SetPasswordRequest(string Password);
+
 public static class UserEndpoints
 {
     public static void MapUserEndpoints(this IEndpointRouteBuilder app)
@@ -95,6 +97,23 @@ public static class UserEndpoints
             }
 
             var result = await users.DeleteAsync(user);
+            return result.Succeeded ? TypedResults.NoContent() : Problem(result);
+        });
+
+        group.MapPost("/{id}/password", async Task<Results<NoContent, NotFound, ForbidHttpResult, ValidationProblem>> (
+            string id, SetPasswordRequest request, ClaimsPrincipal principal, UserManager<AppUser> users) =>
+        {
+            if (id == users.GetUserId(principal))
+            {
+                return TypedResults.Forbid();
+            }
+            if (await users.FindByIdAsync(id) is not { } user)
+            {
+                return TypedResults.NotFound();
+            }
+
+            var token = await users.GeneratePasswordResetTokenAsync(user);
+            var result = await users.ResetPasswordAsync(user, token, request.Password ?? "");
             return result.Succeeded ? TypedResults.NoContent() : Problem(result);
         });
     }

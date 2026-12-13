@@ -180,4 +180,50 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Set_password_lets_user_log_in_with_new_password()
+    {
+        var user = await CreateUser("forgot-password", Roles.Guest);
+        var client = await LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync($"/api/users/{user.Id}/password", new SetPasswordRequest("new-secret"));
+
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        await LoginAs("forgot-password", "new-secret");
+    }
+
+    [Fact]
+    public async Task Set_password_shorter_than_6_returns_error_code()
+    {
+        var user = await CreateUser("short-reset", Roles.Guest);
+        var client = await LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync($"/api/users/{user.Id}/password", new SetPasswordRequest("12345"));
+
+        Assert.Contains("PasswordTooShort", await ErrorCodes(response));
+        await LoginAs("short-reset", "secret");
+    }
+
+    [Fact]
+    public async Task Set_own_password_is_forbidden()
+    {
+        var client = await LoginAsAdmin();
+        var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
+        var me = users!.Single(u => u.Username == ApiFactory.AdminUsername);
+
+        var response = await client.PostAsJsonAsync($"/api/users/{me.Id}/password", new SetPasswordRequest("new-secret"));
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Set_password_for_unknown_user_returns_404()
+    {
+        var client = await LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/users/unknown/password", new SetPasswordRequest("new-secret"));
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
 }
