@@ -1,0 +1,57 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import Icon from './Icon.svelte';
+	import type { IconName } from './icons';
+
+	let {
+		variant = 'primary',
+		icon,
+		loading = false,
+		children,
+		...rest
+	}: HTMLButtonAttributes & {
+		variant?: 'primary' | 'danger';
+		icon?: IconName;
+		loading?: boolean;
+		children: Snippet;
+	} = $props();
+</script>
+
+<button {...rest} class="button {variant}" disabled={loading || rest.disabled} aria-busy={loading}>
+	{#if icon}<Icon name={icon} size={18} />{/if}
+	{@render children()}
+</button>
+
+<style>
+	.button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		width: 100%;
+		min-height: 3rem;
+		padding: 0 1rem;
+		border-radius: var(--radius);
+		font-size: var(--size-button);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.button:disabled {
+		cursor: default;
+		opacity: 0.6;
+	}
+
+	.primary {
+		border: 0;
+		background: var(--color-primary);
+		color: var(--color-on-primary);
+	}
+
+	.danger {
+		border: 1px solid var(--color-danger);
+		background: var(--color-surface);
+		color: var(--color-danger);
+	}
+</style>

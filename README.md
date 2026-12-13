@@ -31,7 +31,7 @@ See [docs/FEATURES.md](docs/FEATURES.md) for scope and [docs/ARCHITECTURE.md](do
 docker compose up --build
 ```
 
-The app runs at http://localhost:8080. Set `POSTGRES_PASSWORD` to change the database password, and `ORIGIN` when the app is reached on another address.
+The app runs at http://localhost:8080. Log in as `admin` with password `admin123`. Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` to choose the first admin, `POSTGRES_PASSWORD` to change the database password, and `ORIGIN` when the app is reached on another address.
 
 Development:
 
