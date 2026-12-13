@@ -65,6 +65,7 @@
 			name="username"
 			autocomplete="off"
 			required
+			maxlength={256}
 			readonly={!!user}
 			value={current?.username ?? ''}
 			error={errors?.username}
