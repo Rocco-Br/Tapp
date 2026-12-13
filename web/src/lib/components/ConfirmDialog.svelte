@@ -42,7 +42,7 @@
 			};
 		}}
 	>
-		<button type="button" class="cancel" onclick={() => dialog.close()}>Annuleren</button>
+		<Button type="button" variant="secondary" onclick={() => dialog.close()}>Annuleren</Button>
 		<Button variant="danger" loading={submitting}>{confirm}</Button>
 	</form>
 </dialog>
@@ -76,15 +76,5 @@
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 0.75rem;
-	}
-
-	.cancel {
-		min-height: 3rem;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
-		background: var(--color-surface);
-		font-size: var(--size-button);
-		font-weight: 600;
-		cursor: pointer;
 	}
 </style>

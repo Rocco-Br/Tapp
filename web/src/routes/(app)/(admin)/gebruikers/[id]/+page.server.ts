@@ -27,6 +27,21 @@ export const actions: Actions = {
 		if (response.status === 404) error(404, 'Deze gebruiker bestaat niet.');
 		return fail(400, { errors: await userErrors(response) });
 	},
+	password: async (event) => {
+		const form = await event.request.formData();
+		const body: components['schemas']['SetPasswordRequest'] = {
+			password: field(form, 'password')
+		};
+		const response = await api(
+			event,
+			`/api/users/${event.params.id}/password`,
+			jsonBody('POST', body)
+		);
+		if (response.ok) return { passwordSet: true };
+		if (response.status === 404) error(404, 'Deze gebruiker bestaat niet.');
+		const errors = await userErrors(response);
+		return fail(400, { errors: { password: errors.password ?? errors.form } });
+	},
 	delete: async (event) => {
 		const response = await api(event, `/api/users/${event.params.id}`, { method: 'DELETE' });
 		if (response.ok || response.status === 404) redirect(303, '/gebruikers');

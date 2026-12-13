@@ -19,12 +19,14 @@
 		values,
 		self = false,
 		saved = false,
+		passwordSet = false,
 		errors
 	}: {
 		user?: User;
 		values?: Omit<User, 'id'>;
 		self?: boolean;
 		saved?: boolean;
+		passwordSet?: boolean;
 		errors?: Errors;
 	} = $props();
 
@@ -35,6 +37,7 @@
 		label: roleLabels[value]
 	}));
 	let submitting = $state(false);
+	let settingPassword = $state(false);
 </script>
 
 <a class="back" href="/gebruikers"><Icon name="chevron-left" />Gebruikers</a>
@@ -101,6 +104,34 @@
 		{/if}
 	</form>
 	{#if user && !self}
+		<form
+			class="password"
+			method="POST"
+			action="?/password"
+			use:enhance={() => {
+				settingPassword = true;
+				return async ({ update }) => {
+					await update();
+					settingPassword = false;
+				};
+			}}
+		>
+			<h3>Nieuw wachtwoord</h3>
+			{#if passwordSet}
+				<Alert variant="ok">Wachtwoord ingesteld</Alert>
+			{/if}
+			<TextField
+				label="Nieuw wachtwoord"
+				name="password"
+				type="password"
+				autocomplete="new-password"
+				required
+				error={errors?.password}
+			/>
+			<Button variant="secondary" loading={settingPassword}>
+				{settingPassword ? 'Bezig met instellen…' : 'Wachtwoord instellen'}
+			</Button>
+		</form>
 		<div class="delete">
 			<ConfirmDialog
 				trigger="Gebruiker verwijderen"
@@ -139,6 +170,17 @@
 	form {
 		display: grid;
 		gap: 1.25rem;
+	}
+
+	.password {
+		margin-top: 1.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	h3 {
+		margin: 0;
+		font-size: var(--size-body);
 	}
 
 	.delete {

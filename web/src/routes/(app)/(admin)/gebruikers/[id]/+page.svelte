@@ -10,5 +10,11 @@
 </svelte:head>
 
 {#key data.selected.id}
-	<UserForm user={data.selected} self={data.self} saved={data.saved} errors={form?.errors} />
+	<UserForm
+		user={data.selected}
+		self={data.self}
+		saved={data.saved}
+		passwordSet={form?.passwordSet}
+		errors={form?.errors}
+	/>
 {/key}

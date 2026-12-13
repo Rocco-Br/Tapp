@@ -12,7 +12,7 @@
 		children,
 		...rest
 	}: HTMLButtonAttributes & {
-		variant?: 'primary' | 'danger';
+		variant?: 'primary' | 'secondary' | 'danger';
 		icon?: IconName;
 		loading?: boolean;
 		href?: string;
@@ -63,6 +63,12 @@
 		border: 0;
 		background: var(--color-primary);
 		color: var(--color-on-primary);
+	}
+
+	.secondary {
+		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+		color: var(--color-text);
 	}
 
 	.danger {
