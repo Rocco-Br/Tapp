@@ -11,7 +11,7 @@ public record UserDto(string Id, string Username, string Role, bool Is18Plus);
 
 public record CreateUserRequest(string Username, string Password, string Role, bool Is18Plus);
 
-public record UpdateUserRequest(string Role, bool Is18Plus);
+public record UpdateUserRequest(string Username, string Role, bool Is18Plus);
 
 public record SetPasswordRequest(string Password);
 
@@ -69,7 +69,9 @@ public static class UserEndpoints
             }
 
             user.Is18Plus = request.Is18Plus;
-            var result = await users.UpdateAsync(user);
+            var result = user.UserName == request.Username
+                ? await users.UpdateAsync(user)
+                : await users.SetUserNameAsync(user, request.Username);
             if (result.Succeeded)
             {
                 result = await users.RemoveFromRolesAsync(user, await users.GetRolesAsync(user));

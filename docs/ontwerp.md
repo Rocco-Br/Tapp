@@ -454,7 +454,7 @@ Mobiel toont de situatie met een lopend event en de knop "Event stoppen". Deskto
 | <img src="wireframes/15-gebruikers-mobiel.svg" width="220" alt="Gebruikers, mobiel"> | <img src="wireframes/15-gebruikers-desktop.svg" width="560" alt="Gebruikers, desktop"> |
 | <img src="wireframes/16-meer-mobiel.svg" width="220" alt="Meer, mobiel"> | Op desktop staan deze onderdelen direct in de bovenbalk. |
 
-De gebruikersnaam is na het aanmaken niet meer te wijzigen, net als in de API. Bij een gebruiker met bestellingen staat onder de verwijderknop waarom verwijderen niet kan. *Meer* bestaat alleen op mobiel en bevat de beheeronderdelen die niet in de tabbalk passen.
+De beheerder kan de gebruikersnaam van een ander account wijzigen; die gebruiker logt daarna in met de nieuwe naam. Bij een gebruiker met bestellingen staat onder de verwijderknop waarom verwijderen niet kan. *Meer* bestaat alleen op mobiel en bevat de beheeronderdelen die niet in de tabbalk passen.
 
 #### Donkere modus
 

@@ -19,13 +19,14 @@ export const actions: Actions = {
 	save: async (event) => {
 		const form = await event.request.formData();
 		const body: components['schemas']['UpdateUserRequest'] = {
+			username: field(form, 'username').trim(),
 			role: field(form, 'role'),
 			is18Plus: form.has('is18Plus')
 		};
 		const response = await api(event, `/api/users/${event.params.id}`, jsonBody('PUT', body));
 		if (response.ok) redirect(303, `/gebruikers/${event.params.id}?opgeslagen`);
 		if (response.status === 404) error(404, 'Deze gebruiker bestaat niet.');
-		return fail(400, { errors: await userErrors(response) });
+		return fail(400, { values: body, errors: await userErrors(response) });
 	},
 	password: async (event) => {
 		const form = await event.request.formData();

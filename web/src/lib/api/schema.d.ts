@@ -406,6 +406,7 @@ export interface components {
             password: string;
         };
         UpdateUserRequest: {
+            username: string;
             role: string;
             is18Plus: boolean;
         };

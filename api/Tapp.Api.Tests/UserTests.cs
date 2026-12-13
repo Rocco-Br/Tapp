@@ -106,11 +106,38 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
         var user = await CreateUser("promote-me", Roles.Guest);
         var client = await LoginAsAdmin();
 
-        var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest(Roles.Employee, true));
+        var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("promote-me", Roles.Employee, true));
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains(new UserDto(user.Id, "promote-me", Roles.Employee, true), users!);
+    }
+
+    [Fact]
+    public async Task Update_renames_user_who_can_log_in_with_new_name()
+    {
+        var user = await CreateUser("old-name", Roles.Guest);
+        var client = await LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("new-name", Roles.Guest, false));
+
+        Assert.Equal(new UserDto(user.Id, "new-name", Roles.Guest, false), await response.Content.ReadFromJsonAsync<UserDto>());
+        var guest = await LoginAs("new-name", "secret");
+        Assert.Equal(new MeResponse("new-name", Roles.Guest, false), await guest.GetFromJsonAsync<MeResponse>("/api/auth/me"));
+    }
+
+    [Theory]
+    [InlineData("taken-name", "DuplicateUserName")]
+    [InlineData("no spaces", "InvalidUserName")]
+    public async Task Update_rename_returns_identity_error_code(string username, string code)
+    {
+        await CreateUser("taken-name", Roles.Guest);
+        var user = await CreateUser($"rename-{code}", Roles.Guest);
+        var client = await LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest(username, Roles.Guest, false));
+
+        Assert.Contains(code, await ErrorCodes(response));
     }
 
     [Fact]
@@ -120,7 +147,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
         var me = users!.Single(u => u.Username == ApiFactory.AdminUsername);
 
-        var response = await client.PutAsJsonAsync($"/api/users/{me.Id}", new UpdateUserRequest(Roles.Guest, false));
+        var response = await client.PutAsJsonAsync($"/api/users/{me.Id}", new UpdateUserRequest(me.Username, Roles.Guest, false));
 
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
@@ -130,7 +157,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var client = await LoginAsAdmin();
 
-        var response = await client.PutAsJsonAsync("/api/users/unknown", new UpdateUserRequest(Roles.Guest, false));
+        var response = await client.PutAsJsonAsync("/api/users/unknown", new UpdateUserRequest("unknown", Roles.Guest, false));
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
@@ -141,7 +168,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
         var user = await CreateUser("keep-role", Roles.Guest);
         var client = await LoginAsAdmin();
 
-        var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("Owner", false));
+        var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("keep-role", "Owner", false));
 
         Assert.Contains("InvalidRole", await ErrorCodes(response));
     }

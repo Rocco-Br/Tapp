@@ -30,7 +30,7 @@
 		errors?: Errors;
 	} = $props();
 
-	const current = $derived(user ?? values);
+	const current = $derived(values ?? user);
 
 	const roles = ['Guest', 'Employee', 'Admin'].map((value) => ({
 		value,
@@ -71,7 +71,7 @@
 			autocomplete="off"
 			required
 			maxlength={256}
-			readonly={!!user}
+			readonly={self}
 			value={current?.username ?? ''}
 			error={errors?.username}
 		/>

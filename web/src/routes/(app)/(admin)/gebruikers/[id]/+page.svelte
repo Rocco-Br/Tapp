@@ -12,6 +12,7 @@
 {#key data.selected.id}
 	<UserForm
 		user={data.selected}
+		values={form?.values}
 		self={data.self}
 		saved={data.saved}
 		passwordSet={form?.passwordSet}
