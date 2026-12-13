@@ -66,7 +66,7 @@ Prioriteit volgens MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (nu niet).
 |---|---|---|---|---|
 | FE-01 | Gebruikers loggen in met gebruikersnaam en wachtwoord en kunnen uitloggen | Alle | M | Gebouwd (API) |
 | FE-02 | Er is geen openbare registratie: de beheerder maakt accounts aan, kiest de rol en geeft aan of iemand 18+ is | Admin | M | Gebouwd (API) |
-| FE-03 | De beheerder kan gebruikers bekijken, wijzigen (rol, 18+) en verwijderen | Admin | M | Gebouwd (API) |
+| FE-03 | De beheerder kan gebruikers bekijken, wijzigen (naam, rol, 18+), een nieuw wachtwoord geven en verwijderen | Admin | M | Gebouwd (API) |
 | FE-04 | De beheerder beheert producten: naam, omschrijving, categorie, prijs, foto, 18+, verborgen | Admin | M | Gebouwd (API) |
 | FE-05 | Een product kan optiegroepen hebben (bijvoorbeeld "Type: Zero of Normaal"); de gast kiest precies één optie per groep | Admin, gast | S | Gebouwd (API) |
 | FE-06 | De beheerder beheert voorraaditems (naam, eenheid) en past de hoeveelheid aan met een reden; iedere aanpassing wordt gelogd | Admin | M | Gebouwd (API) |
@@ -221,7 +221,7 @@ Bron: [`diagrams/use-cases.puml`](diagrams/use-cases.puml)
 | UC-08 | Beheerder | Product toevoegen, wijzigen, verbergen of verwijderen, inclusief optiegroepen, voorraadverbruik en foto. |
 | UC-09 | Beheerder | Voorraaditem toevoegen, wijzigen of verwijderen; hoeveelheid corrigeren met reden; mutatielog bekijken. |
 | UC-10 | Beheerder | Event starten (voorraad meenemen of op 0 zetten, dat laatste wordt gelogd) en stoppen. |
-| UC-11 | Beheerder | Gebruiker aanmaken, rol en 18+ wijzigen, verwijderen. Een gebruiker met bestellingen kan niet verwijderd worden, en de beheerder kan zichzelf niet wijzigen of verwijderen. |
+| UC-11 | Beheerder | Gebruiker aanmaken, naam, rol en 18+ wijzigen, nieuw wachtwoord instellen, verwijderen. Een gebruiker met bestellingen kan niet verwijderd worden, en de beheerder kan zichzelf niet wijzigen of verwijderen. |
 
 ---
 
@@ -246,7 +246,7 @@ Per scherm staat de informatie in de volgorde waarin ze op het scherm staat, van
 | Voorraad | Medewerker, beheerder | Voorraaditems met eenheid en hoeveelheid, "Bijna op"; voor de beheerder ook correctie en mutatielog | Beheerder: toevoegen, wijzigen, verwijderen, corrigeren |
 | Producten | Beheerder | Producten met categorie, prijs, 18+ en zichtbaarheid; formulier met foto, velden, optiegroepen en voorraadverbruik | Toevoegen, wijzigen, verbergen, verwijderen, foto uploaden |
 | Events | Beheerder | Lopend event of het formulier om er een te starten, eerdere events | Starten (voorraad meenemen of op 0), stoppen |
-| Gebruikers | Beheerder | Gebruikers met rol en 18+; formulier van de gekozen gebruiker | Toevoegen, rol en 18+ wijzigen, verwijderen |
+| Gebruikers | Beheerder | Gebruikers met rol en 18+; formulier van de gekozen gebruiker | Toevoegen, naam, rol en 18+ wijzigen, nieuw wachtwoord instellen, verwijderen |
 | Meer | Beheerder (mobiel) | Beheeronderdelen en accountinstellingen | Naar producten, events, gebruikers, account, uitloggen |
 
 "Bijna op" is een regel in de interface (5 stuks of minder) en wordt niet in de database opgeslagen.
