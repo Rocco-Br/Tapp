@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Tapp.Api.Auth;
@@ -8,6 +9,8 @@ namespace Tapp.Api.Stock;
 public record StockItemDto(int Id, string Name, string Unit, int Quantity, int LowAt);
 
 public record StockItemRequest(string Name, string Unit, int LowAt);
+
+public record StockCorrectionRequest(int Delta, string Reason);
 
 public static class StockEndpoints
 {
@@ -59,6 +62,52 @@ public static class StockEndpoints
             await db.StockItems.Where(i => i.Id == id).ExecuteDeleteAsync() > 0
                 ? TypedResults.NoContent()
                 : TypedResults.NotFound());
+
+        admin.MapPost("/{id:int}/corrections", async Task<Results<Ok<StockItemDto>, NotFound, ValidationProblem>> (
+            int id, StockCorrectionRequest request, ClaimsPrincipal principal, AppDbContext db) =>
+        {
+            var errors = new Dictionary<string, string[]>();
+            if (request.Delta == 0)
+            {
+                errors["DeltaZero"] = ["Delta cannot be 0."];
+            }
+            if (string.IsNullOrWhiteSpace(request.Reason))
+            {
+                errors["ReasonRequired"] = ["Reason is required."];
+            }
+            else if (request.Reason.Trim().Length > 200)
+            {
+                errors["ReasonTooLong"] = ["Reason is at most 200 characters."];
+            }
+            if (errors.Count > 0)
+            {
+                return TypedResults.ValidationProblem(errors);
+            }
+
+            await using var transaction = await db.Database.BeginTransactionAsync();
+            var updated = await db.StockItems
+                .Where(i => i.Id == id && i.Quantity + request.Delta >= 0)
+                .ExecuteUpdateAsync(s => s.SetProperty(i => i.Quantity, i => i.Quantity + request.Delta));
+            if (updated == 0)
+            {
+                return await db.StockItems.AnyAsync(i => i.Id == id)
+                    ? TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["BelowZero"] = ["Stock cannot go below 0."] })
+                    : TypedResults.NotFound();
+            }
+
+            db.StockLogs.Add(new StockLogEntry
+            {
+                StockItemId = id,
+                Delta = request.Delta,
+                Reason = request.Reason.Trim(),
+                User = principal.Identity!.Name!,
+                At = DateTime.UtcNow,
+            });
+            await db.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return TypedResults.Ok(ToDto(await db.StockItems.AsNoTracking().SingleAsync(i => i.Id == id)));
+        });
     }
 
     private static StockItemDto ToDto(StockItem item) => new(item.Id, item.Name, item.Unit, item.Quantity, item.LowAt);

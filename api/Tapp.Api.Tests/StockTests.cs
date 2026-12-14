@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.EntityFrameworkCore;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
 using Tapp.Api.Stock;
@@ -122,5 +123,85 @@ public class StockTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, again.StatusCode);
         Assert.DoesNotContain(await client.GetFromJsonAsync<List<StockItemDto>>("/api/stock"), i => i.Id == item.Id);
+    }
+
+    private Task<List<StockLogEntry>> LogOf(int itemId) =>
+        api.InDb(db => db.StockLogs.Where(e => e.StockItemId == itemId).ToListAsync());
+
+    [Fact]
+    public async Task Correction_changes_quantity_and_logs_who_why_and_when()
+    {
+        var item = await AddItem("Pils", 4);
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync($"/api/stock/{item.Id}/corrections", new StockCorrectionRequest(24, " Aangevuld "));
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(28, (await response.Content.ReadFromJsonAsync<StockItemDto>())!.Quantity);
+        var entry = Assert.Single(await LogOf(item.Id));
+        Assert.Equal((24, "Aangevuld", ApiFactory.AdminUsername), (entry.Delta, entry.Reason, entry.User));
+        Assert.Equal(DateTimeKind.Utc, entry.At.Kind);
+        Assert.InRange(entry.At, DateTime.UtcNow.AddMinutes(-1), DateTime.UtcNow);
+    }
+
+    [Fact]
+    public async Task Correction_below_zero_is_refused_and_changes_nothing()
+    {
+        var item = await AddItem("Bijna leeg", 3);
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync($"/api/stock/{item.Id}/corrections", new StockCorrectionRequest(-4, "Kapot"));
+
+        Assert.Contains("BelowZero", await ApiFactory.ErrorCodes(response));
+        Assert.Equal(3, (await api.InDb(db => db.StockItems.SingleAsync(i => i.Id == item.Id))).Quantity);
+        Assert.Empty(await LogOf(item.Id));
+    }
+
+    [Theory]
+    [InlineData(0, "Telling", "DeltaZero")]
+    [InlineData(5, " ", "ReasonRequired")]
+    public async Task Correction_returns_error_code(int delta, string reason, string code)
+    {
+        var item = await AddItem($"Fout {code}", 10);
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync($"/api/stock/{item.Id}/corrections", new StockCorrectionRequest(delta, reason));
+
+        Assert.Contains(code, await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Correction_of_unknown_item_returns_404()
+    {
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/stock/999999/corrections", new StockCorrectionRequest(1, "Telling"));
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Correction_is_forbidden_for_employees()
+    {
+        var item = await AddItem("Niet aankomen", 10);
+        await api.CreateUser("stock-corrector", Roles.Employee);
+        var client = await api.LoginAs("stock-corrector", "secret");
+
+        var response = await client.PostAsJsonAsync($"/api/stock/{item.Id}/corrections", new StockCorrectionRequest(1, "Telling"));
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Delete_removes_item_with_its_log()
+    {
+        var item = await AddItem("Met log", 1);
+        var client = await api.LoginAsAdmin();
+        await client.PostAsJsonAsync($"/api/stock/{item.Id}/corrections", new StockCorrectionRequest(1, "Telling"));
+
+        var response = await client.DeleteAsync($"/api/stock/{item.Id}");
+
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        Assert.Empty(await LogOf(item.Id));
     }
 }

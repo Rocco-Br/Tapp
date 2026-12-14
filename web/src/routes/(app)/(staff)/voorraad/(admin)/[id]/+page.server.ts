@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { api } from '#lib/server/api.js';
-import { missingItem, saveItem } from '#lib/server/stock.js';
+import { correctItem, missingItem, saveItem } from '#lib/server/stock.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params, parent, url }) => {
@@ -11,6 +11,7 @@ export const load: PageServerLoad = async ({ params, parent, url }) => {
 };
 
 export const actions: Actions = {
+	correct: correctItem,
 	save: (event) => saveItem(event, 'PUT', `/api/stock/${event.params.id}`),
 	delete: async (event) => {
 		const response = await api(event, `/api/stock/${event.params.id}`, { method: 'DELETE' });

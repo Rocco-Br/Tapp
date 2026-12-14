@@ -2,6 +2,7 @@
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Panel from '../Panel.svelte';
+	import StockCorrection from '../StockCorrection.svelte';
 	import StockItemForm from '../StockItemForm.svelte';
 	import type { PageProps } from './$types';
 
@@ -23,6 +24,17 @@
 			{#if low}<Badge tone="danger">Bijna op</Badge>{/if}
 		</p>
 	</div>
+
+	<section>
+		<h3>Correctie</h3>
+		{#key item.id}
+			<StockCorrection
+				values={form?.correction}
+				done={form?.corrected}
+				errors={form?.correctionErrors}
+			/>
+		{/key}
+	</section>
 
 	<section>
 		<h3>Wijzigen</h3>
