@@ -6,12 +6,13 @@
 	import StockCorrection from '../StockCorrection.svelte';
 	import StockLog from '../StockLog.svelte';
 	import StockItemForm from '../StockItemForm.svelte';
+	import { stockLabel } from '#lib/stock.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
 
 	const item = $derived(data.selected);
-	const low = $derived(item.quantity <= item.lowAt);
+	const label = $derived(stockLabel(item));
 </script>
 
 <svelte:head>
@@ -21,9 +22,9 @@
 <Panel title={item.name}>
 	<div class="summary">
 		<p class="muted">Eenheid: {item.unit}</p>
-		<p class="quantity" class:low>
+		<p class="quantity" class:low={label}>
 			<strong>{item.quantity.toLocaleString('nl-NL')}</strong>
-			{#if low}<Badge tone="danger">Bijna op</Badge>{/if}
+			{#if label}<Badge tone="danger">{label}</Badge>{/if}
 		</p>
 	</div>
 
