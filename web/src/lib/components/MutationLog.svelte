@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { components } from '#lib/api/schema.js';
+	type Entry = { id: number; delta: number; reason: string; user: string; at: string };
 
-	let { log }: { log: components['schemas']['StockLogEntryDto'][] } = $props();
+	let { entries }: { entries: Entry[] } = $props();
 
 	const when = new Intl.DateTimeFormat('nl-NL', {
 		day: 'numeric',
@@ -12,9 +12,9 @@
 	});
 </script>
 
-{#if log.length}
+{#if entries.length}
 	<ul>
-		{#each log as entry (entry.id)}
+		{#each entries as entry (entry.id)}
 			<li>
 				<strong class:minus={entry.delta < 0}>
 					{entry.delta < 0 ? '−' : '+'}{Math.abs(entry.delta).toLocaleString('nl-NL')}
@@ -28,7 +28,7 @@
 		{/each}
 	</ul>
 {:else}
-	<p class="muted">Nog geen correcties.</p>
+	<p class="muted">Nog geen mutaties.</p>
 {/if}
 
 <style>

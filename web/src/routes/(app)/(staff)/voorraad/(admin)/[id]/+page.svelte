@@ -2,9 +2,9 @@
 	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import MutationLog from '#lib/components/MutationLog.svelte';
 	import Panel from '../Panel.svelte';
 	import StockCorrection from '../StockCorrection.svelte';
-	import StockLog from '../StockLog.svelte';
 	import StockItemForm from '../StockItemForm.svelte';
 	import { stockLabel } from '#lib/stock.js';
 	import type { PageProps } from './$types';
@@ -41,7 +41,7 @@
 
 	<section>
 		<h3>Mutatielog</h3>
-		<StockLog log={data.log} />
+		<MutationLog entries={data.log} />
 	</section>
 
 	<section>
