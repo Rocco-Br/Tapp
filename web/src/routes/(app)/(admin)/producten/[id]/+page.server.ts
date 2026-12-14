@@ -1,13 +1,13 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { api } from '#lib/server/api.js';
-import { missingProduct, saveProduct } from '#lib/server/products.js';
+import { loadStockItems, missingProduct, saveProduct } from '#lib/server/products.js';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ params, parent, url }) => {
-	const { products } = await parent();
-	const selected = products.find((product) => String(product.id) === params.id);
+export const load: PageServerLoad = async (event) => {
+	const [{ products }, stockItems] = await Promise.all([event.parent(), loadStockItems(event)]);
+	const selected = products.find((product) => String(product.id) === event.params.id);
 	if (!selected) error(404, missingProduct);
-	return { selected, saved: url.searchParams.has('opgeslagen') };
+	return { selected, stockItems, saved: event.url.searchParams.has('opgeslagen') };
 };
 
 export const actions: Actions = {

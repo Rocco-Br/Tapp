@@ -25,6 +25,10 @@ export const actions: Actions = {
 	delete: async (event) => {
 		const response = await api(event, `/api/stock/${event.params.id}`, { method: 'DELETE' });
 		if (response.ok || response.status === 404) redirect(303, '/voorraad');
+		if (response.status === 409)
+			return fail(409, {
+				deleteError: 'Kan niet: dit item wordt gebruikt door een product.'
+			});
 		return fail(400, { deleteError: 'Verwijderen lukt nu niet. Probeer het opnieuw.' });
 	}
 };

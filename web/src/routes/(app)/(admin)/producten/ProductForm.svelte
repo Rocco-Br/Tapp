@@ -4,6 +4,9 @@
 	import Button from '#lib/components/Button.svelte';
 	import Switch from '#lib/components/Switch.svelte';
 	import TextField from '#lib/components/TextField.svelte';
+	import type { components } from '#lib/api/schema.js';
+	import type { StockRow } from '#lib/products.js';
+	import StockUsage from './StockUsage.svelte';
 
 	type Values = {
 		name: string;
@@ -12,23 +15,30 @@
 		price: string;
 		is18Plus: boolean;
 		isHidden: boolean;
+		stockAmounts: StockRow[];
 	};
 
 	let {
 		action,
 		values,
 		categories,
+		stockItems,
 		saved = false,
 		errors
 	}: {
 		action?: string;
 		values?: Values;
 		categories: string[];
+		stockItems: components['schemas']['StockItemDto'][];
 		saved?: boolean;
-		errors?: Partial<Record<'name' | 'description' | 'category' | 'price' | 'form', string>>;
+		errors?: Partial<
+			Record<'name' | 'description' | 'category' | 'price' | 'stock' | 'form', string>
+		>;
 	} = $props();
 
 	const id = $props.id();
+	const initial = () => structuredClone(values?.stockAmounts ?? []);
+	let stockAmounts = $state(initial());
 	let submitting = $state(false);
 </script>
 
@@ -95,6 +105,13 @@
 	</datalist>
 	<Switch label="Alleen 18+" name="is18Plus" checked={values?.is18Plus ?? false} />
 	<Switch label="Verborgen op het menu" name="isHidden" checked={values?.isHidden ?? false} />
+	<StockUsage
+		legend="Voorraadverbruik"
+		bind:rows={stockAmounts}
+		{stockItems}
+		error={errors?.stock}
+	/>
+	<input type="hidden" name="stockAmounts" value={JSON.stringify(stockAmounts)} />
 	<Button loading={submitting}>{submitting ? 'Bezig met opslaan…' : 'Opslaan'}</Button>
 </form>
 

@@ -372,6 +372,44 @@ namespace Tapp.Api.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Tapp.Api.Data.Product", b =>
+                {
+                    b.OwnsMany("Tapp.Api.Data.StockAmount", "StockAmounts", b1 =>
+                        {
+                            b1.Property<int>("ProductId")
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<int>("Id"));
+
+                            b1.Property<int>("Amount")
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("StockItemId")
+                                .HasColumnType("integer");
+
+                            b1.HasKey("ProductId", "Id");
+
+                            b1.HasIndex("StockItemId");
+
+                            b1.ToTable("ProductStockAmounts", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductId");
+
+                            b1.HasOne("Tapp.Api.Data.StockItem", null)
+                                .WithMany()
+                                .HasForeignKey("StockItemId")
+                                .OnDelete(DeleteBehavior.Restrict)
+                                .IsRequired();
+                        });
+
+                    b.Navigation("StockAmounts");
+                });
+
             modelBuilder.Entity("Tapp.Api.Data.StockLogEntry", b =>
                 {
                     b.HasOne("Tapp.Api.Data.StockItem", "StockItem")

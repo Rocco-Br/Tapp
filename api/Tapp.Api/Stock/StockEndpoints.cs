@@ -62,10 +62,16 @@ public static class StockEndpoints
             return TypedResults.Ok(ToDto(item));
         });
 
-        admin.MapDelete("/{id:int}", async Task<Results<NoContent, NotFound>> (int id, AppDbContext db) =>
-            await db.StockItems.Where(i => i.Id == id).ExecuteDeleteAsync() > 0
+        admin.MapDelete("/{id:int}", async Task<Results<NoContent, NotFound, Conflict>> (int id, AppDbContext db) =>
+        {
+            if (await db.Products.AnyAsync(p => p.StockAmounts.Any(a => a.StockItemId == id)))
+            {
+                return TypedResults.Conflict();
+            }
+            return await db.StockItems.Where(i => i.Id == id).ExecuteDeleteAsync() > 0
                 ? TypedResults.NoContent()
-                : TypedResults.NotFound());
+                : TypedResults.NotFound();
+        });
 
         admin.MapPost("/{id:int}/corrections", async Task<Results<Ok<StockItemDto>, NotFound, ValidationProblem>> (
             int id, StockCorrectionRequest request, ClaimsPrincipal principal, AppDbContext db) =>
