@@ -1,6 +1,5 @@
 using System.Net;
 using System.Net.Http.Json;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Tapp.Api.Auth;
@@ -45,13 +44,6 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
-    private static async Task<string[]> ErrorCodes(HttpResponseMessage response)
-    {
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        var problem = await response.Content.ReadFromJsonAsync<HttpValidationProblemDetails>();
-        return [.. problem!.Errors.Keys];
-    }
-
     [Fact]
     public async Task Create_adds_user_who_can_log_in()
     {
@@ -77,7 +69,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username, password, role, false));
 
-        Assert.Contains(code, await ErrorCodes(response));
+        Assert.Contains(code, await ApiFactory.ErrorCodes(response));
     }
 
     [Fact]
@@ -117,7 +109,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest(username, Roles.Guest, false));
 
-        Assert.Contains(code, await ErrorCodes(response));
+        Assert.Contains(code, await ApiFactory.ErrorCodes(response));
     }
 
     [Fact]
@@ -150,7 +142,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("keep-role", "Owner", false));
 
-        Assert.Contains("InvalidRole", await ErrorCodes(response));
+        Assert.Contains("InvalidRole", await ApiFactory.ErrorCodes(response));
     }
 
     [Fact]
@@ -208,7 +200,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         var response = await client.PostAsJsonAsync($"/api/users/{user.Id}/password", new SetPasswordRequest("12345"));
 
-        Assert.Contains("PasswordTooShort", await ErrorCodes(response));
+        Assert.Contains("PasswordTooShort", await ApiFactory.ErrorCodes(response));
         await api.LoginAs("short-reset", "secret");
     }
 

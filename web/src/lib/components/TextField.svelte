@@ -6,8 +6,13 @@
 		label,
 		error,
 		type = 'text',
+		value = $bindable(),
 		...rest
-	}: HTMLInputAttributes & { label: string; error?: string } = $props();
+	}: Omit<HTMLInputAttributes, 'value'> & {
+		label: string;
+		error?: string;
+		value?: string | number;
+	} = $props();
 
 	const id = $props.id();
 	let visible = $state(false);
@@ -19,6 +24,7 @@
 		<input
 			{...rest}
 			{id}
+			bind:value
 			type={type === 'password' && visible ? 'text' : type}
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={error ? `${id}-error` : undefined}
@@ -75,6 +81,7 @@
 	input {
 		flex: 1;
 		min-width: 0;
+		width: 100%;
 		min-height: 3rem;
 		padding: 0 1rem;
 		border: 0;
