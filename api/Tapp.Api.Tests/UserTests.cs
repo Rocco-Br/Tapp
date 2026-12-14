@@ -11,32 +11,12 @@ namespace Tapp.Api.Tests;
 
 public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 {
-    private async Task<HttpClient> LoginAs(string username, string password)
-    {
-        var client = api.CreateClient();
-        var response = await client.PostAsJsonAsync("/api/auth/login", new LoginRequest(username, password));
-        response.EnsureSuccessStatusCode();
-        return client;
-    }
-
-    private Task<HttpClient> LoginAsAdmin() => LoginAs(ApiFactory.AdminUsername, ApiFactory.AdminPassword);
-
-    private async Task<AppUser> CreateUser(string username, string role, bool is18Plus = false)
-    {
-        using var scope = api.Services.CreateScope();
-        var users = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
-        var user = new AppUser { UserName = username, Is18Plus = is18Plus };
-        await users.CreateAsync(user, "secret");
-        await users.AddToRoleAsync(user, role);
-        return user;
-    }
-
     [Fact]
     public async Task List_returns_users_alphabetically_with_role_and_18plus()
     {
-        var zoe = await CreateUser("Zoe", Roles.Employee, is18Plus: true);
-        var bram = await CreateUser("bram", Roles.Guest);
-        var client = await LoginAsAdmin();
+        var zoe = await api.CreateUser("Zoe", Roles.Employee, is18Plus: true);
+        var bram = await api.CreateUser("bram", Roles.Guest);
+        var client = await api.LoginAsAdmin();
 
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
 
@@ -49,8 +29,8 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task List_is_forbidden_for_staff()
     {
-        await CreateUser("listing-employee", Roles.Employee);
-        var client = await LoginAs("listing-employee", "secret");
+        await api.CreateUser("listing-employee", Roles.Employee);
+        var client = await api.LoginAs("listing-employee", "secret");
 
         var response = await client.GetAsync("/api/users");
 
@@ -75,14 +55,14 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Create_adds_user_who_can_log_in()
     {
-        var client = await LoginAsAdmin();
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest("new-guest", "secret", Roles.Guest, true));
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var created = await response.Content.ReadFromJsonAsync<UserDto>();
         Assert.Equal(new UserDto(created!.Id, "new-guest", Roles.Guest, true), created);
-        var guest = await LoginAs("new-guest", "secret");
+        var guest = await api.LoginAs("new-guest", "secret");
         Assert.Equal(new MeResponse("new-guest", Roles.Guest, true), await guest.GetFromJsonAsync<MeResponse>("/api/auth/me"));
     }
 
@@ -92,8 +72,8 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [InlineData("bad-role", "secret", "Owner", "InvalidRole")]
     public async Task Create_returns_identity_error_code(string username, string password, string role, string code)
     {
-        await CreateUser("taken", Roles.Guest);
-        var client = await LoginAsAdmin();
+        await api.CreateUser("taken", Roles.Guest);
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username, password, role, false));
 
@@ -103,8 +83,8 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Update_changes_role_and_18plus()
     {
-        var user = await CreateUser("promote-me", Roles.Guest);
-        var client = await LoginAsAdmin();
+        var user = await api.CreateUser("promote-me", Roles.Guest);
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("promote-me", Roles.Employee, true));
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
@@ -116,13 +96,13 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Update_renames_user_who_can_log_in_with_new_name()
     {
-        var user = await CreateUser("old-name", Roles.Guest);
-        var client = await LoginAsAdmin();
+        var user = await api.CreateUser("old-name", Roles.Guest);
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("new-name", Roles.Guest, false));
 
         Assert.Equal(new UserDto(user.Id, "new-name", Roles.Guest, false), await response.Content.ReadFromJsonAsync<UserDto>());
-        var guest = await LoginAs("new-name", "secret");
+        var guest = await api.LoginAs("new-name", "secret");
         Assert.Equal(new MeResponse("new-name", Roles.Guest, false), await guest.GetFromJsonAsync<MeResponse>("/api/auth/me"));
     }
 
@@ -131,9 +111,9 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [InlineData("no spaces", "InvalidUserName")]
     public async Task Update_rename_returns_identity_error_code(string username, string code)
     {
-        await CreateUser("taken-name", Roles.Guest);
-        var user = await CreateUser($"rename-{code}", Roles.Guest);
-        var client = await LoginAsAdmin();
+        await api.CreateUser("taken-name", Roles.Guest);
+        var user = await api.CreateUser($"rename-{code}", Roles.Guest);
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest(username, Roles.Guest, false));
 
@@ -143,7 +123,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Update_own_account_is_forbidden()
     {
-        var client = await LoginAsAdmin();
+        var client = await api.LoginAsAdmin();
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
         var me = users!.Single(u => u.Username == ApiFactory.AdminUsername);
 
@@ -155,7 +135,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Update_unknown_user_returns_404()
     {
-        var client = await LoginAsAdmin();
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PutAsJsonAsync("/api/users/unknown", new UpdateUserRequest("unknown", Roles.Guest, false));
 
@@ -165,8 +145,8 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Update_with_unknown_role_returns_error_code()
     {
-        var user = await CreateUser("keep-role", Roles.Guest);
-        var client = await LoginAsAdmin();
+        var user = await api.CreateUser("keep-role", Roles.Guest);
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("keep-role", "Owner", false));
 
@@ -176,8 +156,8 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Delete_removes_user()
     {
-        var user = await CreateUser("delete-me", Roles.Guest);
-        var client = await LoginAsAdmin();
+        var user = await api.CreateUser("delete-me", Roles.Guest);
+        var client = await api.LoginAsAdmin();
 
         var response = await client.DeleteAsync($"/api/users/{user.Id}");
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
@@ -189,7 +169,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Delete_own_account_is_forbidden()
     {
-        var client = await LoginAsAdmin();
+        var client = await api.LoginAsAdmin();
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
         var me = users!.Single(u => u.Username == ApiFactory.AdminUsername);
 
@@ -201,7 +181,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Delete_unknown_user_returns_404()
     {
-        var client = await LoginAsAdmin();
+        var client = await api.LoginAsAdmin();
 
         var response = await client.DeleteAsync("/api/users/unknown");
 
@@ -211,48 +191,48 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Set_password_lets_user_log_in_with_new_password()
     {
-        var user = await CreateUser("forgot-password", Roles.Guest);
-        var client = await LoginAsAdmin();
+        var user = await api.CreateUser("forgot-password", Roles.Guest);
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PostAsJsonAsync($"/api/users/{user.Id}/password", new SetPasswordRequest("new-secret"));
 
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
-        await LoginAs("forgot-password", "new-secret");
+        await api.LoginAs("forgot-password", "new-secret");
     }
 
     [Fact]
     public async Task Set_password_shorter_than_6_returns_error_code()
     {
-        var user = await CreateUser("short-reset", Roles.Guest);
-        var client = await LoginAsAdmin();
+        var user = await api.CreateUser("short-reset", Roles.Guest);
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PostAsJsonAsync($"/api/users/{user.Id}/password", new SetPasswordRequest("12345"));
 
         Assert.Contains("PasswordTooShort", await ErrorCodes(response));
-        await LoginAs("short-reset", "secret");
+        await api.LoginAs("short-reset", "secret");
     }
 
     [Fact]
     public async Task Set_password_lifts_lockout()
     {
-        var user = await CreateUser("locked-out", Roles.Guest);
+        var user = await api.CreateUser("locked-out", Roles.Guest);
         using (var scope = api.Services.CreateScope())
         {
             var users = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
             await users.SetLockoutEndDateAsync((await users.FindByIdAsync(user.Id))!, DateTimeOffset.UtcNow.AddMinutes(5));
         }
-        var client = await LoginAsAdmin();
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PostAsJsonAsync($"/api/users/{user.Id}/password", new SetPasswordRequest("new-secret"));
 
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
-        await LoginAs("locked-out", "new-secret");
+        await api.LoginAs("locked-out", "new-secret");
     }
 
     [Fact]
     public async Task Set_own_password_is_forbidden()
     {
-        var client = await LoginAsAdmin();
+        var client = await api.LoginAsAdmin();
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
         var me = users!.Single(u => u.Username == ApiFactory.AdminUsername);
 
@@ -264,7 +244,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Set_password_for_unknown_user_returns_404()
     {
-        var client = await LoginAsAdmin();
+        var client = await api.LoginAsAdmin();
 
         var response = await client.PostAsJsonAsync("/api/users/unknown/password", new SetPasswordRequest("new-secret"));
 
