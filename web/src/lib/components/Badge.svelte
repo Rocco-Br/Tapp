@@ -1,7 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	let { tone = 'neutral', children }: { tone?: 'neutral' | 'warn'; children: Snippet } = $props();
+	let {
+		tone = 'neutral',
+		children
+	}: { tone?: 'neutral' | 'warn' | 'danger'; children: Snippet } = $props();
 </script>
 
 <span class="badge {tone}">{@render children()}</span>
@@ -24,5 +27,10 @@
 	.warn {
 		background: var(--color-warn-bg);
 		color: var(--color-warn-text);
+	}
+
+	.danger {
+		background: var(--color-danger-bg);
+		color: var(--color-danger);
 	}
 </style>
