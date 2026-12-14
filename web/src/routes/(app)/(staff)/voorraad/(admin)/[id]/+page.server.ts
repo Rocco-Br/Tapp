@@ -25,6 +25,6 @@ export const actions: Actions = {
 	delete: async (event) => {
 		const response = await api(event, `/api/stock/${event.params.id}`, { method: 'DELETE' });
 		if (response.ok || response.status === 404) redirect(303, '/voorraad');
-		return fail(400, { errors: { form: 'Verwijderen lukt nu niet. Probeer het opnieuw.' } });
+		return fail(400, { deleteError: 'Verwijderen lukt nu niet. Probeer het opnieuw.' });
 	}
 };

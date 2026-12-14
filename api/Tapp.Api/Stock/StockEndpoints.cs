@@ -8,7 +8,7 @@ namespace Tapp.Api.Stock;
 
 public record StockItemDto(int Id, string Name, string Unit, int Quantity, int LowAt);
 
-public record StockItemRequest(string Name, string Unit, int LowAt);
+public record StockItemRequest(string Name, string Unit, int LowAt = 5);
 
 public record StockCorrectionRequest(int Delta, string Reason);
 
@@ -16,6 +16,8 @@ public record StockLogEntryDto(int Id, int Delta, string Reason, string User, Da
 
 public static class StockEndpoints
 {
+    private const int MaxDelta = 1_000_000;
+
     public static void MapStockEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/stock").RequireAuthorization(Policies.Staff);
@@ -73,6 +75,10 @@ public static class StockEndpoints
             {
                 errors["DeltaZero"] = ["Delta cannot be 0."];
             }
+            else if (request.Delta is > MaxDelta or < -MaxDelta)
+            {
+                errors["DeltaTooLarge"] = [$"Delta is at most {MaxDelta} either way."];
+            }
             if (string.IsNullOrWhiteSpace(request.Reason))
             {
                 errors["ReasonRequired"] = ["Reason is required."];
@@ -106,9 +112,10 @@ public static class StockEndpoints
                 At = DateTime.UtcNow,
             });
             await db.SaveChangesAsync();
+            var item = await db.StockItems.AsNoTracking().SingleAsync(i => i.Id == id);
             await transaction.CommitAsync();
 
-            return TypedResults.Ok(ToDto(await db.StockItems.AsNoTracking().SingleAsync(i => i.Id == id)));
+            return TypedResults.Ok(ToDto(item));
         });
 
         admin.MapGet("/{id:int}/log", async Task<Results<Ok<List<StockLogEntryDto>>, NotFound>> (int id, AppDbContext db) =>

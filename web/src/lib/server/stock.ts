@@ -34,6 +34,7 @@ export async function saveItem(event: RequestEvent, method: 'POST' | 'PUT', path
 
 const correctionMessages: Record<string, ['delta' | 'reason', string]> = {
 	DeltaZero: ['delta', 'Vul een aantal in, zoals +24 of −2.'],
+	DeltaTooLarge: ['delta', 'Vul maximaal 1.000.000 in.'],
 	BelowZero: ['delta', 'De voorraad kan niet onder 0'],
 	ReasonRequired: ['reason', 'Kies of typ een reden.'],
 	ReasonTooLong: ['reason', 'Gebruik maximaal 200 tekens.']

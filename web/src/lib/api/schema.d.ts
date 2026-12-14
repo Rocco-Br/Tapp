@@ -674,7 +674,10 @@ export interface components {
         StockItemRequest: {
             name: string;
             unit: string;
-            /** Format: int32 */
+            /**
+             * Format: int32
+             * @default 5
+             */
             lowAt: number;
         };
         StockLogEntryDto: {

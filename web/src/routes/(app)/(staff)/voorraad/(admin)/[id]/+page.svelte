@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Panel from '../Panel.svelte';
@@ -48,13 +49,16 @@
 			<StockItemForm
 				action="?/save"
 				values={form?.values ?? item}
-				saved={data.saved}
+				saved={data.saved && !form}
 				errors={form?.errors}
 			/>
 		{/key}
 	</section>
 
-	<section>
+	<section class="delete">
+		{#if form?.deleteError}
+			<Alert>{form.deleteError}</Alert>
+		{/if}
 		<ConfirmDialog
 			trigger="Voorraaditem verwijderen"
 			icon="trash"
@@ -86,6 +90,11 @@
 	strong {
 		font-size: 2.5rem;
 		line-height: 1;
+	}
+
+	.delete {
+		display: grid;
+		gap: 1rem;
 	}
 
 	.low strong {

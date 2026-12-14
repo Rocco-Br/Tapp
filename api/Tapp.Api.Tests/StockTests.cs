@@ -160,6 +160,7 @@ public class StockTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Theory]
     [InlineData(0, "Telling", "DeltaZero")]
     [InlineData(5, " ", "ReasonRequired")]
+    [InlineData(int.MinValue, "Telling", "DeltaTooLarge")]
     public async Task Correction_returns_error_code(int delta, string reason, string code)
     {
         var item = await AddItem($"Fout {code}", 10);
