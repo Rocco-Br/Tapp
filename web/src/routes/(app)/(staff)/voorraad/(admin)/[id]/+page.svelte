@@ -3,7 +3,7 @@
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import MutationLog from '#lib/components/MutationLog.svelte';
-	import Panel from '../Panel.svelte';
+	import Panel from '#lib/components/Panel.svelte';
 	import StockCorrection from '../StockCorrection.svelte';
 	import StockItemForm from '../StockItemForm.svelte';
 	import { stockLabel } from '#lib/stock.js';
@@ -19,7 +19,7 @@
 	<title>{item.name} · Voorraad · Tapp</title>
 </svelte:head>
 
-<Panel title={item.name}>
+<Panel back="/voorraad" backLabel="Voorraad" title={item.name}>
 	<div class="summary">
 		<p class="muted">Eenheid: {item.unit}</p>
 		<p class="quantity" class:low={label}>

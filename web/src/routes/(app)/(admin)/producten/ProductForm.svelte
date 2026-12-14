@@ -1,0 +1,113 @@
+<script lang="ts">
+	import { enhance } from '$app/forms';
+	import Alert from '#lib/components/Alert.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import Switch from '#lib/components/Switch.svelte';
+	import TextField from '#lib/components/TextField.svelte';
+
+	type Values = {
+		name: string;
+		description: string;
+		category: string;
+		price: string;
+		is18Plus: boolean;
+		isHidden: boolean;
+	};
+
+	let {
+		action,
+		values,
+		categories,
+		saved = false,
+		errors
+	}: {
+		action?: string;
+		values?: Values;
+		categories: string[];
+		saved?: boolean;
+		errors?: Partial<Record<'name' | 'description' | 'category' | 'price' | 'form', string>>;
+	} = $props();
+
+	const id = $props.id();
+	let submitting = $state(false);
+</script>
+
+<form
+	method="POST"
+	{action}
+	novalidate
+	use:enhance={() => {
+		submitting = true;
+		return async ({ update }) => {
+			await update({ reset: false });
+			submitting = false;
+		};
+	}}
+>
+	{#if errors?.form}
+		<Alert>{errors.form}</Alert>
+	{:else if saved}
+		<Alert variant="ok">Product opgeslagen</Alert>
+	{/if}
+	<TextField
+		label="Naam"
+		name="name"
+		autocomplete="off"
+		required
+		maxlength={100}
+		value={values?.name ?? ''}
+		error={errors?.name}
+	/>
+	<TextField
+		label="Beschrijving"
+		name="description"
+		multiline
+		maxlength={500}
+		value={values?.description ?? ''}
+		error={errors?.description}
+	/>
+	<div class="pair">
+		<TextField
+			label="Categorie"
+			name="category"
+			autocomplete="off"
+			list="{id}-categories"
+			required
+			maxlength={50}
+			value={values?.category ?? ''}
+			error={errors?.category}
+		/>
+		<TextField
+			label="Prijs (€)"
+			name="price"
+			inputmode="decimal"
+			autocomplete="off"
+			placeholder="0,00"
+			required
+			value={values?.price ?? ''}
+			error={errors?.price}
+		/>
+	</div>
+	<datalist id="{id}-categories">
+		{#each categories as category (category)}
+			<option value={category}></option>
+		{/each}
+	</datalist>
+	<Switch label="Alleen 18+" name="is18Plus" checked={values?.is18Plus ?? false} />
+	<Switch label="Verborgen op het menu" name="isHidden" checked={values?.isHidden ?? false} />
+	<Button loading={submitting}>{submitting ? 'Bezig met opslaan…' : 'Opslaan'}</Button>
+</form>
+
+<style>
+	form {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: start;
+		gap: 1rem;
+	}
+</style>

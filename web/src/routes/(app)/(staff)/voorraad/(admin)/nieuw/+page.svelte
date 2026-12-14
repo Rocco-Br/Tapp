@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Panel from '../Panel.svelte';
+	import Panel from '#lib/components/Panel.svelte';
 	import StockItemForm from '../StockItemForm.svelte';
 	import type { PageProps } from './$types';
 
@@ -10,6 +10,6 @@
 	<title>Nieuw voorraaditem · Tapp</title>
 </svelte:head>
 
-<Panel title="Nieuw voorraaditem">
+<Panel back="/voorraad" backLabel="Voorraad" title="Nieuw voorraaditem">
 	<StockItemForm values={form?.values} errors={form?.errors} />
 </Panel>

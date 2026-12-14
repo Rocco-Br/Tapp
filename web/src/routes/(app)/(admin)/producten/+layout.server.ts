@@ -6,5 +6,6 @@ import type { LayoutServerLoad } from './$types';
 export const load: LayoutServerLoad = async (event) => {
 	const response = await api(event, '/api/products');
 	if (!response.ok) error(502, 'Producten laden lukt nu niet. Probeer het zo opnieuw.');
-	return { products: (await response.json()) as components['schemas']['ProductDto'][] };
+	const products = (await response.json()) as components['schemas']['ProductDto'][];
+	return { products, categories: [...new Set(products.map((product) => product.category))] };
 };
