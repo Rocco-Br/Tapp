@@ -3,6 +3,7 @@
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Panel from '../Panel.svelte';
 	import StockCorrection from '../StockCorrection.svelte';
+	import StockLog from '../StockLog.svelte';
 	import StockItemForm from '../StockItemForm.svelte';
 	import type { PageProps } from './$types';
 
@@ -34,6 +35,11 @@
 				errors={form?.correctionErrors}
 			/>
 		{/key}
+	</section>
+
+	<section>
+		<h3>Mutatielog</h3>
+		<StockLog log={data.log} />
 	</section>
 
 	<section>

@@ -204,4 +204,42 @@ public class StockTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         Assert.Empty(await LogOf(item.Id));
     }
+
+    [Fact]
+    public async Task Log_lists_corrections_newest_first_with_username()
+    {
+        var item = await AddItem("Gelogd", 10);
+        var client = await api.LoginAsAdmin();
+        await client.PostAsJsonAsync($"/api/stock/{item.Id}/corrections", new StockCorrectionRequest(12, "Startvoorraad"));
+        await client.PostAsJsonAsync($"/api/stock/{item.Id}/corrections", new StockCorrectionRequest(-2, "Kapot"));
+
+        var log = await client.GetFromJsonAsync<List<StockLogEntryDto>>($"/api/stock/{item.Id}/log");
+
+        Assert.Equal(
+            [(-2, "Kapot", ApiFactory.AdminUsername), (12, "Startvoorraad", ApiFactory.AdminUsername)],
+            log!.Select(e => (e.Delta, e.Reason, e.User)));
+        Assert.True(log[0].At >= log[1].At);
+    }
+
+    [Fact]
+    public async Task Log_of_unknown_item_returns_404()
+    {
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.GetAsync("/api/stock/999999/log");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Log_is_forbidden_for_employees()
+    {
+        var item = await AddItem("Geheim", 1);
+        await api.CreateUser("log-reader", Roles.Employee);
+        var client = await api.LoginAs("log-reader", "secret");
+
+        var response = await client.GetAsync($"/api/stock/{item.Id}/log");
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
 }

@@ -1,13 +1,22 @@
 import { error, fail, redirect } from '@sveltejs/kit';
+import type { components } from '#lib/api/schema.js';
 import { api } from '#lib/server/api.js';
 import { correctItem, missingItem, saveItem } from '#lib/server/stock.js';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ params, parent, url }) => {
-	const { items } = await parent();
-	const selected = items.find((item) => String(item.id) === params.id);
-	if (!selected) error(404, missingItem);
-	return { selected, saved: url.searchParams.has('opgeslagen') };
+export const load: PageServerLoad = async (event) => {
+	const [{ items }, response] = await Promise.all([
+		event.parent(),
+		api(event, `/api/stock/${event.params.id}/log`)
+	]);
+	const selected = items.find((item) => String(item.id) === event.params.id);
+	if (!selected || response.status === 404) error(404, missingItem);
+	if (!response.ok) error(502, 'Mutatielog laden lukt nu niet. Probeer het zo opnieuw.');
+	return {
+		selected,
+		log: (await response.json()) as components['schemas']['StockLogEntryDto'][],
+		saved: event.url.searchParams.has('opgeslagen')
+	};
 };
 
 export const actions: Actions = {

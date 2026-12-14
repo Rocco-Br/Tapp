@@ -12,6 +12,8 @@ public record StockItemRequest(string Name, string Unit, int LowAt);
 
 public record StockCorrectionRequest(int Delta, string Reason);
 
+public record StockLogEntryDto(int Id, int Delta, string Reason, string User, DateTime At);
+
 public static class StockEndpoints
 {
     public static void MapStockEndpoints(this IEndpointRouteBuilder app)
@@ -108,6 +110,15 @@ public static class StockEndpoints
 
             return TypedResults.Ok(ToDto(await db.StockItems.AsNoTracking().SingleAsync(i => i.Id == id)));
         });
+
+        admin.MapGet("/{id:int}/log", async Task<Results<Ok<List<StockLogEntryDto>>, NotFound>> (int id, AppDbContext db) =>
+            await db.StockItems.AnyAsync(i => i.Id == id)
+                ? TypedResults.Ok(await db.StockLogs
+                    .Where(e => e.StockItemId == id)
+                    .OrderByDescending(e => e.At).ThenByDescending(e => e.Id)
+                    .Select(e => new StockLogEntryDto(e.Id, e.Delta, e.Reason, e.User, e.At))
+                    .ToListAsync())
+                : TypedResults.NotFound());
     }
 
     private static StockItemDto ToDto(StockItem item) => new(item.Id, item.Name, item.Unit, item.Quantity, item.LowAt);
