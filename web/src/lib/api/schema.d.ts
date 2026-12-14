@@ -810,6 +810,30 @@ export interface components {
             role: string;
             is18Plus: boolean;
         };
+        OptionDto: {
+            /** Format: int32 */
+            id: number;
+            name: string;
+            stockAmounts: components["schemas"]["StockAmountDto"][];
+        };
+        OptionGroupDto: {
+            /** Format: int32 */
+            id: number;
+            name: string;
+            options: components["schemas"]["OptionDto"][];
+        };
+        OptionGroupRequest: {
+            /** Format: int32 */
+            id: null | number;
+            name: string;
+            options: components["schemas"]["OptionRequest"][];
+        };
+        OptionRequest: {
+            /** Format: int32 */
+            id: null | number;
+            name: string;
+            stockAmounts: components["schemas"]["StockAmountDto"][];
+        };
         ProductDto: {
             /** Format: int32 */
             id: number;
@@ -821,6 +845,7 @@ export interface components {
             is18Plus: boolean;
             isHidden: boolean;
             stockAmounts: components["schemas"]["StockAmountDto"][];
+            optionGroups: components["schemas"]["OptionGroupDto"][];
         };
         ProductRequest: {
             name: string;
@@ -831,6 +856,7 @@ export interface components {
             is18Plus: boolean;
             isHidden: boolean;
             stockAmounts: components["schemas"]["StockAmountDto"][];
+            optionGroups: components["schemas"]["OptionGroupRequest"][];
         };
         SetPasswordRequest: {
             password: string;

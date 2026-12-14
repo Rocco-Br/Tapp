@@ -49,7 +49,12 @@
 	{#if error}
 		<p class="error" id="{id}-error"><Icon name="alert" size={16} />{error}</p>
 	{/if}
-	<button type="button" class="add" onclick={() => rows.push({ stockItemId: 0, amount: 1 })}>
+	<button
+		type="button"
+		class="add"
+		aria-label="Voorraaditem toevoegen"
+		onclick={() => rows.push({ stockItemId: 0, amount: 1 })}
+	>
 		<Icon name="plus" size={18} />Voorraaditem
 	</button>
 </fieldset>

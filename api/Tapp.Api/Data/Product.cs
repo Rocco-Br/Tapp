@@ -22,4 +22,6 @@ public class Product
     public bool IsHidden { get; set; }
 
     public List<StockAmount> StockAmounts { get; set; } = [];
+
+    public List<OptionGroup> OptionGroups { get; set; } = [];
 }

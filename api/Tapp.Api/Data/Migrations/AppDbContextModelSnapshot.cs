@@ -221,6 +221,52 @@ namespace Tapp.Api.Data.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Tapp.Api.Data.Option", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("OptionGroupId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OptionGroupId");
+
+                    b.ToTable("Options");
+                });
+
+            modelBuilder.Entity("Tapp.Api.Data.OptionGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("OptionGroups");
+                });
+
             modelBuilder.Entity("Tapp.Api.Data.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -372,6 +418,59 @@ namespace Tapp.Api.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Tapp.Api.Data.Option", b =>
+                {
+                    b.HasOne("Tapp.Api.Data.OptionGroup", null)
+                        .WithMany("Options")
+                        .HasForeignKey("OptionGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsMany("Tapp.Api.Data.StockAmount", "StockAmounts", b1 =>
+                        {
+                            b1.Property<int>("OptionId")
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<int>("Id"));
+
+                            b1.Property<int>("Amount")
+                                .HasColumnType("integer");
+
+                            b1.Property<int>("StockItemId")
+                                .HasColumnType("integer");
+
+                            b1.HasKey("OptionId", "Id");
+
+                            b1.HasIndex("StockItemId");
+
+                            b1.ToTable("OptionStockAmounts", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("OptionId");
+
+                            b1.HasOne("Tapp.Api.Data.StockItem", null)
+                                .WithMany()
+                                .HasForeignKey("StockItemId")
+                                .OnDelete(DeleteBehavior.Restrict)
+                                .IsRequired();
+                        });
+
+                    b.Navigation("StockAmounts");
+                });
+
+            modelBuilder.Entity("Tapp.Api.Data.OptionGroup", b =>
+                {
+                    b.HasOne("Tapp.Api.Data.Product", null)
+                        .WithMany("OptionGroups")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Tapp.Api.Data.Product", b =>
                 {
                     b.OwnsMany("Tapp.Api.Data.StockAmount", "StockAmounts", b1 =>
@@ -419,6 +518,16 @@ namespace Tapp.Api.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("StockItem");
+                });
+
+            modelBuilder.Entity("Tapp.Api.Data.OptionGroup", b =>
+                {
+                    b.Navigation("Options");
+                });
+
+            modelBuilder.Entity("Tapp.Api.Data.Product", b =>
+                {
+                    b.Navigation("OptionGroups");
                 });
 #pragma warning restore 612, 618
         }
