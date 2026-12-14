@@ -1,0 +1,76 @@
+<script lang="ts">
+	import Badge from '#lib/components/Badge.svelte';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import Panel from '../Panel.svelte';
+	import StockItemForm from '../StockItemForm.svelte';
+	import type { PageProps } from './$types';
+
+	let { data, form }: PageProps = $props();
+
+	const item = $derived(data.selected);
+	const low = $derived(item.quantity <= item.lowAt);
+</script>
+
+<svelte:head>
+	<title>{item.name} · Voorraad · Tapp</title>
+</svelte:head>
+
+<Panel title={item.name}>
+	<div class="summary">
+		<p class="muted">Eenheid: {item.unit}</p>
+		<p class="quantity" class:low>
+			<strong>{item.quantity.toLocaleString('nl-NL')}</strong>
+			{#if low}<Badge tone="danger">Bijna op</Badge>{/if}
+		</p>
+	</div>
+
+	<section>
+		<h3>Wijzigen</h3>
+		{#key item.id}
+			<StockItemForm
+				action="?/save"
+				values={form?.values ?? item}
+				saved={data.saved}
+				errors={form?.errors}
+			/>
+		{/key}
+	</section>
+
+	<section>
+		<ConfirmDialog
+			trigger="Voorraaditem verwijderen"
+			icon="trash"
+			title="{item.name} verwijderen?"
+			confirm="Verwijderen"
+			action="?/delete"
+		>
+			{item.name} verdwijnt uit de voorraad. Dit kun je niet ongedaan maken.
+		</ConfirmDialog>
+	</section>
+</Panel>
+
+<style>
+	.summary {
+		margin-top: -1.25rem;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	.quantity {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-top: 0.75rem;
+	}
+
+	strong {
+		font-size: 2.5rem;
+		line-height: 1;
+	}
+
+	.low strong {
+		color: var(--color-danger);
+	}
+</style>
