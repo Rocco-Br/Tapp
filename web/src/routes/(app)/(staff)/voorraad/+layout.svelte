@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import Badge from '#lib/components/Badge.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import SearchField from '#lib/components/SearchField.svelte';
+	import { stockLabel } from '#lib/stock.js';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -11,18 +14,33 @@
 		const q = query.trim().toLowerCase();
 		return data.items.filter((item) => item.name.toLowerCase().includes(q));
 	});
-	const lowCount = $derived(data.items.filter((item) => item.quantity <= item.lowAt).length);
+	const admin = $derived(data.user.role === 'Admin');
+	const detail = $derived(page.url.pathname !== '/voorraad');
+	const count = (label: string) => data.items.filter((item) => stockLabel(item) === label).length;
+	const summary = $derived(
+		[
+			`${data.items.length} ${data.items.length === 1 ? 'voorraaditem' : 'voorraaditems'}`,
+			count('Op') && `${count('Op')} op`,
+			count('Bijna op') && `${count('Bijna op')} bijna op`
+		]
+			.filter(Boolean)
+			.join(' · ')
+	);
 </script>
 
-<div class="stock">
+<div class="stock" class:admin class:detail>
 	<header>
-		<h1>Voorraad</h1>
-		<p class="muted">
-			{data.items.length}
-			{data.items.length === 1 ? 'voorraaditem' : 'voorraaditems'}{lowCount
-				? ` · ${lowCount} bijna op`
-				: ''}
-		</p>
+		<div>
+			<h1>Voorraad</h1>
+			<p class="muted">{summary}</p>
+		</div>
+		{#if admin}
+			<div class="new">
+				<Button href="/voorraad/nieuw" icon="plus">
+					<span class="short">Nieuw</span><span class="long">Nieuw voorraaditem</span>
+				</Button>
+			</div>
+		{/if}
 	</header>
 
 	<section class="list" aria-label="Voorraad">
@@ -38,14 +56,30 @@
 				</div>
 				<ul>
 					{#each items as item (item.id)}
-						{@const low = item.quantity <= item.lowAt}
-						<li class="row" class:low>
+						{@const label = stockLabel(item)}
+						{#snippet cells()}
 							<span class="name">{item.name}</span>
 							<span class="unit">{item.unit}</span>
 							<span class="quantity">{item.quantity.toLocaleString('nl-NL')}</span>
 							<span class="badge">
-								{#if low}<Badge tone="danger">Bijna op</Badge>{/if}
+								{#if label}<Badge tone="danger">{label}</Badge>{/if}
 							</span>
+						{/snippet}
+						<li class:low={label}>
+							{#if admin}
+								<a
+									class="row"
+									href="/voorraad/{item.id}"
+									aria-current={String(item.id) === page.params.id
+										? 'page'
+										: undefined}
+								>
+									{@render cells()}
+									<Icon name="chevron-right" />
+								</a>
+							{:else}
+								<div class="row">{@render cells()}</div>
+							{/if}
 						</li>
 					{/each}
 				</ul>
@@ -59,10 +93,23 @@
 		</div>
 	</section>
 
-	{@render children()}
+	{#if admin}
+		<section class="panel">
+			{@render children()}
+		</section>
+	{:else}
+		{@render children()}
+	{/if}
 </div>
 
 <style>
+	header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
 	h1 {
 		margin: 0;
 	}
@@ -84,8 +131,8 @@
 
 	.row {
 		display: grid;
-		grid-template-columns: 1fr auto auto;
-		grid-template-areas: 'name badge quantity' 'unit badge quantity';
+		grid-template-columns: 1fr auto auto auto;
+		grid-template-areas: 'name badge quantity chevron' 'unit badge quantity chevron';
 		align-items: center;
 		column-gap: 0.75rem;
 		padding: 0.75rem 1rem;
@@ -129,13 +176,73 @@
 		grid-area: badge;
 	}
 
+	.row > :global(svg) {
+		grid-area: chevron;
+		color: var(--color-muted);
+	}
+
+	.row[aria-current='page'] {
+		background: var(--color-accent-bg);
+		box-shadow: inset 3px 0 var(--color-primary);
+	}
+
+	.new {
+		position: fixed;
+		right: 1rem;
+		bottom: calc(var(--tabbar-height) + 1rem);
+		z-index: 1;
+	}
+
+	.long {
+		display: none;
+	}
+
 	.empty {
 		margin: 0;
 		padding: 2rem 1rem;
 		text-align: center;
 	}
 
+	@media (max-width: 63.999rem) {
+		.admin .list {
+			padding-bottom: 4.5rem;
+		}
+
+		.stock:not(.detail) .panel,
+		.detail header,
+		.detail .list {
+			display: none;
+		}
+	}
+
 	@media (min-width: 64rem) {
+		.admin {
+			display: grid;
+			grid-template-columns: minmax(0, 17fr) minmax(0, 11fr);
+			align-items: start;
+			gap: 0 2rem;
+		}
+
+		header {
+			grid-column: 1 / -1;
+		}
+
+		.new {
+			position: static;
+		}
+
+		.short {
+			display: none;
+		}
+
+		.long {
+			display: inline;
+		}
+
+		.row > :global(svg) {
+			display: none;
+		}
+
 		.row {
 			grid-template-columns: 7fr 5fr 3fr 3fr;
 			grid-template-areas: 'name unit quantity badge';
