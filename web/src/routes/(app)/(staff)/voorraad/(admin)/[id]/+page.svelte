@@ -1,14 +1,18 @@
 <script lang="ts">
+	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import MutationLog from '#lib/components/MutationLog.svelte';
 	import Panel from '../Panel.svelte';
+	import StockCorrection from '../StockCorrection.svelte';
 	import StockItemForm from '../StockItemForm.svelte';
+	import { stockLabel } from '#lib/stock.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
 
 	const item = $derived(data.selected);
-	const low = $derived(item.quantity <= item.lowAt);
+	const label = $derived(stockLabel(item));
 </script>
 
 <svelte:head>
@@ -18,11 +22,27 @@
 <Panel title={item.name}>
 	<div class="summary">
 		<p class="muted">Eenheid: {item.unit}</p>
-		<p class="quantity" class:low>
+		<p class="quantity" class:low={label}>
 			<strong>{item.quantity.toLocaleString('nl-NL')}</strong>
-			{#if low}<Badge tone="danger">Bijna op</Badge>{/if}
+			{#if label}<Badge tone="danger">{label}</Badge>{/if}
 		</p>
 	</div>
+
+	<section>
+		<h3>Correctie</h3>
+		{#key item.id}
+			<StockCorrection
+				values={form?.correction}
+				done={form?.corrected}
+				errors={form?.correctionErrors}
+			/>
+		{/key}
+	</section>
+
+	<section>
+		<h3>Mutatielog</h3>
+		<MutationLog entries={data.log} />
+	</section>
 
 	<section>
 		<h3>Wijzigen</h3>
@@ -30,13 +50,16 @@
 			<StockItemForm
 				action="?/save"
 				values={form?.values ?? item}
-				saved={data.saved}
+				saved={data.saved && !form}
 				errors={form?.errors}
 			/>
 		{/key}
 	</section>
 
-	<section>
+	<section class="delete">
+		{#if form?.deleteError}
+			<Alert>{form.deleteError}</Alert>
+		{/if}
 		<ConfirmDialog
 			trigger="Voorraaditem verwijderen"
 			icon="trash"
@@ -68,6 +91,11 @@
 	strong {
 		font-size: 2.5rem;
 		line-height: 1;
+	}
+
+	.delete {
+		display: grid;
+		gap: 1rem;
 	}
 
 	.low strong {

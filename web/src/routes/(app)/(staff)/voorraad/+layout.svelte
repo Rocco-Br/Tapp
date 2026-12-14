@@ -4,6 +4,7 @@
 	import Button from '#lib/components/Button.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import SearchField from '#lib/components/SearchField.svelte';
+	import { stockLabel } from '#lib/stock.js';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -15,19 +16,23 @@
 	});
 	const admin = $derived(data.user.role === 'Admin');
 	const detail = $derived(page.url.pathname !== '/voorraad');
-	const lowCount = $derived(data.items.filter((item) => item.quantity <= item.lowAt).length);
+	const count = (label: string) => data.items.filter((item) => stockLabel(item) === label).length;
+	const summary = $derived(
+		[
+			`${data.items.length} ${data.items.length === 1 ? 'voorraaditem' : 'voorraaditems'}`,
+			count('Op') && `${count('Op')} op`,
+			count('Bijna op') && `${count('Bijna op')} bijna op`
+		]
+			.filter(Boolean)
+			.join(' · ')
+	);
 </script>
 
 <div class="stock" class:admin class:detail>
 	<header>
 		<div>
 			<h1>Voorraad</h1>
-			<p class="muted">
-				{data.items.length}
-				{data.items.length === 1 ? 'voorraaditem' : 'voorraaditems'}{lowCount
-					? ` · ${lowCount} bijna op`
-					: ''}
-			</p>
+			<p class="muted">{summary}</p>
 		</div>
 		{#if admin}
 			<div class="new">
@@ -51,16 +56,16 @@
 				</div>
 				<ul>
 					{#each items as item (item.id)}
-						{@const low = item.quantity <= item.lowAt}
+						{@const label = stockLabel(item)}
 						{#snippet cells()}
 							<span class="name">{item.name}</span>
 							<span class="unit">{item.unit}</span>
 							<span class="quantity">{item.quantity.toLocaleString('nl-NL')}</span>
 							<span class="badge">
-								{#if low}<Badge tone="danger">Bijna op</Badge>{/if}
+								{#if label}<Badge tone="danger">{label}</Badge>{/if}
 							</span>
 						{/snippet}
-						<li class:low>
+						<li class:low={label}>
 							{#if admin}
 								<a
 									class="row"

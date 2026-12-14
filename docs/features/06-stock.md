@@ -6,7 +6,7 @@
 
 ## Acceptance criteria
 
-- List of stock items, alphabetical, with unit and quantity. Items at or below their threshold get the red label "Bijna op".
+- List of stock items, alphabetical, with unit and quantity. Items at or below their threshold get the red label "Bijna op", and items at 0 get "Op".
 - Employee: the list only, no buttons.
 - Admin: new item (name, unit, threshold), edit and delete item.
 - A new item starts at 0; the quantity only changes through a correction.

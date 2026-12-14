@@ -31,3 +31,32 @@ export async function saveItem(event: RequestEvent, method: 'POST' | 'PUT', path
 	if (response.status === 404) error(404, missingItem);
 	return fail(400, { values, errors: await problemErrors(response, messages) });
 }
+
+const correctionMessages: Record<string, ['delta' | 'reason', string]> = {
+	DeltaZero: ['delta', 'Vul een aantal in, zoals +24 of −2.'],
+	DeltaTooLarge: ['delta', 'Vul maximaal 1.000.000 in.'],
+	BelowZero: ['delta', 'De voorraad kan niet onder 0'],
+	ReasonRequired: ['reason', 'Kies of typ een reden.'],
+	ReasonTooLong: ['reason', 'Gebruik maximaal 200 tekens.']
+};
+
+export async function correctItem(event: RequestEvent) {
+	const form = await event.request.formData();
+	const correction = { delta: field(form, 'delta').trim(), reason: field(form, 'reason').trim() };
+	const [, sign, amount] = /^([+\-−]?)\s*(\d{1,7})$/.exec(correction.delta) ?? [];
+	const body: components['schemas']['StockCorrectionRequest'] = {
+		delta: amount ? (sign === '' || sign === '+' ? 1 : -1) * Number(amount) : 0,
+		reason: correction.reason
+	};
+	const response = await api(
+		event,
+		`/api/stock/${event.params.id}/corrections`,
+		jsonBody('POST', body)
+	);
+	if (response.ok) return { corrected: true };
+	if (response.status === 404) error(404, missingItem);
+	return fail(400, {
+		correction,
+		correctionErrors: await problemErrors(response, correctionMessages)
+	});
+}
