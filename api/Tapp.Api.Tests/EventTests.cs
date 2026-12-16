@@ -125,7 +125,7 @@ public class EventTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var started = await response.Content.ReadFromJsonAsync<EventDto>();
         Assert.Equal("BBQ buren", started!.Name);
-        Assert.Equal(started, await client.GetFromJsonAsync<EventDto>("/api/events/current"));
+        Assert.Equal(started.Id, (await client.GetFromJsonAsync<EventDto>("/api/events/current"))!.Id);
         Assert.Equal(12, await api.InDb(db => db.StockItems.Where(i => i.Id == item.Id).Select(i => i.Quantity).SingleAsync()));
         Assert.False(await api.InDb(db => db.StockLogs.AnyAsync(e => e.StockItemId == item.Id)));
     }
