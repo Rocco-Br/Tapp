@@ -72,4 +72,10 @@
 		flex: 1;
 		text-align: left;
 	}
+
+	@media (min-width: 64rem) {
+		.cartbar {
+			display: none;
+		}
+	}
 </style>
