@@ -24,6 +24,12 @@ public static class EventEndpoints
 
         var admin = group.MapGroup("/").RequireAuthorization(Policies.Admin);
 
+        admin.MapGet("/", async (AppDbContext db) => TypedResults.Ok(await db.Events
+            .Where(e => e.EndedAt != null)
+            .OrderByDescending(e => e.StartedAt)
+            .Select(e => ToDto(e))
+            .ToListAsync()));
+
         admin.MapPost("/", async Task<Results<Created<EventDto>, Conflict, ValidationProblem>> (
             StartEventRequest request, ClaimsPrincipal principal, AppDbContext db) =>
         {

@@ -2,6 +2,7 @@
 	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import PreviousEvents from './PreviousEvents.svelte';
 	import StartEventForm from './StartEventForm.svelte';
 	import type { PageProps } from './$types';
 
@@ -54,6 +55,7 @@
 		{:else}
 			<StartEventForm values={form?.values} errors={form?.errors} />
 		{/if}
+		<PreviousEvents events={data.previous} />
 	</div>
 </div>
 

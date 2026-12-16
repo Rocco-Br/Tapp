@@ -1,11 +1,17 @@
-import { fail } from '@sveltejs/kit';
+import { error, fail } from '@sveltejs/kit';
 import type { components } from '#lib/api/schema.js';
 import { api, field, jsonBody, problemErrors } from '#lib/server/api.js';
-import type { Actions } from './$types';
+import type { Actions, PageServerLoad } from './$types';
 
 const messages: Record<string, ['name', string]> = {
 	NameRequired: ['name', 'Vul een naam in.'],
 	NameTooLong: ['name', 'Gebruik maximaal 100 tekens.']
+};
+
+export const load: PageServerLoad = async (event) => {
+	const response = await api(event, '/api/events');
+	if (!response.ok) error(502, 'Events laden lukt nu niet. Probeer het zo opnieuw.');
+	return { previous: (await response.json()) as components['schemas']['EventDto'][] };
 };
 
 export const actions: Actions = {

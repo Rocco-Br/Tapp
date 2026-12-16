@@ -200,4 +200,31 @@ public class EventTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
+
+    [Fact]
+    public async Task List_returns_stopped_events_newest_first()
+    {
+        var older = await RunEvent("Oud en nieuw");
+        var newer = await RunEvent("BBQ buren");
+        var running = await RunEvent("Nu bezig");
+        var client = await api.LoginAsAdmin();
+
+        var events = await client.GetFromJsonAsync<List<EventDto>>("/api/events");
+
+        Assert.All(events!, e => Assert.NotNull(e.EndedAt));
+        Assert.Equal(events!.OrderByDescending(e => e.StartedAt), events);
+        Assert.DoesNotContain(events, e => e.Id == running.Id);
+        Assert.True(events.FindIndex(e => e.Id == newer.Id) < events.FindIndex(e => e.Id == older.Id));
+    }
+
+    [Fact]
+    public async Task List_is_forbidden_for_employees()
+    {
+        await api.CreateUser("event-lister", Roles.Employee);
+        var client = await api.LoginAs("event-lister", "secret");
+
+        var response = await client.GetAsync("/api/events");
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
 }
