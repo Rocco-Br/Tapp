@@ -9,7 +9,7 @@
 	const nav = $derived(navFor(data.user));
 </script>
 
-<TopBar user={data.user} items={nav.top} />
+<TopBar user={data.user} items={nav.top} event={data.event} />
 <main>
 	{@render children()}
 </main>

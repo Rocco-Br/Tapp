@@ -2,12 +2,14 @@
 	import type { Snippet } from 'svelte';
 	import Icon from './Icon.svelte';
 
-	let { variant = 'danger', children }: { variant?: 'danger' | 'ok'; children: Snippet } =
-		$props();
+	let {
+		variant = 'danger',
+		children
+	}: { variant?: 'danger' | 'warn' | 'ok'; children: Snippet } = $props();
 </script>
 
 <p class="alert {variant}" role={variant === 'danger' ? 'alert' : 'status'}>
-	<Icon name={variant === 'danger' ? 'alert' : 'check'} size={20} />
+	<Icon name={variant === 'ok' ? 'check' : 'alert'} size={20} />
 	<span>{@render children()}</span>
 </p>
 
@@ -25,6 +27,11 @@
 	.danger {
 		background: var(--color-danger-bg);
 		color: var(--color-danger);
+	}
+
+	.warn {
+		background: var(--color-warn-bg);
+		color: var(--color-warn-text);
 	}
 
 	.ok {

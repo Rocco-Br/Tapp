@@ -4,7 +4,7 @@
 	let {
 		tone = 'neutral',
 		children
-	}: { tone?: 'neutral' | 'warn' | 'danger'; children: Snippet } = $props();
+	}: { tone?: 'neutral' | 'new' | 'warn' | 'danger'; children: Snippet } = $props();
 </script>
 
 <span class="badge {tone}">{@render children()}</span>
@@ -22,6 +22,11 @@
 	.neutral {
 		background: var(--color-neutral-bg);
 		color: var(--color-neutral-text);
+	}
+
+	.new {
+		background: var(--color-new-bg);
+		color: var(--color-new-text);
 	}
 
 	.warn {
