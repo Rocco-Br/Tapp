@@ -102,3 +102,6 @@ export class Cart {
 		});
 	}
 }
+
+export const totalCents = (lines: PricedLine[]) =>
+	lines.reduce((sum, line) => sum + line.priceCents, 0);
