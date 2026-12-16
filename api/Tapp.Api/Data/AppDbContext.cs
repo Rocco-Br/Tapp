@@ -20,6 +20,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 
     public DbSet<Event> Events => Set<Event>();
 
+    public DbSet<Order> Orders => Set<Order>();
+
+    public DbSet<OrderLine> OrderLines => Set<OrderLine>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -27,6 +31,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
         builder.Entity<Option>().OwnsMany(o => o.StockAmounts, a => StockUsage(a, "OptionStockAmounts"));
         builder.Entity<Event>().HasIndex(e => e.EndedAt, RunningEventIndex)
             .IsUnique().AreNullsDistinct(false).HasFilter("\"EndedAt\" IS NULL");
+        builder.Entity<Order>(order =>
+        {
+            order.Property(o => o.Status).HasConversion<string>().HasMaxLength(20);
+            order.HasOne(o => o.Event).WithMany().OnDelete(DeleteBehavior.Restrict);
+            order.HasOne(o => o.Guest).WithMany().OnDelete(DeleteBehavior.Restrict);
+            order.HasOne(o => o.PlacedBy).WithMany().OnDelete(DeleteBehavior.Restrict);
+            order.HasIndex(o => new { o.EventId, o.Status });
+        });
     }
 
     private static void StockUsage<TOwner>(OwnedNavigationBuilder<TOwner, StockAmount> amount, string table)

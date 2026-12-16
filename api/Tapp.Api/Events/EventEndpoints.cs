@@ -11,6 +11,8 @@ public record EventDto(int Id, string Name, DateTime StartedAt, DateTime? EndedA
 
 public record StartEventRequest(string Name, bool ResetStock = false);
 
+public record OrderCountsDto(int Total, int Open);
+
 public static class EventEndpoints
 {
     public static void MapEventEndpoints(this IEndpointRouteBuilder app)
@@ -87,6 +89,12 @@ public static class EventEndpoints
             await transaction.CommitAsync();
             return TypedResults.Created("/api/events/current", ToDto(started));
         });
+
+        admin.MapGet("/{id:int}/order-counts", async (int id, AppDbContext db) =>
+            TypedResults.Ok(new OrderCountsDto(
+                await db.Orders.CountAsync(o => o.EventId == id),
+                await db.Orders.CountAsync(o => o.EventId == id
+                    && (o.Status == OrderStatus.New || o.Status == OrderStatus.Preparing)))));
 
         admin.MapPost("/{id:int}/stop", async Task<Results<NoContent, NotFound, Conflict>> (int id, AppDbContext db) =>
         {
