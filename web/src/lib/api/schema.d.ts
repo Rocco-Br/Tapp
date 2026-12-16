@@ -79,7 +79,33 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderDto"][];
+                    };
+                };
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         put?: never;
         post: {
             parameters: {
@@ -1166,6 +1192,24 @@ export interface components {
             /** Format: int32 */
             open: number;
         };
+        OrderDto: {
+            /** Format: int32 */
+            id: number;
+            /** Format: date-time */
+            createdAt: string;
+            status: components["schemas"]["OrderStatus"];
+            lines: components["schemas"]["OrderLineDto"][];
+            /** Format: int32 */
+            totalCents: number;
+        };
+        OrderLineDto: {
+            productName: string;
+            optionsText: string;
+            /** Format: int32 */
+            quantity: number;
+        };
+        /** @enum {unknown} */
+        OrderStatus: "New" | "Preparing" | "Served" | "Cancelled";
         PlacedOrderDto: {
             /** Format: int32 */
             id: number;

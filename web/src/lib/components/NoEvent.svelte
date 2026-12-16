@@ -3,6 +3,8 @@
 	import Button from './Button.svelte';
 	import Icon from './Icon.svelte';
 
+	let { ordersLink = true }: { ordersLink?: boolean } = $props();
+
 	$effect(() => {
 		const timer = setInterval(() => void invalidateAll(), 15_000);
 		return () => clearInterval(timer);
@@ -13,7 +15,9 @@
 	<span class="icon"><Icon name="calendar" size={32} /></span>
 	<h1>Er loopt nu geen event</h1>
 	<p class="muted">Zodra de bar opengaat, kun je hier bestellen. Deze pagina ververst vanzelf.</p>
-	<Button variant="secondary" href="/mijn-bestellingen">Mijn bestellingen</Button>
+	{#if ordersLink}
+		<Button variant="secondary" href="/mijn-bestellingen">Mijn bestellingen</Button>
+	{/if}
 </section>
 
 <style>
