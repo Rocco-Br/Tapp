@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
+using Tapp.Api.Products;
 using Tapp.Api.Stock;
 using Tapp.Api.Users;
 
@@ -33,6 +34,7 @@ app.MapGet("/api/health", async (AppDbContext db) =>
 app.MapAuthEndpoints();
 app.MapUserEndpoints();
 app.MapStockEndpoints();
+app.MapProductEndpoints();
 
 app.Run();
 

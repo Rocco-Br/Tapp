@@ -8,4 +8,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
     public DbSet<StockItem> StockItems => Set<StockItem>();
 
     public DbSet<StockLogEntry> StockLogs => Set<StockLogEntry>();
+
+    public DbSet<Product> Products => Set<Product>();
 }
