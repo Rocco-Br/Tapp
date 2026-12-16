@@ -13,6 +13,10 @@ public record PlaceOrderRequest(List<PlaceOrderLine> Lines);
 
 public record PlacedOrderDto(int Id, int TotalCents);
 
+public record OrderLineDto(string ProductName, string OptionsText, int Quantity);
+
+public record OrderDto(int Id, DateTime CreatedAt, OrderStatus Status, List<OrderLineDto> Lines, int TotalCents);
+
 public static class OrderEndpoints
 {
     public const int MaxItems = 10;
@@ -34,6 +38,24 @@ public static class OrderEndpoints
 
     public static void MapOrderEndpoints(this IEndpointRouteBuilder app)
     {
+        app.MapGet("/api/orders", async Task<Results<Ok<List<OrderDto>>, NoContent>> (
+            ClaimsPrincipal principal, AppDbContext db) =>
+        {
+            if (await db.Events.Running().Select(e => (int?)e.Id).SingleOrDefaultAsync() is not { } eventId)
+            {
+                return TypedResults.NoContent();
+            }
+
+            var guestId = principal.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            return TypedResults.Ok(await db.Orders
+                .Where(o => o.EventId == eventId && o.GuestId == guestId)
+                .OrderByDescending(o => o.CreatedAt).ThenByDescending(o => o.Id)
+                .Select(o => new OrderDto(o.Id, o.CreatedAt, o.Status,
+                    o.Lines.OrderBy(l => l.Id).Select(l => new OrderLineDto(l.ProductName, l.OptionsText, l.Quantity)).ToList(),
+                    o.Lines.Sum(l => l.UnitPriceCents * l.Quantity)))
+                .ToListAsync());
+        }).RequireAuthorization(Policies.Guest);
+
         app.MapPost("/api/orders", async Task<Results<Created<PlacedOrderDto>, Conflict, ValidationProblem, ForbidHttpResult>> (
             PlaceOrderRequest request, ClaimsPrincipal principal, AppDbContext db) =>
         {

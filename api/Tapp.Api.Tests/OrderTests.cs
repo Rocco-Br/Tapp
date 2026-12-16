@@ -58,6 +58,16 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
 
     private static PlaceOrderRequest Request(params PlaceOrderLine[] lines) => new([.. lines]);
 
+    private static async Task<PlacedOrderDto> Place(HttpClient client, params PlaceOrderLine[] lines)
+    {
+        var response = await client.PostAsJsonAsync("/api/orders", Request(lines));
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<PlacedOrderDto>())!;
+    }
+
+    private Task<int> EndEvent() =>
+        api.InDb(db => db.Events.Running().ExecuteUpdateAsync(s => s.SetProperty(e => e.EndedAt, DateTime.UtcNow)));
+
     private static PlaceOrderLine Line(int productId, int quantity = 1, params int[] optionIds) =>
         new(productId, [.. optionIds], quantity);
 
@@ -131,7 +141,7 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var product = await AddProduct();
         var client = await Guest();
-        await api.InDb(db => db.Events.Running().ExecuteUpdateAsync(s => s.SetProperty(e => e.EndedAt, DateTime.UtcNow)));
+        await EndEvent();
 
         var response = await client.PostAsJsonAsync("/api/orders", Request(Line(product.Id)));
 
@@ -261,7 +271,7 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
     [Fact]
     public async Task Order_counts_return_all_and_open_orders_of_the_event()
     {
-        await api.InDb(db => db.Events.Running().ExecuteUpdateAsync(s => s.SetProperty(e => e.EndedAt, DateTime.UtcNow)));
+        await EndEvent();
         var running = await RunEvent();
         var product = await AddProduct();
         var client = await Guest();
@@ -283,5 +293,49 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(new OrderCountsDto(4, 2), counts);
         Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync($"/api/events/{running.Id}/order-counts")).StatusCode);
+    }
+
+    [Fact]
+    public async Task List_returns_only_own_orders_of_the_running_event_newest_first()
+    {
+        await EndEvent();
+        await RunEvent();
+        var cola = await AddProduct("Cola", 250);
+        var fris = await AddProduct("Frisdrank", 300, groups: [new OptionGroup { Name = "Smaak", Options = [new Option { Name = "Fanta" }] }]);
+        var client = await Guest();
+        await Place(client, Line(cola.Id));
+        await EndEvent();
+        await RunEvent();
+        var first = await Place(client, Line(cola.Id, 2));
+        var second = await Place(client, Line(fris.Id, 1, fris.OptionGroups[0].Options[0].Id), Line(cola.Id));
+        await Place(await Guest(), Line(cola.Id));
+        await api.InDb(db => db.Orders.Where(o => o.Id == first.Id)
+            .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, OrderStatus.Preparing)));
+
+        var orders = await client.GetFromJsonAsync<List<OrderDto>>("/api/orders");
+
+        Assert.Equal([second.Id, first.Id], orders!.Select(o => o.Id));
+        Assert.Equal([OrderStatus.New, OrderStatus.Preparing], orders.Select(o => o.Status));
+        Assert.Equal([new OrderLineDto("Frisdrank", "Fanta", 1), new OrderLineDto("Cola", "", 1)], orders[0].Lines);
+        Assert.Equal([550, 500], orders.Select(o => o.TotalCents));
+        Assert.All(orders, o => Assert.Equal(DateTimeKind.Utc, o.CreatedAt.Kind));
+    }
+
+    [Fact]
+    public async Task List_returns_204_without_running_event_and_is_for_guests_only()
+    {
+        await RunEvent();
+        await api.CreateUser("list-employee", Roles.Employee);
+        var employee = await api.LoginAs("list-employee", "secret");
+        var client = await Guest();
+
+        var staff = await employee.GetAsync("/api/orders");
+        var anonymous = await api.CreateClient().GetAsync("/api/orders");
+        await EndEvent();
+        var noEvent = await client.GetAsync("/api/orders");
+
+        Assert.Equal(HttpStatusCode.Forbidden, staff.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, noEvent.StatusCode);
     }
 }
