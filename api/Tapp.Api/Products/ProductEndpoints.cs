@@ -7,13 +7,21 @@ namespace Tapp.Api.Products;
 
 public record StockAmountDto(int StockItemId, int Amount);
 
+public record OptionDto(int Id, string Name, List<StockAmountDto> StockAmounts);
+
+public record OptionGroupDto(int Id, string Name, List<OptionDto> Options);
+
 public record ProductDto(
     int Id, string Name, string Description, string Category, int PriceCents, bool Is18Plus, bool IsHidden,
-    List<StockAmountDto> StockAmounts);
+    List<StockAmountDto> StockAmounts, List<OptionGroupDto> OptionGroups);
+
+public record OptionRequest(int? Id, string Name, List<StockAmountDto> StockAmounts);
+
+public record OptionGroupRequest(int? Id, string Name, List<OptionRequest> Options);
 
 public record ProductRequest(
     string Name, string Description, string Category, int PriceCents, bool Is18Plus, bool IsHidden,
-    List<StockAmountDto> StockAmounts);
+    List<StockAmountDto> StockAmounts, List<OptionGroupRequest> OptionGroups);
 
 public static class ProductEndpoints
 {
@@ -24,20 +32,20 @@ public static class ProductEndpoints
     {
         var group = app.MapGroup("/api/products").RequireAuthorization(Policies.Admin);
 
-        group.MapGet("/", async (AppDbContext db) => TypedResults.Ok(await db.Products
-            .OrderBy(p => p.Category.ToLower()).ThenBy(p => p.Name.ToLower())
-            .Select(p => ToDto(p))
-            .ToListAsync()));
+        group.MapGet("/", async (AppDbContext db) => TypedResults.Ok((await WithOptions(db)
+                .OrderBy(p => p.Category.ToLower()).ThenBy(p => p.Name.ToLower())
+                .ToListAsync())
+            .Select(ToDto).ToList()));
 
         group.MapPost("/", async Task<Results<Created<ProductDto>, ValidationProblem>> (
             ProductRequest request, AppDbContext db) =>
         {
-            if (await Validate(request, db) is { Count: > 0 } errors)
+            var product = new Product { Name = "", Category = "" };
+            if (await Validate(request, product, db) is { Count: > 0 } errors)
             {
                 return TypedResults.ValidationProblem(errors);
             }
 
-            var product = new Product { Name = "", Category = "" };
             Apply(product, request);
             db.Products.Add(product);
             await db.SaveChangesAsync();
@@ -47,13 +55,13 @@ public static class ProductEndpoints
         group.MapPut("/{id:int}", async Task<Results<Ok<ProductDto>, NotFound, ValidationProblem>> (
             int id, ProductRequest request, AppDbContext db) =>
         {
-            if (await Validate(request, db) is { Count: > 0 } errors)
-            {
-                return TypedResults.ValidationProblem(errors);
-            }
-            if (await db.Products.FindAsync(id) is not { } product)
+            if (await WithOptions(db).SingleOrDefaultAsync(p => p.Id == id) is not { } product)
             {
                 return TypedResults.NotFound();
+            }
+            if (await Validate(request, product, db) is { Count: > 0 } errors)
+            {
+                return TypedResults.ValidationProblem(errors);
             }
 
             Apply(product, request);
@@ -67,9 +75,14 @@ public static class ProductEndpoints
                 : TypedResults.NotFound());
     }
 
+    private static IQueryable<Product> WithOptions(AppDbContext db) =>
+        db.Products.Include(p => p.OptionGroups).ThenInclude(g => g.Options).AsSplitQuery();
+
     private static ProductDto ToDto(Product product) => new(
         product.Id, product.Name, product.Description, product.Category, product.PriceCents, product.Is18Plus, product.IsHidden,
-        ToDtos(product.StockAmounts));
+        ToDtos(product.StockAmounts),
+        [.. product.OptionGroups.OrderBy(g => g.Id).Select(g => new OptionGroupDto(g.Id, g.Name,
+            [.. g.Options.OrderBy(o => o.Id).Select(o => new OptionDto(o.Id, o.Name, ToDtos(o.StockAmounts)))]))]);
 
     private static List<StockAmountDto> ToDtos(List<StockAmount> amounts) =>
         [.. amounts.Select(a => new StockAmountDto(a.StockItemId, a.Amount))];
@@ -86,10 +99,29 @@ public static class ProductEndpoints
         product.Is18Plus = request.Is18Plus;
         product.IsHidden = request.IsHidden;
         product.StockAmounts = FromDtos(request.StockAmounts);
+        product.OptionGroups = [.. (request.OptionGroups ?? []).Select(g =>
+        {
+            var group = product.OptionGroups.SingleOrDefault(e => e.Id == g.Id) ?? new OptionGroup { Name = "" };
+            group.Name = g.Name.Trim();
+            group.Options = [.. g.Options.Select(o =>
+            {
+                var option = group.Options.SingleOrDefault(e => e.Id == o.Id) ?? new Option { Name = "" };
+                option.Name = o.Name.Trim();
+                option.StockAmounts = FromDtos(o.StockAmounts);
+                return option;
+            })];
+            return group;
+        })];
     }
 
-    private static async Task<Dictionary<string, string[]>> Validate(ProductRequest request, AppDbContext db)
+    private static async Task<Dictionary<string, string[]>> Validate(
+        ProductRequest request, Product product, AppDbContext db)
     {
+        if (HasNullEntries(request))
+        {
+            return new() { ["NullEntry"] = ["Lists cannot contain null."] };
+        }
+
         var errors = new Dictionary<string, string[]>();
         if (string.IsNullOrWhiteSpace(request.Name))
         {
@@ -115,25 +147,64 @@ public static class ProductEndpoints
         {
             errors["PriceInvalid"] = [$"Price is between 0 and {MaxPriceCents} cents."];
         }
-        await ValidateStockUsage(request.StockAmounts, db, errors);
+        await ValidateStockUsage([request.StockAmounts], "", db, errors);
+        await ValidateOptionGroups(request.OptionGroups ?? [], product, db, errors);
         return errors;
     }
 
-    private static async Task ValidateStockUsage(
-        List<StockAmountDto>? amounts, AppDbContext db, Dictionary<string, string[]> errors)
+    private static bool HasNullEntries(ProductRequest request) =>
+        (request.StockAmounts ?? []).Contains(null!)
+        || (request.OptionGroups ?? []).Any(g => g is null
+            || (g.Options ?? []).Any(o => o is null || (o.StockAmounts ?? []).Contains(null!)));
+
+    private static async Task ValidateOptionGroups(
+        List<OptionGroupRequest> groups, Product product, AppDbContext db, Dictionary<string, string[]> errors)
     {
-        var ids = (amounts ?? []).Select(a => a.StockItemId).ToList();
-        if ((amounts ?? []).Any(a => a.Amount is < 1 or > MaxAmount))
+        if (groups.Any(g => string.IsNullOrWhiteSpace(g.Name) || g.Name.Trim().Length > 50))
         {
-            errors["StockAmountInvalid"] = [$"Amount is between 1 and {MaxAmount}."];
+            errors["OptionGroupNameInvalid"] = ["Group name is required and at most 50 characters."];
         }
-        if (ids.Distinct().Count() < ids.Count)
+        var options = groups.SelectMany(g => g.Options ?? []).ToList();
+        if (groups.Any(g => g.Options is not { Count: > 0 }))
         {
-            errors["StockItemDuplicate"] = ["Each stock item is used once."];
+            errors["OptionGroupEmpty"] = ["A group has at least one option."];
         }
-        if (await db.StockItems.CountAsync(i => ids.Contains(i.Id)) < ids.Distinct().Count())
+        if (options.Any(o => string.IsNullOrWhiteSpace(o.Name) || o.Name.Trim().Length > 50))
         {
-            errors["StockItemUnknown"] = ["Stock item does not exist."];
+            errors["OptionNameInvalid"] = ["Option name is required and at most 50 characters."];
+        }
+
+        var groupIds = groups.Where(g => g.Id is not null).Select(g => g.Id).ToList();
+        var optionIds = options.Where(o => o.Id is not null).Select(o => o.Id).ToList();
+        var unknown = groupIds.Distinct().Count() < groupIds.Count
+            || optionIds.Distinct().Count() < optionIds.Count
+            || groups.Any(g => g.Id is not null && product.OptionGroups.All(e => e.Id != g.Id))
+            || groups.Any(g => (g.Options ?? []).Any(o => o.Id is not null
+                && product.OptionGroups.SingleOrDefault(e => e.Id == g.Id)?.Options.Any(e => e.Id == o.Id) != true));
+        if (unknown)
+        {
+            errors["OptionUnknown"] = ["Option group or option does not belong to this product."];
+        }
+
+        await ValidateStockUsage([.. options.Select(o => o.StockAmounts)], "Option", db, errors);
+    }
+
+    private static async Task ValidateStockUsage(
+        List<List<StockAmountDto>?> lists, string prefix, AppDbContext db, Dictionary<string, string[]> errors)
+    {
+        var amounts = lists.Select(l => l ?? []).ToList();
+        if (amounts.Any(l => l.Any(a => a.Amount is < 1 or > MaxAmount)))
+        {
+            errors[$"{prefix}StockAmountInvalid"] = [$"Amount is between 1 and {MaxAmount}."];
+        }
+        if (amounts.Any(l => l.DistinctBy(a => a.StockItemId).Count() < l.Count))
+        {
+            errors[$"{prefix}StockItemDuplicate"] = ["Each stock item is used once."];
+        }
+        var ids = amounts.SelectMany(l => l.Select(a => a.StockItemId)).Distinct().ToList();
+        if (await db.StockItems.CountAsync(i => ids.Contains(i.Id)) < ids.Count)
+        {
+            errors[$"{prefix}StockItemUnknown"] = ["Stock item does not exist."];
         }
     }
 }

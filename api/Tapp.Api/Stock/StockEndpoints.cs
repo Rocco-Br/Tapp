@@ -64,7 +64,8 @@ public static class StockEndpoints
 
         admin.MapDelete("/{id:int}", async Task<Results<NoContent, NotFound, Conflict>> (int id, AppDbContext db) =>
         {
-            if (await db.Products.AnyAsync(p => p.StockAmounts.Any(a => a.StockItemId == id)))
+            if (await db.Products.AnyAsync(p => p.StockAmounts.Any(a => a.StockItemId == id))
+                || await db.Options.AnyAsync(o => o.StockAmounts.Any(a => a.StockItemId == id)))
             {
                 return TypedResults.Conflict();
             }

@@ -16,7 +16,7 @@
 </svelte:head>
 
 <Panel back="/producten" backLabel="Producten" title={product.name}>
-	{#key product.id}
+	{#key product}
 		<ProductForm
 			action="?/save"
 			values={form?.values ?? { ...product, price: priceInput(product.priceCents) }}

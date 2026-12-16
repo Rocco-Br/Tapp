@@ -5,7 +5,8 @@
 	import Switch from '#lib/components/Switch.svelte';
 	import TextField from '#lib/components/TextField.svelte';
 	import type { components } from '#lib/api/schema.js';
-	import type { StockRow } from '#lib/products.js';
+	import type { GroupRow, StockRow } from '#lib/products.js';
+	import OptionGroups from './OptionGroups.svelte';
 	import StockUsage from './StockUsage.svelte';
 
 	type Values = {
@@ -16,6 +17,7 @@
 		is18Plus: boolean;
 		isHidden: boolean;
 		stockAmounts: StockRow[];
+		optionGroups: GroupRow[];
 	};
 
 	let {
@@ -32,13 +34,16 @@
 		stockItems: components['schemas']['StockItemDto'][];
 		saved?: boolean;
 		errors?: Partial<
-			Record<'name' | 'description' | 'category' | 'price' | 'stock' | 'form', string>
+			Record<
+				'name' | 'description' | 'category' | 'price' | 'stock' | 'groups' | 'form',
+				string
+			>
 		>;
 	} = $props();
 
 	const id = $props.id();
-	const initial = () => structuredClone(values?.stockAmounts ?? []);
-	let stockAmounts = $state(initial());
+	const initial = () => structuredClone({ stockAmounts: [], optionGroups: [], ...values });
+	let { stockAmounts, optionGroups } = $state(initial());
 	let submitting = $state(false);
 </script>
 
@@ -112,6 +117,8 @@
 		error={errors?.stock}
 	/>
 	<input type="hidden" name="stockAmounts" value={JSON.stringify(stockAmounts)} />
+	<OptionGroups bind:groups={optionGroups} {stockItems} error={errors?.groups} />
+	<input type="hidden" name="optionGroups" value={JSON.stringify(optionGroups)} />
 	<Button loading={submitting}>{submitting ? 'Bezig met opslaan…' : 'Opslaan'}</Button>
 </form>
 

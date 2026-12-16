@@ -1,9 +1,8 @@
 import { error, fail, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { components } from '#lib/api/schema.js';
-import type { StockRow } from '#lib/products.js';
 import { api, field, jsonBody, problemErrors } from './api.js';
 
-type Field = 'name' | 'description' | 'category' | 'price' | 'stock';
+type Field = 'name' | 'description' | 'category' | 'price' | 'stock' | 'groups' | 'form';
 
 const messages: Record<string, [Field, string]> = {
 	NameRequired: ['name', 'Vul een naam in.'],
@@ -14,29 +13,54 @@ const messages: Record<string, [Field, string]> = {
 	PriceInvalid: ['price', 'Vul een prijs in.'],
 	StockItemUnknown: ['stock', 'Kies bij elke regel een voorraaditem.'],
 	StockItemDuplicate: ['stock', 'Kies elk voorraaditem maar één keer.'],
-	StockAmountInvalid: ['stock', 'Vul een hoeveelheid van 1 of meer in.']
+	StockAmountInvalid: ['stock', 'Vul een hoeveelheid van 1 of meer in.'],
+	OptionGroupNameInvalid: ['groups', 'Geef elke optiegroep een naam.'],
+	OptionGroupEmpty: ['groups', 'Geef elke optiegroep minstens één optie.'],
+	OptionNameInvalid: ['groups', 'Geef elke optie een naam.'],
+	OptionStockItemUnknown: ['groups', 'Kies bij elke optie een voorraaditem.'],
+	OptionStockItemDuplicate: ['groups', 'Kies per optie elk voorraaditem maar één keer.'],
+	OptionStockAmountInvalid: ['groups', 'Vul bij elke optie een hoeveelheid van 1 of meer in.'],
+	OptionUnknown: ['form', 'Dit product is net gewijzigd. Laad de pagina opnieuw.']
 };
 
 export const missingProduct = 'Dit product bestaat niet.';
 
-export function parseCents(price: string) {
+function parseCents(price: string) {
 	const [, euros, decimals = ''] = /^(?:€\s*)?(\d{1,7})(?:[.,](\d{1,2}))?$/.exec(price) ?? [];
 	return euros ? Number(euros) * 100 + Number(decimals.padEnd(2, '0')) : -1;
 }
 
-const whole = (value: unknown) => (Number.isInteger(value) ? (value as number) : 0);
+const isInt32 = (value: unknown): value is number =>
+	Number.isInteger(value) && Math.abs(value as number) < 2 ** 31;
+const whole = (value: unknown) => (isInt32(value) ? value : 0);
+const id = (value: unknown) => (isInt32(value) ? value : null);
+const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
+const list = (value: unknown): Record<string, unknown>[] =>
+	Array.isArray(value)
+		? (value as unknown[]).filter(
+				(item): item is Record<string, unknown> => typeof item === 'object' && item !== null
+			)
+		: [];
 
-export function parseStockRows(json: string): components['schemas']['StockAmountDto'][] {
+const stockAmounts = (value: unknown) =>
+	list(value).map((row) => ({ stockItemId: whole(row.stockItemId), amount: whole(row.amount) }));
+
+const optionGroups = (value: unknown) =>
+	list(value).map((group) => ({
+		id: id(group.id),
+		name: text(group.name),
+		options: list(group.options).map((option) => ({
+			id: id(option.id),
+			name: text(option.name),
+			stockAmounts: stockAmounts(option.stockAmounts)
+		}))
+	}));
+
+function json(form: FormData, name: string): unknown {
 	try {
-		const rows: unknown = JSON.parse(json);
-		return Array.isArray(rows)
-			? rows.map((row: Partial<StockRow> | null) => ({
-					stockItemId: whole(row?.stockItemId),
-					amount: whole(row?.amount)
-				}))
-			: [];
+		return JSON.parse(field(form, name));
 	} catch {
-		return [];
+		return null;
 	}
 }
 
@@ -55,7 +79,8 @@ export async function saveProduct(event: RequestEvent, method: 'POST' | 'PUT', p
 		price: field(form, 'price').trim(),
 		is18Plus: form.has('is18Plus'),
 		isHidden: form.has('isHidden'),
-		stockAmounts: parseStockRows(field(form, 'stockAmounts'))
+		stockAmounts: stockAmounts(json(form, 'stockAmounts')),
+		optionGroups: optionGroups(json(form, 'optionGroups'))
 	};
 	const { price, ...rest } = values;
 	const body: components['schemas']['ProductRequest'] = {
