@@ -21,6 +21,7 @@
 			action="?/save"
 			values={form?.values ?? { ...product, price: priceInput(product.priceCents) }}
 			categories={data.categories}
+			stockItems={data.stockItems}
 			saved={data.saved && !form}
 			errors={form?.errors}
 		/>

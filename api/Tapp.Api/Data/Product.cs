@@ -20,4 +20,6 @@ public class Product
     public bool Is18Plus { get; set; }
 
     public bool IsHidden { get; set; }
+
+    public List<StockAmount> StockAmounts { get; set; } = [];
 }

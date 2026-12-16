@@ -5,13 +5,20 @@ using Tapp.Api.Data;
 
 namespace Tapp.Api.Products;
 
-public record ProductDto(int Id, string Name, string Description, string Category, int PriceCents, bool Is18Plus, bool IsHidden);
+public record StockAmountDto(int StockItemId, int Amount);
 
-public record ProductRequest(string Name, string Description, string Category, int PriceCents, bool Is18Plus, bool IsHidden);
+public record ProductDto(
+    int Id, string Name, string Description, string Category, int PriceCents, bool Is18Plus, bool IsHidden,
+    List<StockAmountDto> StockAmounts);
+
+public record ProductRequest(
+    string Name, string Description, string Category, int PriceCents, bool Is18Plus, bool IsHidden,
+    List<StockAmountDto> StockAmounts);
 
 public static class ProductEndpoints
 {
     private const int MaxPriceCents = 100_000;
+    private const int MaxAmount = 1_000_000;
 
     public static void MapProductEndpoints(this IEndpointRouteBuilder app)
     {
@@ -25,7 +32,7 @@ public static class ProductEndpoints
         group.MapPost("/", async Task<Results<Created<ProductDto>, ValidationProblem>> (
             ProductRequest request, AppDbContext db) =>
         {
-            if (Validate(request) is { Count: > 0 } errors)
+            if (await Validate(request, db) is { Count: > 0 } errors)
             {
                 return TypedResults.ValidationProblem(errors);
             }
@@ -40,7 +47,7 @@ public static class ProductEndpoints
         group.MapPut("/{id:int}", async Task<Results<Ok<ProductDto>, NotFound, ValidationProblem>> (
             int id, ProductRequest request, AppDbContext db) =>
         {
-            if (Validate(request) is { Count: > 0 } errors)
+            if (await Validate(request, db) is { Count: > 0 } errors)
             {
                 return TypedResults.ValidationProblem(errors);
             }
@@ -61,7 +68,14 @@ public static class ProductEndpoints
     }
 
     private static ProductDto ToDto(Product product) => new(
-        product.Id, product.Name, product.Description, product.Category, product.PriceCents, product.Is18Plus, product.IsHidden);
+        product.Id, product.Name, product.Description, product.Category, product.PriceCents, product.Is18Plus, product.IsHidden,
+        ToDtos(product.StockAmounts));
+
+    private static List<StockAmountDto> ToDtos(List<StockAmount> amounts) =>
+        [.. amounts.Select(a => new StockAmountDto(a.StockItemId, a.Amount))];
+
+    private static List<StockAmount> FromDtos(List<StockAmountDto>? amounts) =>
+        [.. (amounts ?? []).Select(a => new StockAmount { StockItemId = a.StockItemId, Amount = a.Amount })];
 
     private static void Apply(Product product, ProductRequest request)
     {
@@ -71,9 +85,10 @@ public static class ProductEndpoints
         product.PriceCents = request.PriceCents;
         product.Is18Plus = request.Is18Plus;
         product.IsHidden = request.IsHidden;
+        product.StockAmounts = FromDtos(request.StockAmounts);
     }
 
-    private static Dictionary<string, string[]> Validate(ProductRequest request)
+    private static async Task<Dictionary<string, string[]>> Validate(ProductRequest request, AppDbContext db)
     {
         var errors = new Dictionary<string, string[]>();
         if (string.IsNullOrWhiteSpace(request.Name))
@@ -100,6 +115,25 @@ public static class ProductEndpoints
         {
             errors["PriceInvalid"] = [$"Price is between 0 and {MaxPriceCents} cents."];
         }
+        await ValidateStockUsage(request.StockAmounts, db, errors);
         return errors;
+    }
+
+    private static async Task ValidateStockUsage(
+        List<StockAmountDto>? amounts, AppDbContext db, Dictionary<string, string[]> errors)
+    {
+        var ids = (amounts ?? []).Select(a => a.StockItemId).ToList();
+        if ((amounts ?? []).Any(a => a.Amount is < 1 or > MaxAmount))
+        {
+            errors["StockAmountInvalid"] = [$"Amount is between 1 and {MaxAmount}."];
+        }
+        if (ids.Distinct().Count() < ids.Count)
+        {
+            errors["StockItemDuplicate"] = ["Each stock item is used once."];
+        }
+        if (await db.StockItems.CountAsync(i => ids.Contains(i.Id)) < ids.Distinct().Count())
+        {
+            errors["StockItemUnknown"] = ["Stock item does not exist."];
+        }
     }
 }

@@ -515,6 +515,13 @@ export interface paths {
                     };
                     content?: never;
                 };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
             };
         };
         options?: never;
@@ -813,6 +820,7 @@ export interface components {
             priceCents: number;
             is18Plus: boolean;
             isHidden: boolean;
+            stockAmounts: components["schemas"]["StockAmountDto"][];
         };
         ProductRequest: {
             name: string;
@@ -822,9 +830,16 @@ export interface components {
             priceCents: number;
             is18Plus: boolean;
             isHidden: boolean;
+            stockAmounts: components["schemas"]["StockAmountDto"][];
         };
         SetPasswordRequest: {
             password: string;
+        };
+        StockAmountDto: {
+            /** Format: int32 */
+            stockItemId: number;
+            /** Format: int32 */
+            amount: number;
         };
         StockCorrectionRequest: {
             /** Format: int32 */

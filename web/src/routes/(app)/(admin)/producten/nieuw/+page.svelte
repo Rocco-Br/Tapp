@@ -11,5 +11,10 @@
 </svelte:head>
 
 <Panel back="/producten" backLabel="Producten" title="Nieuw product">
-	<ProductForm values={form?.values} categories={data.categories} errors={form?.errors} />
+	<ProductForm
+		values={form?.values}
+		categories={data.categories}
+		stockItems={data.stockItems}
+		errors={form?.errors}
+	/>
 </Panel>
