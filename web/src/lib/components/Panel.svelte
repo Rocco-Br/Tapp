@@ -1,11 +1,16 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import Icon from '#lib/components/Icon.svelte';
+	import Icon from './Icon.svelte';
 
-	let { title, children }: { title: string; children: Snippet } = $props();
+	let {
+		title,
+		back,
+		backLabel,
+		children
+	}: { title: string; back: string; backLabel: string; children: Snippet } = $props();
 </script>
 
-<a class="back" href="/voorraad"><Icon name="chevron-left" />Voorraad</a>
+<a class="back" href={back}><Icon name="chevron-left" />{backLabel}</a>
 
 <section class="card">
 	<h2>{title}</h2>

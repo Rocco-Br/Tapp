@@ -1,16 +1,18 @@
 <script lang="ts">
-	import type { HTMLInputAttributes } from 'svelte/elements';
+	import type { HTMLInputAttributes, HTMLTextareaAttributes } from 'svelte/elements';
 	import Icon from './Icon.svelte';
 
 	let {
 		label,
 		error,
 		type = 'text',
+		multiline = false,
 		value = $bindable(),
 		...rest
 	}: Omit<HTMLInputAttributes, 'value'> & {
 		label: string;
 		error?: string;
+		multiline?: boolean;
 		value?: string | number;
 	} = $props();
 
@@ -21,14 +23,24 @@
 <div class="field">
 	<label for={id}>{label}</label>
 	<div class="control" class:invalid={error}>
-		<input
-			{...rest}
-			{id}
-			bind:value
-			type={type === 'password' && visible ? 'text' : type}
-			aria-invalid={error ? 'true' : undefined}
-			aria-describedby={error ? `${id}-error` : undefined}
-		/>
+		{#if multiline}
+			<textarea
+				{...rest as HTMLTextareaAttributes}
+				{id}
+				rows="3"
+				bind:value
+				aria-invalid={error ? 'true' : undefined}
+				aria-describedby={error ? `${id}-error` : undefined}></textarea>
+		{:else}
+			<input
+				{...rest}
+				{id}
+				bind:value
+				type={type === 'password' && visible ? 'text' : type}
+				aria-invalid={error ? 'true' : undefined}
+				aria-describedby={error ? `${id}-error` : undefined}
+			/>
+		{/if}
 		{#if type === 'password'}
 			<button
 				type="button"
@@ -78,7 +90,8 @@
 		border-color: var(--color-danger);
 	}
 
-	input {
+	input,
+	textarea {
 		flex: 1;
 		min-width: 0;
 		width: 100%;
@@ -89,6 +102,11 @@
 		background: transparent;
 		font-size: var(--size-body);
 		outline: none;
+	}
+
+	textarea {
+		padding: 0.75rem 1rem;
+		resize: vertical;
 	}
 
 	.reveal {
