@@ -3,6 +3,7 @@
 	import CartBar from '#lib/components/CartBar.svelte';
 	import CartPanel from '#lib/components/CartPanel.svelte';
 	import MenuList from '#lib/components/MenuList.svelte';
+	import OptionsDialog from '#lib/components/OptionsDialog.svelte';
 	import Sheet from '#lib/components/Sheet.svelte';
 	import Stepper from '#lib/components/Stepper.svelte';
 	import type { MenuProduct } from '#lib/menu.js';
@@ -15,6 +16,7 @@
 
 	const lines = $derived(cart.priced(data.menu));
 	let cartOpen = $state(false);
+	let chosen = $state<MenuProduct>();
 </script>
 
 <svelte:head>
@@ -34,9 +36,8 @@
 					value={line?.quantity ?? 0}
 					max={cart.room === 0}
 					onminus={() => line && cart.setQuantity(line, line.quantity - 1)}
-					onplus={() => {
-						if (!product.optionGroups.length) cart.add(product);
-					}}
+					onplus={() =>
+						product.optionGroups.length ? (chosen = product) : cart.add(product)}
 				/>
 			{/snippet}
 		</MenuList>
@@ -48,6 +49,16 @@
 </div>
 
 <CartBar count={cart.count} totalCents={totalCents(lines)} onclick={() => (cartOpen = true)} />
+
+{#if chosen}
+	{@const product = chosen}
+	<OptionsDialog
+		{product}
+		room={cart.room}
+		onadd={(optionIds: number[], quantity: number) => cart.add(product, optionIds, quantity)}
+		onclose={() => (chosen = undefined)}
+	/>
+{/if}
 
 <Sheet label="Winkelwagen" bind:open={cartOpen}>
 	<CartPanel {cart} {lines} onclose={() => (cartOpen = false)} />
