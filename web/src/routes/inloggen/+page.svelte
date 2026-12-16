@@ -16,9 +16,8 @@
 
 <main>
 	<header>
-		<Logo big />
-		<h1>tapp</h1>
-		<p class="muted">Log in om te bestellen</p>
+		<h1><Logo big /></h1>
+		<p class="muted">Tap. Pour. Cheers.</p>
 	</header>
 
 	<form
@@ -73,7 +72,7 @@
 	}
 
 	h1 {
-		margin: 1rem 0 0;
+		margin: 0 0 0.5rem;
 	}
 
 	header p {
