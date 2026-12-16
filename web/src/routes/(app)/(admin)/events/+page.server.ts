@@ -9,9 +9,17 @@ const messages: Record<string, ['name', string]> = {
 };
 
 export const load: PageServerLoad = async (event) => {
-	const response = await api(event, '/api/events');
-	if (!response.ok) error(502, 'Events laden lukt nu niet. Probeer het zo opnieuw.');
-	return { previous: (await response.json()) as components['schemas']['EventDto'][] };
+	const { event: running } = await event.parent();
+	const [response, counts] = await Promise.all([
+		api(event, '/api/events'),
+		running && api(event, `/api/events/${running.id}/order-counts`)
+	]);
+	if (!response.ok || (counts && !counts.ok))
+		error(502, 'Events laden lukt nu niet. Probeer het zo opnieuw.');
+	return {
+		previous: (await response.json()) as components['schemas']['EventDto'][],
+		counts: counts ? ((await counts.json()) as components['schemas']['OrderCountsDto']) : null
+	};
 };
 
 export const actions: Actions = {

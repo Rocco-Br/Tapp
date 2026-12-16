@@ -1,0 +1,128 @@
+using System.Security.Claims;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
+using Tapp.Api.Auth;
+using Tapp.Api.Data;
+
+namespace Tapp.Api.Orders;
+
+public record PlaceOrderLine(int ProductId, List<int>? OptionIds, int Quantity);
+
+public record PlaceOrderRequest(List<PlaceOrderLine> Lines);
+
+public record PlacedOrderDto(int Id, int TotalCents);
+
+public static class OrderEndpoints
+{
+    public const int MaxItems = 10;
+    private const string RateLimit = "orders";
+
+    public static IServiceCollection AddOrderRateLimit(this IServiceCollection services) =>
+        services.AddRateLimiter(options =>
+        {
+            options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            options.AddPolicy(RateLimit, context => RateLimitPartition.GetSlidingWindowLimiter(
+                context.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "",
+                _ => new SlidingWindowRateLimiterOptions
+                {
+                    PermitLimit = 5,
+                    Window = TimeSpan.FromSeconds(10),
+                    SegmentsPerWindow = 10,
+                }));
+        });
+
+    public static void MapOrderEndpoints(this IEndpointRouteBuilder app)
+    {
+        app.MapPost("/api/orders", async Task<Results<Created<PlacedOrderDto>, Conflict, ValidationProblem, ForbidHttpResult>> (
+            PlaceOrderRequest request, ClaimsPrincipal principal, AppDbContext db) =>
+        {
+            if (await db.Events.Running().Select(e => (int?)e.Id).SingleOrDefaultAsync() is not { } eventId)
+            {
+                return TypedResults.Conflict();
+            }
+
+            var lines = request.Lines ?? [];
+            if (lines.Contains(null!) || lines.Count is < 1 or > MaxItems
+                || lines.Any(l => l.Quantity is < 1 or > MaxItems) || lines.Sum(l => l.Quantity) > MaxItems)
+            {
+                return Invalid("ItemCount", $"An order has 1 to {MaxItems} items.");
+            }
+
+            var ids = lines.Select(l => l.ProductId).Distinct().ToList();
+            var products = await db.Products.AsNoTracking()
+                .Where(p => ids.Contains(p.Id) && !p.IsHidden)
+                .Include(p => p.OptionGroups).ThenInclude(g => g.Options)
+                .AsSplitQuery()
+                .ToDictionaryAsync(p => p.Id);
+            if (products.Count < ids.Count)
+            {
+                return Invalid("ProductUnavailable", "A product is not available.");
+            }
+
+            var guestId = principal.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            if (products.Values.Any(p => p.Is18Plus)
+                && !await db.Users.AnyAsync(u => u.Id == guestId && u.Is18Plus))
+            {
+                return TypedResults.Forbid();
+            }
+
+            var order = new Order
+            {
+                EventId = eventId,
+                GuestId = guestId,
+                PlacedById = guestId,
+                Status = OrderStatus.New,
+                CreatedAt = DateTime.UtcNow,
+            };
+            var usage = new Dictionary<int, int>();
+            foreach (var line in lines)
+            {
+                var product = products[line.ProductId];
+                var optionIds = line.OptionIds ?? [];
+                var options = product.OptionGroups.OrderBy(g => g.Id)
+                    .Select(g => g.Options.Where(o => optionIds.Contains(o.Id)).ToList() is [var chosen] ? chosen : null)
+                    .ToList();
+                if (options.Contains(null) || optionIds.Count != options.Count)
+                {
+                    return Invalid("OptionInvalid", "Choose exactly one option per group.");
+                }
+
+                foreach (var amount in product.StockAmounts.Concat(options.SelectMany(o => o!.StockAmounts)))
+                {
+                    usage[amount.StockItemId] = usage.GetValueOrDefault(amount.StockItemId) + amount.Amount * line.Quantity;
+                }
+                order.Lines.Add(new OrderLine
+                {
+                    ProductId = product.Id,
+                    ProductName = product.Name,
+                    OptionsText = string.Join(", ", options.Select(o => o!.Name)),
+                    UnitPriceCents = product.PriceCents,
+                    Quantity = line.Quantity,
+                });
+            }
+
+            await using var transaction = await db.Database.BeginTransactionAsync();
+            if (!await db.Events
+                .FromSql($"SELECT * FROM \"Events\" WHERE \"Id\" = {eventId} AND \"EndedAt\" IS NULL FOR SHARE")
+                .AnyAsync())
+            {
+                return TypedResults.Conflict();
+            }
+            foreach (var (stockItemId, amount) in usage.OrderBy(u => u.Key))
+            {
+                await db.StockItems.Where(i => i.Id == stockItemId).ExecuteUpdateAsync(s =>
+                    s.SetProperty(i => i.Quantity, i => i.Quantity > amount ? i.Quantity - amount : 0));
+            }
+            db.Orders.Add(order);
+            await db.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return TypedResults.Created($"/api/orders/{order.Id}",
+                new PlacedOrderDto(order.Id, order.Lines.Sum(l => l.UnitPriceCents * l.Quantity)));
+        }).RequireAuthorization(Policies.Guest).RequireRateLimiting(RateLimit);
+    }
+
+    private static ValidationProblem Invalid(string code, string message) =>
+        TypedResults.ValidationProblem(new Dictionary<string, string[]> { [code] = [message] });
+}

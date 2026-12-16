@@ -2,15 +2,23 @@
 	import type { Snippet } from 'svelte';
 	import { maxItems, totalCents, type Cart, type PricedLine } from '#lib/cart.svelte.js';
 	import { euro } from '#lib/products.js';
+	import Alert from './Alert.svelte';
 	import Icon from './Icon.svelte';
 	import Stepper from './Stepper.svelte';
 
 	let {
 		cart,
 		lines,
+		error,
 		onclose,
 		children
-	}: { cart: Cart; lines: PricedLine[]; onclose?: () => void; children?: Snippet } = $props();
+	}: {
+		cart: Cart;
+		lines: PricedLine[];
+		error?: string;
+		onclose?: () => void;
+		children?: Snippet;
+	} = $props();
 </script>
 
 <section class="cart" aria-label="Winkelwagen">
@@ -24,6 +32,9 @@
 			<span class="muted">{cart.count} {cart.count === 1 ? 'item' : 'items'}</span>
 		{/if}
 	</header>
+	{#if error && lines.length}
+		<Alert>{error}</Alert>
+	{/if}
 	{#if lines.length}
 		<ul>
 			{#each lines as line (`${line.productId}:${line.optionIds.join()}`)}

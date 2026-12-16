@@ -1,0 +1,287 @@
+using System.Net;
+using System.Net.Http.Json;
+using Microsoft.EntityFrameworkCore;
+using Tapp.Api.Auth;
+using Tapp.Api.Data;
+using Tapp.Api.Events;
+using Tapp.Api.Orders;
+
+namespace Tapp.Api.Tests;
+
+public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
+{
+    private Task<Event> RunEvent() => api.InDb(async db =>
+    {
+        if (await db.Events.Running().SingleOrDefaultAsync() is { } running)
+        {
+            return running;
+        }
+        var started = new Event { Name = "Feest", StartedAt = DateTime.UtcNow };
+        db.Events.Add(started);
+        await db.SaveChangesAsync();
+        return started;
+    });
+
+    private Task<StockItem> AddStock(int quantity) => api.InDb(async db =>
+    {
+        var item = new StockItem { Name = "Item", Unit = "stuk", Quantity = quantity };
+        db.StockItems.Add(item);
+        await db.SaveChangesAsync();
+        return item;
+    });
+
+    private Task<Product> AddProduct(
+        string name = "Cola", int priceCents = 250, bool is18Plus = false, bool isHidden = false,
+        List<StockAmount>? stock = null, List<OptionGroup>? groups = null) => api.InDb(async db =>
+    {
+        var product = new Product
+        {
+            Name = name,
+            Category = "Fris",
+            PriceCents = priceCents,
+            Is18Plus = is18Plus,
+            IsHidden = isHidden,
+            StockAmounts = stock ?? [],
+            OptionGroups = groups ?? [],
+        };
+        db.Products.Add(product);
+        await db.SaveChangesAsync();
+        return product;
+    });
+
+    private async Task<HttpClient> Guest(bool is18Plus = false)
+    {
+        var username = $"guest-{Guid.NewGuid():N}"[..20];
+        await api.CreateUser(username, Roles.Guest, is18Plus);
+        return await api.LoginAs(username, "secret");
+    }
+
+    private static PlaceOrderRequest Request(params PlaceOrderLine[] lines) => new([.. lines]);
+
+    private static PlaceOrderLine Line(int productId, int quantity = 1, params int[] optionIds) =>
+        new(productId, [.. optionIds], quantity);
+
+    [Fact]
+    public async Task Place_saves_the_order_with_snapshots_and_returns_id_and_total()
+    {
+        var running = await RunEvent();
+        var fris = await AddProduct("Frisdrank", 250, groups:
+        [
+            new OptionGroup { Name = "Smaak", Options = [new Option { Name = "Cola" }, new Option { Name = "Fanta" }] },
+            new OptionGroup { Name = "IJs", Options = [new Option { Name = "Met ijs" }, new Option { Name = "Zonder ijs" }] },
+        ]);
+        var spa = await AddProduct("Spa rood", 200);
+        var client = await Guest();
+        var smaak = fris.OptionGroups[0].Options;
+        var ijs = fris.OptionGroups[1].Options;
+
+        var response = await client.PostAsJsonAsync("/api/orders", Request(
+            Line(fris.Id, 2, ijs[0].Id, smaak[1].Id), Line(spa.Id, 1)));
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var placed = await response.Content.ReadFromJsonAsync<PlacedOrderDto>();
+        Assert.Equal(700, placed!.TotalCents);
+        var order = await api.InDb(db => db.Orders.Include(o => o.Lines).Include(o => o.Guest)
+            .SingleAsync(o => o.Id == placed.Id));
+        Assert.Equal(running.Id, order.EventId);
+        Assert.Equal(OrderStatus.New, order.Status);
+        Assert.Equal(order.GuestId, order.PlacedById);
+        Assert.StartsWith("guest-", order.Guest.UserName);
+        Assert.Equal(DateTimeKind.Utc, order.CreatedAt.Kind);
+        Assert.Equivalent(new[]
+        {
+            new { ProductId = fris.Id, ProductName = "Frisdrank", OptionsText = "Fanta, Met ijs", UnitPriceCents = 250, Quantity = 2 },
+            new { ProductId = spa.Id, ProductName = "Spa rood", OptionsText = "", UnitPriceCents = 200, Quantity = 1 },
+        }, order.Lines.OrderBy(l => l.Id));
+    }
+
+    [Fact]
+    public async Task Place_deducts_product_and_option_stock_floored_at_zero_without_logging()
+    {
+        await RunEvent();
+        var cola = await AddStock(10);
+        var ice = await AddStock(4);
+        var product = await AddProduct(stock: [new StockAmount { StockItemId = cola.Id, Amount = 1 }], groups:
+        [
+            new OptionGroup
+            {
+                Name = "IJs",
+                Options =
+                [
+                    new Option { Name = "Met ijs", StockAmounts = [new StockAmount { StockItemId = ice.Id, Amount = 3 }] },
+                    new Option { Name = "Zonder ijs" },
+                ],
+            },
+        ]);
+        var client = await Guest();
+
+        var response = await client.PostAsJsonAsync("/api/orders",
+            Request(Line(product.Id, 2, product.OptionGroups[0].Options[0].Id)));
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var quantities = await api.InDb(db => db.StockItems
+            .Where(i => i.Id == cola.Id || i.Id == ice.Id).ToDictionaryAsync(i => i.Id, i => i.Quantity));
+        Assert.Equal(8, quantities[cola.Id]);
+        Assert.Equal(0, quantities[ice.Id]);
+        Assert.False(await api.InDb(db => db.StockLogs.AnyAsync(e => e.StockItemId == cola.Id || e.StockItemId == ice.Id)));
+    }
+
+    [Fact]
+    public async Task Place_without_running_event_returns_409()
+    {
+        var product = await AddProduct();
+        var client = await Guest();
+        await api.InDb(db => db.Events.Running().ExecuteUpdateAsync(s => s.SetProperty(e => e.EndedAt, DateTime.UtcNow)));
+
+        var response = await client.PostAsJsonAsync("/api/orders", Request(Line(product.Id)));
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(1, 0)]
+    [InlineData(1, -1)]
+    [InlineData(1, 11)]
+    [InlineData(2, 6)]
+    public async Task Place_with_wrong_item_count_returns_error_code(int lines, int quantity)
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        var client = await Guest();
+
+        var response = await client.PostAsJsonAsync("/api/orders",
+            Request([.. Enumerable.Repeat(Line(product.Id, quantity), lines)]));
+
+        Assert.Equal(["ItemCount"], await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Place_with_hidden_or_unknown_product_returns_error_code_and_saves_nothing()
+    {
+        await RunEvent();
+        var stock = await AddStock(5);
+        var visible = await AddProduct(stock: [new StockAmount { StockItemId = stock.Id, Amount = 1 }]);
+        var hidden = await AddProduct("Nacho's", isHidden: true);
+        var client = await Guest();
+
+        foreach (var id in new[] { hidden.Id, 999_999 })
+        {
+            var response = await client.PostAsJsonAsync("/api/orders", Request(Line(visible.Id), Line(id)));
+            Assert.Equal(["ProductUnavailable"], await ApiFactory.ErrorCodes(response));
+        }
+        Assert.Equal(5, await api.InDb(db => db.StockItems.Where(i => i.Id == stock.Id).Select(i => i.Quantity).SingleAsync()));
+    }
+
+    [Fact]
+    public async Task Place_with_18_plus_product_is_forbidden_for_a_guest_under_18_and_saves_nothing()
+    {
+        await RunEvent();
+        var stock = await AddStock(5);
+        var beer = await AddProduct("Hertog Jan", is18Plus: true, stock: [new StockAmount { StockItemId = stock.Id, Amount = 1 }]);
+        var before = await api.InDb(db => db.Orders.CountAsync());
+
+        var minor = await (await Guest()).PostAsJsonAsync("/api/orders", Request(Line(beer.Id)));
+        var adult = await (await Guest(is18Plus: true)).PostAsJsonAsync("/api/orders", Request(Line(beer.Id)));
+
+        Assert.Equal(HttpStatusCode.Forbidden, minor.StatusCode);
+        Assert.Equal(HttpStatusCode.Created, adult.StatusCode);
+        Assert.Equal(before + 1, await api.InDb(db => db.Orders.CountAsync()));
+        Assert.Equal(4, await api.InDb(db => db.StockItems.Where(i => i.Id == stock.Id).Select(i => i.Quantity).SingleAsync()));
+    }
+
+    [Theory]
+    [InlineData(new int[0])]
+    [InlineData(new[] { 0, 1 })]
+    [InlineData(new[] { 0, 0 })]
+    [InlineData(new[] { 0, -1 })]
+    public async Task Place_without_exactly_one_option_per_group_returns_error_code(int[] picks)
+    {
+        await RunEvent();
+        var other = await AddProduct("Ander", groups: [new OptionGroup { Name = "Maat", Options = [new Option { Name = "Groot" }] }]);
+        var product = await AddProduct(groups:
+            [new OptionGroup { Name = "Smaak", Options = [new Option { Name = "Cola" }, new Option { Name = "Fanta" }] }]);
+        var options = product.OptionGroups[0].Options;
+        var client = await Guest();
+
+        var response = await client.PostAsJsonAsync("/api/orders", Request(Line(product.Id, 1,
+            [.. picks.Select(i => i < 0 ? other.OptionGroups[0].Options[0].Id : options[i].Id)])));
+
+        Assert.Equal(["OptionInvalid"], await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Place_with_an_option_for_a_product_without_groups_returns_error_code()
+    {
+        await RunEvent();
+        var withOptions = await AddProduct(groups: [new OptionGroup { Name = "IJs", Options = [new Option { Name = "Met" }] }]);
+        var plain = await AddProduct("Spa");
+        var client = await Guest();
+
+        var response = await client.PostAsJsonAsync("/api/orders",
+            Request(Line(plain.Id, 1, withOptions.OptionGroups[0].Options[0].Id)));
+
+        Assert.Equal(["OptionInvalid"], await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Place_more_than_5_times_in_10_seconds_returns_429_per_user()
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        var client = await Guest();
+
+        for (var i = 0; i < 5; i++)
+        {
+            Assert.Equal(HttpStatusCode.Created,
+                (await client.PostAsJsonAsync("/api/orders", Request(Line(product.Id)))).StatusCode);
+        }
+        var limited = await client.PostAsJsonAsync("/api/orders", Request(Line(product.Id)));
+        var other = await (await Guest()).PostAsJsonAsync("/api/orders", Request(Line(product.Id)));
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        Assert.Equal(HttpStatusCode.Created, other.StatusCode);
+    }
+
+    [Fact]
+    public async Task Place_is_forbidden_for_staff_and_401_without_cookie()
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        await api.CreateUser("order-employee", Roles.Employee, is18Plus: true);
+        var employee = await api.LoginAs("order-employee", "secret");
+
+        var staff = await employee.PostAsJsonAsync("/api/orders", Request(Line(product.Id)));
+        var anonymous = await api.CreateClient().PostAsJsonAsync("/api/orders", Request(Line(product.Id)));
+
+        Assert.Equal(HttpStatusCode.Forbidden, staff.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+    }
+
+    [Fact]
+    public async Task Order_counts_return_all_and_open_orders_of_the_event()
+    {
+        await api.InDb(db => db.Events.Running().ExecuteUpdateAsync(s => s.SetProperty(e => e.EndedAt, DateTime.UtcNow)));
+        var running = await RunEvent();
+        var product = await AddProduct();
+        var client = await Guest();
+        for (var i = 0; i < 4; i++)
+        {
+            await client.PostAsJsonAsync("/api/orders", Request(Line(product.Id)));
+        }
+        await api.InDb(async db =>
+        {
+            var orders = await db.Orders.Where(o => o.EventId == running.Id).OrderBy(o => o.Id).ToListAsync();
+            orders[0].Status = OrderStatus.Served;
+            orders[1].Status = OrderStatus.Cancelled;
+            orders[2].Status = OrderStatus.Preparing;
+            return await db.SaveChangesAsync();
+        });
+        var admin = await api.LoginAsAdmin();
+
+        var counts = await admin.GetFromJsonAsync<OrderCountsDto>($"/api/events/{running.Id}/order-counts");
+
+        Assert.Equal(new OrderCountsDto(4, 2), counts);
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync($"/api/events/{running.Id}/order-counts")).StatusCode);
+    }
+}

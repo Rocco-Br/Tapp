@@ -5,6 +5,7 @@ using Tapp.Api.Auth;
 using Tapp.Api.Data;
 using Tapp.Api.Events;
 using Tapp.Api.Menu;
+using Tapp.Api.Orders;
 using Tapp.Api.Products;
 using Tapp.Api.Stock;
 using Tapp.Api.Users;
@@ -16,6 +17,7 @@ builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.N
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddAppAuth();
+builder.Services.AddOrderRateLimit();
 
 var app = builder.Build();
 
@@ -31,6 +33,10 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseRateLimiter();
+
 app.MapGet("/api/health", async (AppDbContext db) =>
     await db.Database.CanConnectAsync() ? Results.Ok() : Results.StatusCode(StatusCodes.Status503ServiceUnavailable));
 app.MapAuthEndpoints();
@@ -39,6 +45,7 @@ app.MapStockEndpoints();
 app.MapProductEndpoints();
 app.MapEventEndpoints();
 app.MapMenuEndpoints();
+app.MapOrderEndpoints();
 
 app.Run();
 

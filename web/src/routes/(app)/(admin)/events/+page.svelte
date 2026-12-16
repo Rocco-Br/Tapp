@@ -41,6 +41,10 @@
 					Gestart om <time datetime={data.event.startedAt}>
 						{time.format(new Date(data.event.startedAt))}
 					</time>
+					{#if data.counts}
+						· {data.counts.total}
+						{data.counts.total === 1 ? 'bestelling' : 'bestellingen'}
+					{/if}
 				</p>
 				<ConfirmDialog
 					trigger="Event stoppen"
@@ -49,6 +53,10 @@
 					action="?/stop"
 					fields={{ id: data.event.id }}
 				>
+					{#if data.counts?.open}
+						Er staan nog {data.counts.open} open
+						{data.counts.open === 1 ? 'bestelling' : 'bestellingen'}.
+					{/if}
 					Gasten kunnen daarna niet meer bestellen.
 				</ConfirmDialog>
 			</section>
