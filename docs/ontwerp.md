@@ -234,7 +234,7 @@ Per scherm staat de informatie in de volgorde waarin ze op het scherm staat, van
 | Scherm | Rol | Informatie (van boven naar beneden) | Acties |
 |---|---|---|---|
 | Inloggen | Iedereen | Logo, foutmelding (als die er is), gebruikersnaam, wachtwoord | Inloggen, wachtwoord tonen |
-| Menu | Gast, medewerker | Titel en event, categorieknoppen, per categorie de producten (foto, naam, beschrijving, prijs, 18+-label), winkelwagenbalk | Naar categorie springen, toevoegen, aantal wijzigen, winkelwagen openen |
+| Menu | Gast, medewerker | Titel en event, categorieknoppen, per categorie de producten (foto, naam, beschrijving, prijs, 18+-label), winkelwagenbalk | Op categorie filteren, toevoegen, aantal wijzigen, winkelwagen openen |
 | Winkelwagen | Gast, medewerker | Regels met opties, prijs en aantal, totaal, teller "x van max. 10 stuks" | Aantal wijzigen, regel verwijderen, bestellen |
 | Opties kiezen | Gast, medewerker | Foto, naam, prijs, beschrijving, per optiegroep de keuzes, aantal | Optie kiezen, aantal wijzigen, toevoegen |
 | Mijn bestellingen | Gast | Bevestiging na bestellen, actieve bestellingen met voortgang, afgeronde bestellingen | (alleen lezen) |
@@ -371,7 +371,7 @@ Mobiel toont de foutmelding na een verkeerd wachtwoord: een melding bovenaan en 
 | <img src="wireframes/02-menu-mobiel.svg" width="220" alt="Menu, mobiel"> | <img src="wireframes/02-menu-desktop.svg" width="560" alt="Menu, desktop"> |
 | <img src="wireframes/03-winkelwagen-mobiel.svg" width="220" alt="Winkelwagen, mobiel"> | <img src="wireframes/03-winkelwagen-desktop.svg" width="560" alt="Winkelwagen met fout, desktop"> |
 
-Alle categorieën staan onder elkaar met een kop. De categorieknoppen blijven bovenaan staan en springen naar de juiste kop. Een product zonder opties gaat met één tik op + in de winkelwagen, en de + wordt dan een teller (− 2 +). Op mobiel zweeft de winkelwagenbalk boven de tabbalk zodra er iets in zit. Een tik op de balk opent de winkelwagen als venster vanaf onderen. Op desktop staat de winkelwagen altijd rechts. Het tweede desktopscherm toont de melding als een product net verborgen is.
+Alle categorieën staan onder elkaar met een kop. De categorieknoppen blijven bovenaan staan: "Alles" toont alles, een categorie toont alleen die categorie. Een product zonder opties gaat met één tik op + in de winkelwagen, en de + wordt dan een teller (− 2 +). Op mobiel zweeft de winkelwagenbalk boven de tabbalk zodra er iets in zit. Een tik op de balk opent de winkelwagen als venster vanaf onderen. Op desktop staat de winkelwagen altijd rechts. Het tweede desktopscherm toont de melding als een product net verborgen is.
 
 #### Opties kiezen
 
@@ -466,7 +466,7 @@ Het donkere menu laat ook zien wat een gast onder 18 ziet. De 18+-producten staa
 
 ### 5.7 Het bestelproces stap voor stap
 
-1. **Menu.** De gast scrolt door de categorieën of tikt op een categorieknop.
+1. **Menu.** De gast scrolt door de categorieën of filtert met een categorieknop.
 2. **Toevoegen.** Bij een product zonder opties tikt de gast op +. Het product gaat direct in de wagen en de + wordt een teller. Bij een product met opties opent het optievenster (stap 3).
 3. **Opties.** De gast kiest per groep één optie, stelt het aantal in en tikt op "Toevoegen · € …". Het venster sluit.
 4. **Winkelwagen.** De winkelwagenbalk toont het aantal en het totaal. Een tik opent de winkelwagen, waar de gast aantallen aanpast of regels weghaalt. De teller "x van max. 10 stuks" waarschuwt vóór de grens.

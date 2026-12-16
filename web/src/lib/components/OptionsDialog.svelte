@@ -2,6 +2,7 @@
 	import { maxItems } from '#lib/cart.svelte.js';
 	import type { MenuProduct } from '#lib/menu.js';
 	import { euro } from '#lib/products.js';
+	import Badge from './Badge.svelte';
 	import Button from './Button.svelte';
 	import Icon from './Icon.svelte';
 	import Sheet from './Sheet.svelte';
@@ -52,7 +53,7 @@
 	<form {onsubmit}>
 		{#each product.optionGroups as group (group.id)}
 			<fieldset>
-				<legend>{group.name} <span>Kies 1</span></legend>
+				<legend>{group.name} <Badge>Kies 1</Badge></legend>
 				<div class="tiles">
 					{#each group.options as option, i (option.id)}
 						<label>
@@ -137,19 +138,12 @@
 
 	legend {
 		display: flex;
+		align-items: center;
 		justify-content: space-between;
 		width: 100%;
 		margin-bottom: 0.5rem;
 		padding: 0;
 		font-weight: 600;
-	}
-
-	legend span {
-		padding: 0.125rem 0.5rem;
-		border-radius: 999px;
-		background: var(--color-neutral-bg);
-		color: var(--color-neutral-text);
-		font-size: var(--size-caption);
 	}
 
 	.tiles {

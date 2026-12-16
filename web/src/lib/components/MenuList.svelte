@@ -11,39 +11,31 @@
 		action
 	}: { menu: MenuCategory[]; allow18: boolean; action: Snippet<[MenuProduct]> } = $props();
 
-	const id = $props.id();
-	let current = $state(0);
-	let jumped = false;
-	const release = () => (jumped = false);
-
-	function onscroll() {
-		if (jumped) return;
-		const headings = document.querySelectorAll<HTMLElement>(`[id^="${id}-"]`);
-		let index = 0;
-		headings.forEach((heading, i) => {
-			if (heading.getBoundingClientRect().top < window.innerHeight / 4) index = i;
-		});
-		current = index;
-	}
+	let selected = $state<string>();
+	const active = $derived(
+		menu.some((category) => category.name === selected) ? selected : undefined
+	);
+	const shown = $derived(menu.filter((category) => !active || category.name === active));
 </script>
-
-<svelte:window {onscroll} onwheel={release} ontouchstart={release} onkeydown={release} />
 
 {#if menu.length}
 	<nav class="categories" aria-label="Categorieën">
-		{#each menu as category, i (category.name)}
-			<a
-				href="#{id}-{i}"
-				aria-current={i === current ? 'true' : undefined}
-				onclick={() => ((current = i), (jumped = true))}
+		<button type="button" aria-pressed={!active} onclick={() => (selected = undefined)}>
+			Alles
+		</button>
+		{#each menu as category (category.name)}
+			<button
+				type="button"
+				aria-pressed={category.name === active}
+				onclick={() => (selected = category.name)}
 			>
 				{category.name}
-			</a>
+			</button>
 		{/each}
 	</nav>
-	{#each menu as category, i (category.name)}
-		<section aria-labelledby="{id}-{i}">
-			<h2 id="{id}-{i}">{category.name}</h2>
+	{#each shown as category (category.name)}
+		<section>
+			<h2>{category.name}</h2>
 			<ul>
 				{#each category.products as product (product.id)}
 					<li class="card">
@@ -87,7 +79,7 @@
 		scrollbar-width: none;
 	}
 
-	.categories a {
+	.categories button {
 		flex: none;
 		display: grid;
 		place-items: center;
@@ -95,12 +87,15 @@
 		padding: 0 1.125rem;
 		border: 1px solid var(--color-border);
 		border-radius: 999px;
+		background: none;
+		color: inherit;
+		font: inherit;
 		font-size: var(--size-small);
 		font-weight: 600;
-		text-decoration: none;
+		cursor: pointer;
 	}
 
-	.categories a[aria-current='true'] {
+	.categories button[aria-pressed='true'] {
 		border-color: var(--color-primary);
 		background: var(--color-primary);
 		color: var(--color-on-primary);
@@ -109,7 +104,6 @@
 	h2 {
 		margin: 1.25rem 0 0.5rem;
 		font-size: var(--size-h3);
-		scroll-margin-top: 8rem;
 	}
 
 	ul {
