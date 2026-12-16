@@ -3,7 +3,8 @@
 	import { isActive, type NavItem, type User } from '#lib/session.js';
 	import Logo from './Logo.svelte';
 
-	let { user, items }: { user: User; items: NavItem[] } = $props();
+	let { user, items, event }: { user: User; items: NavItem[]; event: { name: string } | null } =
+		$props();
 </script>
 
 <header class="topbar">
@@ -18,7 +19,7 @@
 			</a>
 		{/each}
 	</nav>
-	<span class="event">Geen event</span>
+	<span class="event" class:running={event}>{event?.name ?? 'Geen event'}</span>
 	<a class="account" href="/account">
 		<span class="username">{user.username}</span>
 		<span class="avatar" aria-hidden="true">{user.username[0]}</span>
@@ -99,6 +100,22 @@
 			background: var(--color-sunken);
 			color: var(--color-muted);
 			font-size: var(--size-label);
+		}
+
+		.running {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			color: var(--color-text);
+			font-weight: 600;
+		}
+
+		.running::before {
+			content: '';
+			width: 0.5rem;
+			height: 0.5rem;
+			border-radius: 50%;
+			background: var(--color-ok);
 		}
 
 		.account {
