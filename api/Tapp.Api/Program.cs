@@ -4,6 +4,7 @@ using Scalar.AspNetCore;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
 using Tapp.Api.Events;
+using Tapp.Api.Menu;
 using Tapp.Api.Products;
 using Tapp.Api.Stock;
 using Tapp.Api.Users;
@@ -37,6 +38,7 @@ app.MapUserEndpoints();
 app.MapStockEndpoints();
 app.MapProductEndpoints();
 app.MapEventEndpoints();
+app.MapMenuEndpoints();
 
 app.Run();
 
