@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
 using Tapp.Api.Events;
+using Tapp.Api.Stock;
 
 namespace Tapp.Api.Tests;
 
@@ -102,5 +103,101 @@ public class EventTests(ApiFactory api) : IClassFixture<ApiFactory>
         }));
 
         Assert.Contains(AppDbContext.RunningEventIndex, error.InnerException!.Message);
+    }
+
+    private Task<StockItem> AddItem(string name, int quantity) => api.InDb(async db =>
+    {
+        var item = new StockItem { Name = name, Unit = "fles", Quantity = quantity };
+        db.StockItems.Add(item);
+        await db.SaveChangesAsync();
+        return item;
+    });
+
+    [Fact]
+    public async Task Start_carries_stock_over_by_default()
+    {
+        await StopAll();
+        var item = await AddItem("Cola", 12);
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/events", new StartEventRequest(" BBQ buren "));
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var started = await response.Content.ReadFromJsonAsync<EventDto>();
+        Assert.Equal("BBQ buren", started!.Name);
+        Assert.Equal(started, await client.GetFromJsonAsync<EventDto>("/api/events/current"));
+        Assert.Equal(12, await api.InDb(db => db.StockItems.Where(i => i.Id == item.Id).Select(i => i.Quantity).SingleAsync()));
+        Assert.False(await api.InDb(db => db.StockLogs.AnyAsync(e => e.StockItemId == item.Id)));
+    }
+
+    [Fact]
+    public async Task Start_with_reset_zeroes_stock_and_logs_each_changed_item()
+    {
+        await StopAll();
+        var full = await AddItem("Bier", 24);
+        var empty = await AddItem("Wijn", 0);
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/events", new StartEventRequest("Housewarming", ResetStock: true));
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.Equal(0, await api.InDb(db => db.StockItems.CountAsync(i => i.Quantity != 0)));
+        var log = await client.GetFromJsonAsync<List<StockLogEntryDto>>($"/api/stock/{full.Id}/log");
+        var entry = Assert.Single(log!);
+        Assert.Equal((-24, ApiFactory.AdminUsername), (entry.Delta, entry.User));
+        Assert.Contains("Housewarming", entry.Reason);
+        Assert.Empty((await client.GetFromJsonAsync<List<StockLogEntryDto>>($"/api/stock/{empty.Id}/log"))!);
+    }
+
+    [Theory]
+    [InlineData(" ", "NameRequired")]
+    [InlineData("", "NameRequired")]
+    public async Task Start_returns_error_code(string name, string code)
+    {
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/events", new StartEventRequest(name));
+
+        Assert.Contains(code, await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Start_returns_409_while_an_event_runs_and_leaves_stock_alone()
+    {
+        var running = await RunEvent("Kerstborrel");
+        var item = await AddItem("Tonic", 6);
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/events", new StartEventRequest("Tweede", ResetStock: true));
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Equal(running.Id, (await client.GetFromJsonAsync<EventDto>("/api/events/current"))!.Id);
+        Assert.Equal(6, await api.InDb(db => db.StockItems.Where(i => i.Id == item.Id).Select(i => i.Quantity).SingleAsync()));
+    }
+
+    [Fact]
+    public async Task Concurrent_starts_let_exactly_one_win()
+    {
+        await StopAll();
+        var client = await api.LoginAsAdmin();
+
+        var responses = await Task.WhenAll(Enumerable.Range(1, 5).Select(i =>
+            client.PostAsJsonAsync("/api/events", new StartEventRequest($"Race {i}"))));
+
+        Assert.Single(responses, r => r.StatusCode == HttpStatusCode.Created);
+        Assert.All(responses.Where(r => r.StatusCode != HttpStatusCode.Created),
+            r => Assert.Equal(HttpStatusCode.Conflict, r.StatusCode));
+        Assert.Equal(1, await api.InDb(db => db.Events.Running().CountAsync()));
+    }
+
+    [Fact]
+    public async Task Start_is_forbidden_for_employees()
+    {
+        await api.CreateUser("event-starter", Roles.Employee);
+        var client = await api.LoginAs("event-starter", "secret");
+
+        var response = await client.PostAsJsonAsync("/api/events", new StartEventRequest("Nope"));
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 }

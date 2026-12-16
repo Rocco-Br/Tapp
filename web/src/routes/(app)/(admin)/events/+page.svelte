@@ -2,6 +2,7 @@
 	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import StartEventForm from './StartEventForm.svelte';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -50,6 +51,8 @@
 					Gasten kunnen daarna niet meer bestellen.
 				</ConfirmDialog>
 			</section>
+		{:else}
+			<StartEventForm values={form?.values} errors={form?.errors} />
 		{/if}
 	</div>
 </div>
