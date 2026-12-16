@@ -1,26 +1,45 @@
 <script lang="ts">
-	import Icon from '#lib/components/Icon.svelte';
+	import { Cart } from '#lib/cart.svelte.js';
+	import CartBar from '#lib/components/CartBar.svelte';
 	import MenuList from '#lib/components/MenuList.svelte';
+	import Stepper from '#lib/components/Stepper.svelte';
 	import type { MenuProduct } from '#lib/menu.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	const cart = $derived(new Cart(data.user.username));
+	$effect(() => cart.load());
+
+	const lines = $derived(cart.priced(data.menu));
+	const totalCents = $derived(lines.reduce((sum, line) => sum + line.priceCents, 0));
 </script>
 
 <svelte:head>
 	<title>Menu · Tapp</title>
 </svelte:head>
 
-<h1>Menu</h1>
-<p class="muted">max. 10 stuks per keer</p>
+<div class="menu" class:filled={cart.count > 0}>
+	<h1>Menu</h1>
+	<p class="muted">max. 10 stuks per keer</p>
 
-<MenuList menu={data.menu} allow18={data.user.is18Plus}>
-	{#snippet action(product: MenuProduct)}
-		<button type="button" class="add" aria-label="{product.name} toevoegen">
-			<Icon name="plus" size={20} />
-		</button>
-	{/snippet}
-</MenuList>
+	<MenuList menu={data.menu} allow18={data.user.is18Plus}>
+		{#snippet action(product: MenuProduct)}
+			{@const line = product.optionGroups.length ? undefined : cart.find(product.id)}
+			<Stepper
+				label={product.name}
+				value={line?.quantity ?? 0}
+				max={cart.room === 0}
+				onminus={() => line && cart.setQuantity(line, line.quantity - 1)}
+				onplus={() => {
+					if (!product.optionGroups.length) cart.add(product);
+				}}
+			/>
+		{/snippet}
+	</MenuList>
+</div>
+
+<CartBar count={cart.count} {totalCents} />
 
 <style>
 	h1 {
@@ -32,15 +51,7 @@
 		font-size: var(--size-small);
 	}
 
-	.add {
-		display: grid;
-		place-items: center;
-		width: 2.75rem;
-		height: 2.75rem;
-		border: 0;
-		border-radius: 50%;
-		background: var(--color-primary);
-		color: var(--color-on-primary);
-		cursor: pointer;
+	.filled {
+		padding-bottom: 5rem;
 	}
 </style>
