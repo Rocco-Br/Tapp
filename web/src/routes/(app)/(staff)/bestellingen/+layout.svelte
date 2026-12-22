@@ -41,7 +41,6 @@
 	const time = $derived(
 		new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone })
 	);
-	const search = $derived(page.url.search);
 	setBoard({
 		get orders() {
 			return orders;
@@ -79,6 +78,10 @@
 	const tab = $derived(
 		columns.find((column) => column.key === page.url.searchParams.get('kolom'))?.key ?? 'nieuw'
 	);
+	const search = $derived(tab === 'nieuw' ? '' : `?kolom=${tab}`);
+	const placed = $derived(
+		orders?.find((order) => String(order.id) === page.url.searchParams.get('geplaatst'))
+	);
 
 	const late = (order: Order) => isOpen(order) && minutesWaiting(order, now) >= 10;
 	const since = (order: Order) =>
@@ -115,8 +118,16 @@
 			</div>
 		</header>
 
+		{#if placed}
+			<div class="notice">
+				<Alert variant="ok">
+					Bestelling #{placed.id} geplaatst voor {placed.guestName}
+				</Alert>
+			</div>
+		{/if}
+
 		{#if poll.failed}
-			<div class="refresh">
+			<div class="notice">
 				<Alert variant="warn">Verversen lukt nu niet. We proberen het zo opnieuw.</Alert>
 			</div>
 		{/if}
@@ -238,7 +249,7 @@
 		display: none;
 	}
 
-	.refresh {
+	.notice {
 		margin-top: 1rem;
 	}
 

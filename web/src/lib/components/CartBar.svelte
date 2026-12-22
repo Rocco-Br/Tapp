@@ -5,18 +5,21 @@
 	let {
 		count,
 		totalCents,
+		guest,
 		onclick
-	}: { count: number; totalCents: number; onclick?: () => void } = $props();
+	}: { count: number; totalCents: number; guest?: string; onclick?: () => void } = $props();
 </script>
 
 {#if count > 0}
-	<div class="cartbar">
+	<div class="cartbar" class:behalf={guest}>
 		{#if count >= maxItems}
 			<p class="limit" role="status">Maximaal {maxItems} stuks per bestelling.</p>
 		{/if}
 		<button type="button" {onclick}>
 			<span class="count">{count}</span>
-			<span class="label">Bekijk winkelwagen</span>
+			<span class="label">
+				{guest ? `Winkelwagen · ${guest}` : 'Bekijk winkelwagen'}
+			</span>
 			<span>{euro(totalCents)}</span>
 		</button>
 	</div>
@@ -70,12 +73,20 @@
 
 	.label {
 		flex: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
 		text-align: left;
 	}
 
 	@media (min-width: 64rem) {
-		.cartbar {
+		.cartbar:not(.behalf) {
 			display: none;
+		}
+
+		.behalf {
+			position: sticky;
+			inset: auto 0 1.5rem;
+			margin-top: 1.5rem;
 		}
 	}
 </style>

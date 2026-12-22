@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
+	import OrderMenu from '#lib/components/OrderMenu.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -9,11 +10,22 @@
 	<title>Bestellen namens {data.guest.username} · Tapp</title>
 </svelte:head>
 
-<div class="bar">
-	<Icon name="user" size={20} />
-	<p>Je bestelt namens {data.guest.username} ({data.guest.is18Plus ? '18+' : 'onder 18'})</p>
-	<a href="/bestellen">Andere gast</a>
-</div>
+{#key data.guest.id}
+	<OrderMenu
+		menu={data.menu}
+		owner="{data.user.username}:{data.guest.id}"
+		allow18={data.guest.is18Plus}
+		guest={data.guest.username}
+	>
+		<div class="bar">
+			<Icon name="user" size={20} />
+			<p>
+				Je bestelt namens {data.guest.username} ({data.guest.is18Plus ? '18+' : 'onder 18'})
+			</p>
+			<a href="/bestellen">Andere gast</a>
+		</div>
+	</OrderMenu>
+{/key}
 
 <style>
 	.bar {
