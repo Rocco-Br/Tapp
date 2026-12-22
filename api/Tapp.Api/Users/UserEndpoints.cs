@@ -50,7 +50,23 @@ public static class UserEndpoints
             }
 
             var user = new AppUser { UserName = request.Username, Is18Plus = request.Is18Plus };
-            var result = await users.CreateAsync(user, request.Password ?? "");
+            var password = request.Password ?? "";
+            // CreateAsync skips the username when the password is wrong
+            var errors = new List<IdentityError>();
+            foreach (var validator in users.UserValidators)
+            {
+                errors.AddRange((await validator.ValidateAsync(users, user)).Errors);
+            }
+            foreach (var validator in users.PasswordValidators)
+            {
+                errors.AddRange((await validator.ValidateAsync(users, user, password)).Errors);
+            }
+            if (errors.Count > 0)
+            {
+                return Problem(IdentityResult.Failed([.. errors]));
+            }
+
+            var result = await users.CreateAsync(user, password);
             if (result.Succeeded)
             {
                 result = await users.AddToRoleAsync(user, request.Role);

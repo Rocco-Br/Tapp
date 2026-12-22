@@ -19,6 +19,6 @@ export const actions: Actions = {
 			redirect(303, `/gebruikers/${user.id}?opgeslagen`);
 		}
 		const values = { username: body.username, role: body.role, is18Plus: body.is18Plus };
-		return fail(400, { values, errors: await userErrors(response) });
+		return fail(400, { values, errors: await userErrors(response, body) });
 	}
 };

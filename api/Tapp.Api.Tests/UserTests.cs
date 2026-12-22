@@ -93,14 +93,28 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [InlineData("taken", "secret", "Guest", "DuplicateUserName")]
     [InlineData("short-password", "12345", "Guest", "PasswordTooShort")]
     [InlineData("bad-role", "secret", "Owner", "InvalidRole")]
-    public async Task Create_returns_identity_error_code(string username, string password, string role, string code)
+    [InlineData("", "secret", "Guest", "InvalidUserName")]
+    [InlineData(null, "secret", "Guest", "InvalidUserName")]
+    public async Task Create_returns_identity_error_code(string? username, string password, string role, string code)
     {
         await api.CreateUser("taken", Roles.Guest);
         var client = await api.LoginAsAdmin();
 
-        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username, password, role, false));
+        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username!, password, role, false));
 
         Assert.Contains(code, await ApiFactory.ErrorCodes(response));
+    }
+
+    [Theory]
+    [InlineData("no spaces", "12345")]
+    [InlineData("", "")]
+    public async Task Create_returns_username_and_password_errors_together(string username, string password)
+    {
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username, password, Roles.Guest, false));
+
+        Assert.Equal(["InvalidUserName", "PasswordTooShort"], (await ApiFactory.ErrorCodes(response)).Order());
     }
 
     [Fact]
