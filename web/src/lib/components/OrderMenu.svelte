@@ -95,14 +95,14 @@
 		{@render children()}
 		<MenuList {menu} {allow18}>
 			{#snippet action(product: MenuProduct)}
-				{@const line = product.optionGroups.length ? undefined : cart.find(product.id)}
+				{@const hasOptions = product.optionGroups.length > 0}
+				{@const line = hasOptions ? undefined : cart.find(product.id)}
 				<Stepper
 					label={product.name}
-					value={line?.quantity ?? 0}
+					value={hasOptions ? cart.quantityOf(product.id) : (line?.quantity ?? 0)}
 					max={cart.room === 0}
-					onminus={() => line && cart.setQuantity(line, line.quantity - 1)}
-					onplus={() =>
-						product.optionGroups.length ? (chosen = product) : cart.add(product)}
+					onminus={line && (() => cart.setQuantity(line, line.quantity - 1))}
+					onplus={() => (hasOptions ? (chosen = product) : cart.add(product))}
 				/>
 			{/snippet}
 		</MenuList>

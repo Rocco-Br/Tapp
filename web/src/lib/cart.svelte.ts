@@ -70,6 +70,12 @@ export class Cart {
 		);
 	}
 
+	quantityOf(productId: number) {
+		return this.lines
+			.filter((line) => line.productId === productId)
+			.reduce((sum, line) => sum + line.quantity, 0);
+	}
+
 	add(product: MenuProduct, optionIds: number[] = [], quantity = 1) {
 		quantity = Math.min(quantity, this.room);
 		if (quantity < 1) return;
