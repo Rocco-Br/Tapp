@@ -1245,6 +1245,7 @@ export interface components {
             /** Format: int32 */
             id: number;
             name: string;
+            isSoldOut: boolean;
         };
         MenuOptionGroupDto: {
             /** Format: int32 */
@@ -1260,6 +1261,7 @@ export interface components {
             /** Format: int32 */
             priceCents: number;
             is18Plus: boolean;
+            isSoldOut: boolean;
             optionGroups: components["schemas"]["MenuOptionGroupDto"][];
         };
         MeResponse: {

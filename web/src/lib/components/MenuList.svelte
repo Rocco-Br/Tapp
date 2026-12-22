@@ -48,6 +48,7 @@
 							<p class="price">
 								{euro(product.priceCents)}
 								{#if product.is18Plus}<Badge>18+</Badge>{/if}
+								{#if product.isSoldOut}<Badge tone="warn">Op</Badge>{/if}
 							</p>
 						</div>
 						{#if product.is18Plus && !allow18}

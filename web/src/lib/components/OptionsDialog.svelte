@@ -68,6 +68,7 @@
 							/>
 							<Icon name="tick" size={16} />
 							{option.name}
+							{#if option.isSoldOut}<Badge tone="warn">Op</Badge>{/if}
 						</label>
 					{/each}
 				</div>
