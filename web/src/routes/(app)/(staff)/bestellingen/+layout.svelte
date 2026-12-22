@@ -403,8 +403,17 @@
 	}
 
 	@media (max-width: 63.999rem) {
-		.detail {
+		.detail > :not(header),
+		.detail .summary {
 			display: none;
+		}
+
+		.detail h1 {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
 		}
 	}
 
