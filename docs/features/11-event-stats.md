@@ -12,7 +12,7 @@
 - Per guest: number of items and amount, highest first.
 - Stock usage: per stock item how much the orders of this event deducted, with unit.
 - Cancelled orders are not counted, except in their own tile.
-- A product or guest that has since been deleted still shows with the name from then.
+- A product that has since been deleted still shows with the name from then.
 
 ## Screens
 

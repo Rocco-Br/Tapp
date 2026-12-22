@@ -7,100 +7,101 @@ skinparam nodesep 50
 skinparam ranksep 60
 
 entity AspNetUsers {
-  * Id : TEXT <<PK>>
+  * Id : text <<PK>>
   --
-  UserName : TEXT
-  PasswordHash : TEXT
-  * Is18Plus : INTEGER
+  UserName : varchar(256)
+  NormalizedUserName : varchar(256) <<unique>>
+  PasswordHash : text
+  * Is18Plus : boolean
 }
 entity AspNetRoles {
-  * Id : TEXT <<PK>>
+  * Id : text <<PK>>
   --
-  Name : TEXT
+  Name : varchar(256)
 }
 entity AspNetUserRoles {
-  * UserId : TEXT <<PK, FK>>
-  * RoleId : TEXT <<PK, FK>>
+  * UserId : text <<PK, FK>>
+  * RoleId : text <<PK, FK>>
 }
 entity Events {
-  * Id : INTEGER <<PK>>
+  * Id : integer <<PK>>
   --
-  * Name : TEXT
-  * StartedAt : TEXT
-  EndedAt : TEXT
-  * IsRunning : INTEGER <<unique als 1>>
+  * Name : varchar(100)
+  * StartedAt : timestamptz
+  EndedAt : timestamptz <<maximaal één keer leeg>>
 }
 entity Orders {
-  * Id : INTEGER <<PK>>
+  * Id : integer <<PK>>
   --
-  * EventId : INTEGER <<FK>>
-  * GuestId : TEXT <<FK>>
-  * PlacedById : TEXT <<FK>>
-  * Status : TEXT
-  * CreatedAt : TEXT
+  * EventId : integer <<FK>>
+  * GuestId : varchar(450) <<FK>>
+  * PlacedById : varchar(450) <<FK>>
+  * Status : varchar(20)
+  * CreatedAt : timestamptz
+  Key : uuid <<unique per PlacedById>>
 }
-entity OrderLine {
-  * Id : INTEGER <<PK>>
+entity OrderLines {
+  * Id : integer <<PK>>
   --
-  * OrderId : INTEGER <<FK>>
-  * ProductId : INTEGER <<geen FK, momentopname>>
-  * ProductName : TEXT
-  Options : TEXT
-  * UnitPriceCents : INTEGER
-  * Quantity : INTEGER
+  * OrderId : integer <<FK>>
+  * ProductId : integer <<geen FK, momentopname>>
+  * ProductName : varchar(100)
+  * OptionsText : text
+  * UnitPriceCents : integer
+  * Quantity : integer
 }
 entity Products {
-  * Id : INTEGER <<PK>>
+  * Id : integer <<PK>>
   --
-  * Name : TEXT
-  Description : TEXT
-  PicturePath : TEXT
-  * Category : TEXT
-  * PriceCents : INTEGER
-  * Is18Plus : INTEGER
-  * IsHidden : INTEGER
+  * Name : varchar(100)
+  * Description : varchar(500)
+  * Category : varchar(50)
+  * PriceCents : integer
+  * Is18Plus : boolean
+  * IsHidden : boolean
 }
-entity OptionGroup {
-  * Id : INTEGER <<PK>>
+entity OptionGroups {
+  * Id : integer <<PK>>
   --
-  * ProductId : INTEGER <<FK>>
-  * Name : TEXT
+  * ProductId : integer <<FK>>
+  * Name : varchar(50)
 }
-entity Option {
-  * Id : INTEGER <<PK>>
+entity Options {
+  * Id : integer <<PK>>
   --
-  * OptionGroupId : INTEGER <<FK>>
-  * Name : TEXT
+  * OptionGroupId : integer <<FK>>
+  * Name : varchar(50)
 }
 entity StockItems {
-  * Id : INTEGER <<PK>>
+  * Id : integer <<PK>>
   --
-  * Name : TEXT
-  * Unit : TEXT
-  * Quantity : INTEGER
+  * Name : varchar(100)
+  * Unit : varchar(50)
+  * Quantity : integer
+  * LowAt : integer
 }
-entity Products_Stock {
-  * Id : INTEGER <<PK>>
+entity ProductStockAmounts {
+  * ProductId : integer <<PK, FK>>
+  * Id : integer <<PK>>
   --
-  * OwnerId : INTEGER <<FK>>
-  * StockItemId : INTEGER <<FK>>
-  * Amount : INTEGER
+  * StockItemId : integer <<FK>>
+  * Amount : integer
 }
-entity Option_Stock {
-  * Id : INTEGER <<PK>>
+entity OptionStockAmounts {
+  * OptionId : integer <<PK, FK>>
+  * Id : integer <<PK>>
   --
-  * OwnerId : INTEGER <<FK>>
-  * StockItemId : INTEGER <<FK>>
-  * Amount : INTEGER
+  * StockItemId : integer <<FK>>
+  * Amount : integer
 }
 entity StockLogs {
-  * Id : INTEGER <<PK>>
+  * Id : integer <<PK>>
   --
-  * StockItemId : INTEGER <<FK>>
-  * Delta : INTEGER
-  * Reason : TEXT
-  * User : TEXT
-  * At : TEXT
+  * StockItemId : integer <<FK>>
+  * Delta : integer
+  * Reason : varchar(200)
+  * User : varchar(256)
+  * At : timestamptz
 }
 
 AspNetUsers ||--o{ AspNetUserRoles
@@ -108,12 +109,12 @@ AspNetRoles ||--o{ AspNetUserRoles
 Events ||--o{ Orders : RESTRICT
 AspNetUsers ||--o{ Orders : GuestId, RESTRICT
 AspNetUsers ||--o{ Orders : PlacedById, RESTRICT
-Orders ||--|{ OrderLine : CASCADE
-Products ||--o{ OptionGroup : CASCADE
-OptionGroup ||--|{ Option : CASCADE
-Products ||--o{ Products_Stock : CASCADE
-StockItems ||--o{ Products_Stock : RESTRICT
-Option ||--o{ Option_Stock : CASCADE
-StockItems ||--o{ Option_Stock : RESTRICT
+Orders ||--|{ OrderLines : CASCADE
+Products ||--o{ OptionGroups : CASCADE
+OptionGroups ||--|{ Options : CASCADE
+Products ||--o{ ProductStockAmounts : CASCADE
+StockItems ||--o{ ProductStockAmounts : RESTRICT
+Options ||--o{ OptionStockAmounts : CASCADE
+StockItems ||--o{ OptionStockAmounts : RESTRICT
 StockItems ||--o{ StockLogs : CASCADE
 @enduml

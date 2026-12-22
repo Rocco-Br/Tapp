@@ -25,10 +25,9 @@
 <rect x="20.0" y="368.0" width="160.0" height="36.0" rx="9" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
 <text x="100.0" y="391.0" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">Licht</text>
 <text x="260.0" y="391.0" font-size="14" font-weight="500" fill="#666666" text-anchor="middle">Donker</text>
-<text x="16.0" y="432.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Volgt nu de instelling van je apparaat.</text>
-<rect x="16.0" y="460.0" width="328.0" height="44.0" rx="12" fill="#ffffff" stroke="#b42318" stroke-width="1"/>
-<g transform="translate(127.8 473.0) scale(0.750)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4.5a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="m10 8-4 4 4 4M6 12h10"/></g>
-<text x="153.8" y="487.2" font-size="15" font-weight="600" fill="#b42318" text-anchor="start">Uitloggen</text>
+<rect x="16.0" y="436.0" width="328.0" height="44.0" rx="12" fill="#ffffff" stroke="#b42318" stroke-width="1"/>
+<g transform="translate(127.8 449.0) scale(0.750)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4.5a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="m10 8-4 4 4 4M6 12h10"/></g>
+<text x="153.8" y="463.2" font-size="15" font-weight="600" fill="#b42318" text-anchor="start">Uitloggen</text>
 <rect x="0.0" y="696.0" width="360.0" height="64.0" rx="0" fill="#ffffff"/>
 <line x1="0.0" y1="696.0" x2="360.0" y2="696.0" stroke="#e5e5e5" stroke-width="1"/>
 <g transform="translate(49.0 708.0) scale(0.917)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8z"/><path d="M6.5 9h11"/></g>

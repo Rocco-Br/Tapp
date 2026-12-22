@@ -4,7 +4,7 @@
 <rect x="144.0" y="120.0" width="72.0" height="72.0" rx="20" fill="#111111"/>
 <text x="180.0" y="170.0" font-size="44" font-weight="800" fill="#ffffff" text-anchor="middle">t</text>
 <text x="180.0" y="236.0" font-size="32" font-weight="800" fill="#111111" text-anchor="middle">tapp</text>
-<text x="180.0" y="262.0" font-size="15" font-weight="400" fill="#666666" text-anchor="middle">Log in om te bestellen</text>
+<text x="180.0" y="262.0" font-size="15" font-weight="400" fill="#666666" text-anchor="middle">Tap. Pour. Cheers.</text>
 <rect x="24.0" y="296.0" width="312.0" height="60.0" rx="10" fill="#fdecea"/>
 <g transform="translate(36.0 308.0) scale(0.833)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></g>
 <text x="66.0" y="323.0" font-size="14" font-weight="600" fill="#b42318" text-anchor="start">Gebruikersnaam of wachtwoord</text>

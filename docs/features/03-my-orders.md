@@ -10,7 +10,7 @@
 - After ordering, "Bestelling #n geplaatst" is shown at the top.
 - Active orders (New, Preparing) show number, time, lines with options, total and a progress bar New → Preparing → Served.
 - Finished orders (Served, Cancelled) are listed compactly below with a status label.
-- The list refreshes every 10 seconds while the screen is open and visible. Feature 12 replaces this with push.
+- The list refreshes every 10 seconds while the screen is open and visible, and so does the event: when it stops or another one starts, the screen follows. Feature 12 replaces this with push.
 - Times are in the device's time zone ("om 21:38").
 - A guest cannot change or cancel anything.
 
@@ -20,7 +20,7 @@
 |---|---|
 | My orders | `05-mijn-bestellingen-mobiel.svg`, `05-mijn-bestellingen-desktop.svg`, `05-mijn-bestellingen-mobiel-donker.svg` |
 
-States: loading, empty ("Nog niets besteld. Kies iets uit het menu." with button Naar menu), no event ("Er loopt nu geen event"), refresh failed (last list stays, short message).
+States: empty ("Nog niets besteld. Kies iets uit het menu." with button Naar menu), no event ("Er loopt nu geen event"), refresh failed (last list stays, with "Verversen lukt nu niet. We proberen het zo opnieuw.").
 
 ## Rules
 
@@ -37,7 +37,7 @@ States: loading, empty ("Nog niets besteld. Kies iets uit het menu." with button
 
 ## Missing in the API
 
-- Dates are returned without a time zone, so the browser reads them as local time (3a). This applies to the whole API, including events and the stock log.
+Nothing.
 
 ## Open points
 

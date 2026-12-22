@@ -10,52 +10,60 @@ package "View (web/src/routes)" {
   class LoginPage <<Svelte>>
   class MenuPage <<Svelte>>
   class MyOrdersPage <<Svelte>>
-  class OrdersPage <<Svelte>>
+  class StaffPages <<Svelte>>
   class AdminPages <<Svelte>>
 }
 
-package "Controller (api/Tapp.Api/*/Endpoints)" {
+package "Controller (api/Tapp.Api/*/*Endpoints.cs)" {
   class AuthEndpoints <<static>> {
-    + MapAuth(app)
-    - Login(LoginRequest) : IResult
-    - Logout() : IResult
-    - Me() : IResult
-    - CreateUser(CreateUserRequest) : IResult
-    - ListUsers() : List<UserDto>
-    - UpdateUser(id, UpdateUserRequest) : IResult
-    - DeleteUser(id) : IResult
+    + MapAuthEndpoints(app)
+    - Login(LoginRequest) : MeResponse
+    - Logout()
+    - Me() : MeResponse
   }
-  class CatalogEndpoints <<static>> {
-    + MapCatalog(app)
+  class UserEndpoints <<static>> {
+    + MapUserEndpoints(app)
+    - ListGuests() : List<GuestDto>
+    - ListUsers() : List<UserDto>
+    - CreateUser(CreateUserRequest) : UserDto
+    - UpdateUser(id, UpdateUserRequest) : UserDto
+    - DeleteUser(id)
+    - SetPassword(id, SetPasswordRequest)
+  }
+  class MenuEndpoints <<static>> {
+    + MapMenuEndpoints(app)
+    - Menu() : List<MenuCategoryDto>
+  }
+  class ProductEndpoints <<static>> {
+    + MapProductEndpoints(app)
     - ListProducts() : List<ProductDto>
-    - CreateProduct(ProductDto) : IResult
-    - UpdateProduct(id, ProductDto) : IResult
-    - DeleteProduct(id) : IResult
-    - UploadPicture(id, IFormFile) : IResult
-    - Validate(ProductDto) : IResult
+    - CreateProduct(ProductRequest) : ProductDto
+    - UpdateProduct(id, ProductRequest) : ProductDto
+    - DeleteProduct(id)
   }
   class StockEndpoints <<static>> {
-    + MapStock(app)
+    + MapStockEndpoints(app)
     - ListStock() : List<StockItemDto>
-    - CreateStockItem(StockItemRequest) : IResult
-    - UpdateStockItem(id, StockItemRequest) : IResult
-    - DeleteStockItem(id) : IResult
-    - Correct(id, CorrectionRequest) : IResult
-    - Log(id) : List<StockLog>
+    - CreateStockItem(StockItemRequest) : StockItemDto
+    - UpdateStockItem(id, StockItemRequest) : StockItemDto
+    - DeleteStockItem(id)
+    - Correct(id, StockCorrectionRequest) : StockItemDto
+    - Log(id) : List<StockLogEntryDto>
   }
   class EventEndpoints <<static>> {
-    + MapEvents(app)
-    - Current() : IResult
-    - ListEvents() : List<Event>
-    - Start(StartEventRequest) : IResult
-    - Stop() : IResult
+    + MapEventEndpoints(app)
+    - Current() : EventDto
+    - ListEvents() : List<EventDto>
+    - Start(StartEventRequest) : EventDto
+    - OrderCounts(id) : OrderCountsDto
+    - Stop(id)
   }
   class OrderEndpoints <<static>> {
-    + MapOrders(app)
-    - PlaceAsync(PlaceOrderRequest, ClaimsPrincipal, UserManager, AppDbContext) : IResult
+    + AddOrderRateLimit(services)
+    + MapOrderEndpoints(app)
     - ListOrders() : List<OrderDto>
-    - SetStatus(id, OrderStatusRequest) : IResult
-    - ToDto(Order) : OrderDto
+    - Place(PlaceOrderRequest) : PlacedOrderDto
+    - ChangeStatus(id, ChangeStatusRequest)
   }
 }
 
@@ -70,7 +78,6 @@ package "Model (api/Tapp.Api/Data)" {
     + Name : string
     + StartedAt : DateTime
     + EndedAt : DateTime?
-    + IsRunning : bool
   }
   class Order {
     + Id : int
@@ -79,13 +86,14 @@ package "Model (api/Tapp.Api/Data)" {
     + PlacedById : string
     + Status : OrderStatus
     + CreatedAt : DateTime
+    + Key : Guid?
     + Lines : List<OrderLine>
   }
   class OrderLine {
     + Id : int
     + ProductId : int
     + ProductName : string
-    + Options : string?
+    + OptionsText : string
     + UnitPriceCents : int
     + Quantity : int
   }
@@ -98,11 +106,12 @@ package "Model (api/Tapp.Api/Data)" {
   class Product {
     + Id : int
     + Name : string
+    + Description : string
     + Category : string
     + PriceCents : int
     + Is18Plus : bool
     + IsHidden : bool
-    + Stock : List<StockAmount>
+    + StockAmounts : List<StockAmount>
     + OptionGroups : List<OptionGroup>
   }
   class OptionGroup {
@@ -113,7 +122,7 @@ package "Model (api/Tapp.Api/Data)" {
   class Option {
     + Id : int
     + Name : string
-    + Stock : List<StockAmount>
+    + StockAmounts : List<StockAmount>
   }
   class StockAmount <<value object>> {
     + StockItemId : int
@@ -124,8 +133,9 @@ package "Model (api/Tapp.Api/Data)" {
     + Name : string
     + Unit : string
     + Quantity : int
+    + LowAt : int
   }
-  class StockLog {
+  class StockLogEntry {
     + Id : int
     + StockItemId : int
     + Delta : int
@@ -139,9 +149,10 @@ package "Data access" {
   class AppDbContext {
     + Products : DbSet<Product>
     + StockItems : DbSet<StockItem>
-    + StockLogs : DbSet<StockLog>
+    + StockLogs : DbSet<StockLogEntry>
     + Events : DbSet<Event>
     + Orders : DbSet<Order>
+    + Guests() : IQueryable<AppUser>
     + SaveChangesAsync() : int
     + BeginTransactionAsync() : Transaction
   }
@@ -149,6 +160,9 @@ package "Data access" {
     + GetUserAsync(ClaimsPrincipal) : AppUser
     + FindByIdAsync(id) : AppUser
     + CreateAsync(AppUser, password) : IdentityResult
+    + UpdateAsync(AppUser) : IdentityResult
+    + DeleteAsync(AppUser) : IdentityResult
+    + ResetPasswordAsync(AppUser, token, password) : IdentityResult
     + GetRolesAsync(AppUser) : List<string>
   }
   class SignInManager <<Identity>> {
@@ -157,27 +171,37 @@ package "Data access" {
   }
 }
 
+class "PartitionedRateLimiter<string>" as RateLimiter <<.NET>> {
+  + AttemptAcquire(userId) : RateLimitLease
+}
+
 LoginPage ..> AuthEndpoints : HTTP JSON
-MenuPage ..> CatalogEndpoints : HTTP JSON
+MenuPage ..> MenuEndpoints : HTTP JSON
 MenuPage ..> OrderEndpoints : HTTP JSON
 MyOrdersPage ..> OrderEndpoints : HTTP JSON
-OrdersPage ..> OrderEndpoints : HTTP JSON
-AdminPages ..> CatalogEndpoints : HTTP JSON
+StaffPages ..> OrderEndpoints : HTTP JSON
+AdminPages ..> ProductEndpoints : HTTP JSON
 AdminPages ..> StockEndpoints : HTTP JSON
 AdminPages ..> EventEndpoints : HTTP JSON
-AdminPages ..> AuthEndpoints : HTTP JSON
+AdminPages ..> UserEndpoints : HTTP JSON
+StaffPages ..> UserEndpoints : HTTP JSON
+StaffPages ..> MenuEndpoints : HTTP JSON
+StaffPages ..> StockEndpoints : HTTP JSON
 
 AuthEndpoints ..> UserManager
 AuthEndpoints ..> SignInManager
-CatalogEndpoints ..> AppDbContext
+UserEndpoints ..> UserManager
+UserEndpoints ..> AppDbContext
+MenuEndpoints ..> AppDbContext
+ProductEndpoints ..> AppDbContext
 StockEndpoints ..> AppDbContext
 EventEndpoints ..> AppDbContext
 OrderEndpoints ..> AppDbContext
-OrderEndpoints ..> UserManager
+OrderEndpoints ..> RateLimiter
 
 AppDbContext --> Product
 AppDbContext --> StockItem
-AppDbContext --> StockLog
+AppDbContext --> StockLogEntry
 AppDbContext --> Event
 AppDbContext --> Order
 UserManager --> AppUser
@@ -187,7 +211,7 @@ OptionGroup "1" *-- "1..*" Option
 Product "1" *-- "0..*" StockAmount
 Option "1" *-- "0..*" StockAmount
 StockAmount "0..*" --> "1" StockItem
-StockItem "1" -- "0..*" StockLog
+StockItem "1" -- "0..*" StockLogEntry
 Event "1" -- "0..*" Order
 AppUser "1" -- "0..*" Order : gast / geplaatst door
 Order "1" *-- "1..*" OrderLine

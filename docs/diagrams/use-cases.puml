@@ -33,6 +33,7 @@ Medewerker --> UC02
 Medewerker --> UC05
 Medewerker --> UC06
 Medewerker --> UC07
+Medewerker --> UC09 : alleen bekijken
 Beheerder --> UC08
 Beheerder --> UC09
 Beheerder --> UC10
