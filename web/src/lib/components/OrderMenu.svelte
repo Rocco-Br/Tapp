@@ -83,7 +83,9 @@
 				<button>Opnieuw</button>
 			</p>
 		{:else}
-			<p class="muted note">Je bestelling gaat direct naar de bar.</p>
+			<p class="muted note">
+				{guest ? 'De' : 'Je'} bestelling gaat direct naar de bar.
+			</p>
 		{/if}
 	</form>
 {/snippet}
@@ -129,6 +131,7 @@
 
 <Sheet label="Winkelwagen" bind:open={cartOpen}>
 	<CartPanel
+		{guest}
 		{cart}
 		{lines}
 		error={cartUnchanged ? error : undefined}
