@@ -1198,6 +1198,8 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
             status: components["schemas"]["OrderStatus"];
+            guestName: string;
+            placedByName: string;
             lines: components["schemas"]["OrderLineDto"][];
             /** Format: int32 */
             totalCents: number;

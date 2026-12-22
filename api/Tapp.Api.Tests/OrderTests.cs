@@ -319,23 +319,55 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal([new OrderLineDto("Frisdrank", "Fanta", 1), new OrderLineDto("Cola", "", 1)], orders[0].Lines);
         Assert.Equal([550, 500], orders.Select(o => o.TotalCents));
         Assert.All(orders, o => Assert.Equal(DateTimeKind.Utc, o.CreatedAt.Kind));
+        Assert.All(orders, o => Assert.StartsWith("guest-", o.GuestName));
+        Assert.All(orders, o => Assert.Equal(o.GuestName, o.PlacedByName));
+    }
+
+    [Theory]
+    [InlineData(Roles.Employee)]
+    [InlineData(Roles.Admin)]
+    public async Task List_returns_all_orders_of_the_running_event_with_names_for_staff(string role)
+    {
+        await EndEvent();
+        await RunEvent();
+        var product = await AddProduct();
+        await Place(await Guest(), Line(product.Id));
+        await EndEvent();
+        await RunEvent();
+        var anna = await Guest();
+        var first = await Place(anna, Line(product.Id));
+        var second = await Place(await Guest(), Line(product.Id));
+        var username = $"staff-{Guid.NewGuid():N}"[..20];
+        var placer = await api.CreateUser(username, role);
+        await api.InDb(db => db.Orders.Where(o => o.Id == second.Id)
+            .ExecuteUpdateAsync(s => s.SetProperty(o => o.PlacedById, placer.Id)));
+        var staff = await api.LoginAs(username, "secret");
+
+        var orders = await staff.GetFromJsonAsync<List<OrderDto>>("/api/orders");
+        var own = await anna.GetFromJsonAsync<List<OrderDto>>("/api/orders");
+
+        Assert.Equal([second.Id, first.Id], orders!.Select(o => o.Id));
+        Assert.Equal(username, orders[0].PlacedByName);
+        Assert.NotEqual(orders[0].GuestName, orders[0].PlacedByName);
+        Assert.Equal(orders[1].GuestName, orders[1].PlacedByName);
+        Assert.Equal([first.Id], own!.Select(o => o.Id));
     }
 
     [Fact]
-    public async Task List_returns_204_without_running_event_and_is_for_guests_only()
+    public async Task List_returns_204_without_running_event_and_401_without_cookie()
     {
         await RunEvent();
         await api.CreateUser("list-employee", Roles.Employee);
         var employee = await api.LoginAs("list-employee", "secret");
         var client = await Guest();
 
-        var staff = await employee.GetAsync("/api/orders");
         var anonymous = await api.CreateClient().GetAsync("/api/orders");
         await EndEvent();
-        var noEvent = await client.GetAsync("/api/orders");
+        var guest = await client.GetAsync("/api/orders");
+        var staff = await employee.GetAsync("/api/orders");
 
-        Assert.Equal(HttpStatusCode.Forbidden, staff.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
-        Assert.Equal(HttpStatusCode.NoContent, noEvent.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, guest.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, staff.StatusCode);
     }
 }
