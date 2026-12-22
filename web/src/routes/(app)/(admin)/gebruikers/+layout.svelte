@@ -11,7 +11,7 @@
 
 	let query = $state(page.url.searchParams.get('q') ?? '');
 	const users = $derived.by(() => {
-		const q = query.trim().toLowerCase();
+		const q = query.trim().toLowerCase().normalize();
 		return data.users.filter((user) => user.username.toLowerCase().includes(q));
 	});
 	const detail = $derived(page.url.pathname !== '/gebruikers');

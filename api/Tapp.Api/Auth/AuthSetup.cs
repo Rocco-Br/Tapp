@@ -5,6 +5,9 @@ namespace Tapp.Api.Auth;
 
 public static class AuthSetup
 {
+    private static readonly string AccentedLetters = string.Concat(
+        Enumerable.Range(0x00C0, 0x0190).Concat(Enumerable.Range(0x1E00, 0x0100)).Select(c => (char)c).Where(char.IsLetter));
+
     public static IServiceCollection AddAppAuth(this IServiceCollection services)
     {
         services.AddAuthentication(IdentityConstants.ApplicationScheme).AddIdentityCookies();
@@ -30,6 +33,7 @@ public static class AuthSetup
 
         services.AddIdentityCore<AppUser>(options =>
             {
+                options.User.AllowedUserNameCharacters += AccentedLetters;
                 options.Password.RequiredLength = 6;
                 options.Password.RequireDigit = false;
                 options.Password.RequireLowercase = false;
@@ -67,7 +71,7 @@ public static class AuthSetup
             return;
         }
 
-        var admin = new AppUser { UserName = username, Is18Plus = true };
+        var admin = new AppUser { UserName = username.Normalize(), Is18Plus = true };
         var result = await users.CreateAsync(admin, password);
         if (result.Succeeded)
         {

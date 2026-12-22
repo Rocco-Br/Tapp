@@ -49,7 +49,7 @@ public static class UserEndpoints
                 return InvalidRole();
             }
 
-            var user = new AppUser { UserName = request.Username, Is18Plus = request.Is18Plus };
+            var user = new AppUser { UserName = request.Username?.Normalize(), Is18Plus = request.Is18Plus };
             var password = request.Password ?? "";
             // CreateAsync skips the username when the password is wrong
             var errors = new List<IdentityError>();
@@ -94,9 +94,10 @@ public static class UserEndpoints
             }
 
             user.Is18Plus = request.Is18Plus;
-            var result = user.UserName == request.Username
+            var username = request.Username?.Normalize();
+            var result = user.UserName == username
                 ? await users.UpdateAsync(user)
-                : await users.SetUserNameAsync(user, request.Username);
+                : await users.SetUserNameAsync(user, username);
             if (result.Succeeded)
             {
                 result = await users.RemoveFromRolesAsync(user, await users.GetRolesAsync(user));
