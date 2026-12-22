@@ -36,7 +36,7 @@
 	<button
 		{...rest}
 		class="button {variant}"
-		aria-disabled={loading}
+		aria-disabled={loading || undefined}
 		aria-busy={loading}
 		{onclick}
 	>
