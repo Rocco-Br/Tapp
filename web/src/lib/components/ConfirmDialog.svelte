@@ -13,6 +13,7 @@
 		confirm,
 		action,
 		fields = {},
+		onopen,
 		children,
 		...rest
 	}: HTMLButtonAttributes & {
@@ -22,15 +23,21 @@
 		confirm: string;
 		action: string;
 		fields?: Record<string, string | number>;
+		onopen?: () => void;
 		children: Snippet;
 	} = $props();
 
 	const id = $props.id();
 	let dialog: HTMLDialogElement;
 	let submitting = $state(false);
+
+	function open() {
+		dialog.showModal();
+		onopen?.();
+	}
 </script>
 
-<Button {...rest} type="button" variant="danger" {icon} onclick={() => dialog.showModal()}>
+<Button {...rest} type="button" variant="danger" {icon} onclick={open}>
 	{trigger}
 </Button>
 

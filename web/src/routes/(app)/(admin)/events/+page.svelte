@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { invalidateAll } from '$app/navigation';
 	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
@@ -52,6 +53,7 @@
 					confirm="Event stoppen"
 					action="?/stop"
 					fields={{ id: data.event.id }}
+					onopen={() => void invalidateAll()}
 				>
 					{#if data.counts?.open}
 						{data.counts.open === 1
