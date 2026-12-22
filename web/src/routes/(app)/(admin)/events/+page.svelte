@@ -9,7 +9,9 @@
 
 	let { data, form }: PageProps = $props();
 
-	const time = new Intl.DateTimeFormat('nl-NL', {
+	const started = new Intl.DateTimeFormat('nl-NL', {
+		day: 'numeric',
+		month: 'short',
 		hour: '2-digit',
 		minute: '2-digit',
 		timeZone: 'Europe/Amsterdam'
@@ -39,8 +41,8 @@
 				<Badge tone="new">Loopt</Badge>
 				<h2 id="running-event">{data.event.name}</h2>
 				<p class="muted">
-					Gestart om <time datetime={data.event.startedAt}>
-						{time.format(new Date(data.event.startedAt))}
+					Gestart op <time datetime={data.event.startedAt}>
+						{started.format(new Date(data.event.startedAt))}
 					</time>
 					{#if data.counts}
 						· {data.counts.total}
