@@ -10,6 +10,8 @@ namespace Tapp.Api.Users;
 
 public record UserDto(string Id, string Username, string Role, bool Is18Plus, bool HasOrders);
 
+public record GuestDto(string Id, string Username, bool Is18Plus);
+
 public record CreateUserRequest(string Username, string Password, string Role, bool Is18Plus);
 
 public record UpdateUserRequest(string Username, string Role, bool Is18Plus);
@@ -20,6 +22,11 @@ public static class UserEndpoints
 {
     public static void MapUserEndpoints(this IEndpointRouteBuilder app)
     {
+        app.MapGet("/api/guests", async (AppDbContext db) => TypedResults.Ok(await db.Guests()
+            .OrderBy(u => u.NormalizedUserName)
+            .Select(u => new GuestDto(u.Id, u.UserName!, u.Is18Plus))
+            .ToListAsync())).RequireAuthorization(Policies.Staff);
+
         var group = app.MapGroup("/api/users").RequireAuthorization(Policies.Admin);
 
         group.MapGet("/", async (AppDbContext db) => TypedResults.Ok(await db.Users
