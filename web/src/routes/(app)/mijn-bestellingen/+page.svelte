@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import Alert from '#lib/components/Alert.svelte';
 	import Button from '#lib/components/Button.svelte';
@@ -8,6 +7,7 @@
 	import OrderProgress from '#lib/components/OrderProgress.svelte';
 	import StatusLabel from '#lib/components/StatusLabel.svelte';
 	import type { Order } from '#lib/orders.js';
+	import { pollOrders } from '#lib/pollOrders.svelte.js';
 	import { euro } from '#lib/products.js';
 	import type { PageProps } from './$types';
 
@@ -15,36 +15,10 @@
 
 	const placed = $derived(page.url.searchParams.get('geplaatst'));
 	const isActive = (order: Order) => order.status === 'New' || order.status === 'Preparing';
-	let orders = $derived(data.orders);
+	const poll = pollOrders(() => data.orders);
+	const orders = $derived(poll.orders);
 	const active = $derived(orders?.filter(isActive) ?? []);
 	const finished = $derived(orders?.filter((order) => !isActive(order)) ?? []);
-
-	let refreshFailed = $state(false);
-	const hasEvent = $derived(orders !== null);
-
-	async function refresh() {
-		if (document.visibilityState !== 'visible') return;
-		try {
-			const response = await fetch('/api/orders');
-			if (response.status === 401) return void invalidateAll();
-			if (!response.ok) throw new Error(response.statusText);
-			orders = response.status === 200 ? ((await response.json()) as Order[]) : null;
-			refreshFailed = false;
-		} catch {
-			refreshFailed = true;
-		}
-	}
-
-	$effect(() => {
-		if (!hasEvent) return;
-		const tick = () => void refresh();
-		const timer = setInterval(tick, 10_000);
-		document.addEventListener('visibilitychange', tick);
-		return () => {
-			clearInterval(timer);
-			document.removeEventListener('visibilitychange', tick);
-		};
-	});
 
 	// the server cannot know the device time zone, so the browser switches after hydration
 	let timeZone = $state<string | undefined>('Europe/Amsterdam');
@@ -66,12 +40,12 @@
 {/if}
 
 {#if orders === null}
-	<NoEvent ordersLink={false} />
+	<NoEvent link={null} />
 {:else}
 	<h1>Mijn bestellingen</h1>
 	{#if data.event}<p class="muted event">{data.event.name}</p>{/if}
 
-	{#if refreshFailed}
+	{#if poll.failed}
 		<div class="refresh">
 			<Alert variant="warn">Verversen lukt nu niet. We proberen het zo opnieuw.</Alert>
 		</div>
