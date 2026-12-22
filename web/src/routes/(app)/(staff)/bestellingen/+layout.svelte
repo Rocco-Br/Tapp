@@ -9,6 +9,7 @@
 	import StatusLabel from '#lib/components/StatusLabel.svelte';
 	import {
 		isOpen,
+		itemsText,
 		minutesWaiting,
 		statusLabels,
 		waitingText,
@@ -187,6 +188,7 @@
 													<StatusLabel status="Cancelled" />
 												{/if}
 											</span>
+											<span class="items">{itemsText(order)}</span>
 											<span class="since" class:late={late(order)}>
 												<Icon name="clock" size={15} />
 												<time datetime={order.createdAt}>
@@ -359,6 +361,15 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.125rem 0.5rem;
+	}
+
+	.items {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		font-size: var(--size-small);
 	}
 
 	.since {
