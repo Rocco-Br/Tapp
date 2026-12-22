@@ -26,8 +26,7 @@ public static class AuthSetup
 
         services.AddAuthorizationBuilder()
             .AddPolicy(Policies.Admin, policy => policy.RequireRole(Roles.Admin))
-            .AddPolicy(Policies.Staff, policy => policy.RequireRole(Roles.Admin, Roles.Employee))
-            .AddPolicy(Policies.Guest, policy => policy.RequireRole(Roles.Guest));
+            .AddPolicy(Policies.Staff, policy => policy.RequireRole(Roles.Admin, Roles.Employee));
 
         services.AddIdentityCore<AppUser>(options =>
             {
