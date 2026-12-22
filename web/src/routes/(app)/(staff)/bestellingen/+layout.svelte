@@ -209,7 +209,9 @@
 				</section>
 			{/each}
 		</div>
-		<p class="hint muted">Tik op een bestelling voor details en status.</p>
+		{#if columns.find((column) => column.key === tab)?.orders.length}
+			<p class="hint muted">Tik op een bestelling voor details en status.</p>
+		{/if}
 	</div>
 	{#if detail}
 		<a class="scrim" href="/bestellingen{search}" tabindex="-1" aria-hidden="true"></a>
@@ -260,6 +262,7 @@
 		margin: 1.5rem 0 1rem;
 		border-bottom: 1px solid var(--color-border);
 		overflow-x: auto;
+		scrollbar-width: none;
 	}
 
 	.tabs a {
