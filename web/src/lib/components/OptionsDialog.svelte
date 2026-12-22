@@ -74,9 +74,10 @@
 			<Stepper
 				label={product.name}
 				value={quantity}
+				min={quantity <= 1}
 				max={quantity >= room}
-				onminus={() => (quantity = Math.max(1, quantity - 1))}
-				onplus={() => (quantity = Math.min(room, quantity + 1))}
+				onminus={() => quantity--}
+				onplus={() => quantity++}
 			/>
 			<Button>Toevoegen · {euro(product.priceCents * quantity)}</Button>
 		</div>
