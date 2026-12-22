@@ -124,16 +124,16 @@ def avatar(s, cx, cy, initial, r=16, fill=None):
     s.text(cx, cy + r * 0.32, initial, round(r * 0.8), 600, s['text'], 'middle')
 
 
-def appbar(s, back=None, initial='S'):
+def appbar(s, initial='S'):
     s.rect(0, 0, s.w, 56, s['surface'])
     s.line(0, 56, s.w, 56)
-    if back:
-        s.icon('chevron-left', 10, 16, 24)
-        s.text(38, 34, back, 16, 500)
-    else:
-        logo(s, 16, 14)
-    if initial:
-        avatar(s, s.w - 32, 28, initial)
+    logo(s, 16, 14)
+    avatar(s, s.w - 32, 28, initial)
+
+
+def back_link(s, label):
+    s.icon('chevron-left', 10, 68, 20)
+    s.text(34, 83, label, 14, 500)
 
 
 GUEST_TABS = [('glass', 'Menu'), ('receipt', 'Bestellingen'), ('user', 'Account')]
@@ -190,7 +190,6 @@ def button(s, x, y, w, label, kind='primary', h=44, icon=None, size=15):
         'secondary': (s['surface'], s['text'], s['border']),
         'danger': (s['surface'], s['danger'], s['danger']),
         'ghost': ('none', s['text'], None),
-        'inverse': (s['on_primary'], s['primary'], None),
     }[kind]
     s.rect(x, y, w, h, fill, rx=12, stroke=stroke)
     tx = x + w / 2
@@ -256,16 +255,16 @@ def card(s, x, y, w, h, rx=14, fill=None):
     s.rect(x, y, w, h, fill or s['surface'], rx=rx, stroke=s['border'])
 
 
-def field(s, x, y, w, label, value, ph=False, h=44, icon=None, error=None, right_icon=None, readonly=False):
+def field(s, x, y, w, label, value, ph=False, h=44, icon=None, error=None, right_icon=None):
     s.text(x, y, label, 13, 600)
     by = y + 8
-    s.rect(x, by, w, h, s['sunken'] if readonly else s['surface'], rx=10,
+    s.rect(x, by, w, h, s['surface'], rx=10,
            stroke=s['danger'] if error else s['border'], sw=1.5 if error else 1)
     tx = x + 14
     if icon:
         s.icon(icon, x + 12, by + h / 2 - 10, 20, s['muted'])
         tx = x + 42
-    s.text(tx, by + h / 2 + 5.5, value, 16, 400, s['muted'] if ph or readonly else s['text'])
+    s.text(tx, by + h / 2 + 5.5, value, 16, 400, s['muted'] if ph else s['text'])
     if right_icon:
         s.icon(right_icon, x + w - 34, by + h / 2 - 10, 20, s['muted'])
     if error:
@@ -277,12 +276,6 @@ def field(s, x, y, w, label, value, ph=False, h=44, icon=None, error=None, right
 def toggle(s, x, y, on):
     s.rect(x, y, 44, 26, s['primary'] if on else s['border'], rx=13)
     s.circle(x + (31 if on else 13), y + 13, 10, s['on_primary'] if on else s['surface'])
-
-
-def radio(s, x, y, on):
-    s.circle(x, y, 10, s['surface'], s['primary'] if on else s['border'], 2)
-    if on:
-        s.circle(x, y, 5, s['primary'])
 
 
 def segmented(s, x, y, w, items, active, h=44, size=14):
@@ -416,7 +409,7 @@ def menu_mobile(s, adult=True, cart=True):
     h1(s, 16, 96, 'Menu', 'Verjaardag Sanne · max. 10 stuks per keer')
     s.rect(0, 130, s.w, 56, s['bg'])
     x = 16
-    for i, c in enumerate(PRODUCTS):
+    for i, c in enumerate(['Alles', *PRODUCTS]):
         x += chip(s, x, 140, c, i == 0) + 8
     s.line(0, 186, s.w, 186)
     y = 216
@@ -467,7 +460,7 @@ def menu_desktop(s, error=False):
     topnav(s, GUEST_LINKS, 'Menu')
     h1(s, 64, 124, 'Menu', 'Verjaardag Sanne · max. 10 stuks per keer', size=32)
     x = 64
-    for i, c in enumerate(PRODUCTS):
+    for i, c in enumerate(['Alles', *PRODUCTS]):
         x += chip(s, x, 172, c, i == 0) + 8
     y = 250
     states = {'Hertog Jan': 2, 'Frisdrank': 1}
@@ -652,8 +645,7 @@ def account_body(s, x, y, w):
     y += 228
     section(s, x, y, 'Weergave')
     segmented(s, x, y + 12, w, ['Licht', 'Donker'], 'Licht')
-    s.text(x, y + 80, 'Volgt nu de instelling van je apparaat.', 13, 400, s['muted'])
-    button(s, x, y + 108, w, 'Uitloggen', 'danger', icon='logout')
+    button(s, x, y + 84, w, 'Uitloggen', 'danger', icon='logout')
 
 
 def gen_account():
@@ -670,27 +662,25 @@ def gen_account():
     s.save()
 
 
-def empty_state(s, cx, y, icon, title, lines, btn=None):
+def empty_state(s, cx, y, icon, title, lines):
     s.circle(cx, y, 44, s['sunken'])
     s.icon(icon, cx - 20, y - 20, 40, s['muted'])
     s.text(cx, y + 86, title, 22, 700, anchor='middle')
     for i, l in enumerate(lines):
         s.text(cx, y + 114 + 22 * i, l, 15, 400, s['muted'], 'middle')
-    if btn:
-        button(s, cx - 110, y + 120 + 22 * len(lines), 220, btn, 'secondary')
 
 
 def gen_no_event():
     s = S('07-geen-event-mobiel', 360, 760, LIGHT, 'Geen event, mobiel (gast)')
     appbar(s)
     empty_state(s, 180, 260, 'calendar', 'Er loopt nu geen event',
-                ['Zodra de bar opengaat, kun je hier', 'bestellen. Deze pagina ververst vanzelf.'], 'Mijn bestellingen')
+                ['Zodra de bar opengaat, kun je hier', 'bestellen. Deze pagina ververst vanzelf.'])
     tabbar(s, GUEST_TABS, 'Menu')
     s.save()
     s = S('07-geen-event-desktop', 1280, 800, LIGHT, 'Geen event, desktop (gast)')
     topnav(s, GUEST_LINKS, 'Menu', event=None)
     empty_state(s, 640, 300, 'calendar', 'Er loopt nu geen event',
-                ['Zodra de bar opengaat, kun je hier bestellen.', 'Deze pagina ververst vanzelf.'], 'Mijn bestellingen')
+                ['Zodra de bar opengaat, kun je hier bestellen.', 'Deze pagina ververst vanzelf.'])
     s.save()
 
 
@@ -698,7 +688,7 @@ def gen_login():
     s = S('01-inloggen-mobiel', 360, 760, LIGHT, 'Inloggen met foutmelding, mobiel')
     logo(s, 180, 120, big=True)
     s.text(180, 236, 'tapp', 32, 800, anchor='middle')
-    s.text(180, 262, 'Log in om te bestellen', 15, 400, s['muted'], 'middle')
+    s.text(180, 262, 'Tap. Pour. Cheers.', 15, 400, s['muted'], 'middle')
     banner(s, 24, 296, 312, ['Gebruikersnaam of wachtwoord', 'klopt niet. Probeer het opnieuw.'])
     field(s, 24, 400, 312, 'Gebruikersnaam', 'sanne')
     field(s, 24, 484, 312, 'Wachtwoord', '••••••••', error='Controleer je wachtwoord', right_icon='eye')
@@ -707,35 +697,38 @@ def gen_login():
     s.save()
     s = S('01-inloggen-desktop', 1280, 800, LIGHT, 'Inloggen, desktop')
     logo(s, 640, 140, big=True)
-    s.text(640, 280, 'Inloggen', 32, 700, anchor='middle')
-    s.text(640, 310, 'Met de gegevens van de gastheer.', 15, 400, s['muted'], 'middle')
+    s.text(640, 280, 'tapp', 32, 800, anchor='middle')
+    s.text(640, 310, 'Tap. Pour. Cheers.', 15, 400, s['muted'], 'middle')
     field(s, 440, 350, 400, 'Gebruikersnaam', 'sanne')
     field(s, 440, 434, 400, 'Wachtwoord', '••••••••', right_icon='eye')
     button(s, 440, 518, 400, 'Inloggen', h=52)
-    s.text(640, 610, 'Na 5 foute pogingen wacht je even voordat je opnieuw kunt.', 13, 400, s['muted'], 'middle')
+    s.text(640, 610, 'Geen account? Vraag het aan de gastheer.', 13, 400, s['muted'], 'middle')
     s.save()
 
 
 # ---------- schermen: medewerker en beheerder ----------
 
 BOARD = {
-    'Nieuw': [('#16', 'jeroen', 'zojuist', 'dot'), ('#15', 'sanne', '2 min geleden', None), ('#14', 'pieter', '12 min geleden', 'late')],
-    'In bereiding': [('#13', 'anouk', '6 min geleden', None), ('#12', 'sanne', '9 min geleden', None)],
-    'Geserveerd': [('#11', 'tim', 'om 21:38', None), ('#10', 'pieter', 'om 21:30', None), ('#9', 'sanne', 'om 21:12', None)],
+    'Nieuw': [('#16', 'jeroen', 'zojuist', 'dot', '2× Bitterballen'), ('#15', 'sanne', '2 min geleden', None, '1× Huiswijn'),
+              ('#14', 'pieter', '12 min geleden', 'late', '2× Hertog Jan, 1× Frisdrank, …')],
+    'In bereiding': [('#13', 'anouk', '6 min geleden', None, "1× Nacho's"), ('#12', 'sanne', '9 min geleden', None, '2× Bitterballen')],
+    'Geserveerd': [('#11', 'tim', 'om 21:38', None, '2× Spa rood'), ('#10', 'pieter', 'om 21:30', None, '1× Speciaalbier'),
+                   ('#9', 'sanne', 'om 21:12', None, '1× Huiswijn')],
 }
 
 
 def board_card(s, x, y, w, c):
-    num, guest, ago, flag = c
-    card(s, x, y, w, 72, rx=12)
-    s.text(x + 16, y + 44, num, 22, 700)
-    s.text(x + 80, y + 31, guest, 15, 600)
+    num, guest, ago, flag, items = c
+    card(s, x, y, w, 92, rx=12)
+    s.text(x + 16, y + 54, num, 22, 700)
+    s.text(x + 80, y + 28, guest, 15, 600)
+    s.text(x + 80, y + 49, items, 13)
     col = s['warn_text'] if flag == 'late' else s['muted']
-    s.icon('clock', x + 80, y + 40, 15, col)
-    s.text(x + 100, y + 52, ago, 13, 600 if flag == 'late' else 400, col)
+    s.icon('clock', x + 80, y + 60, 15, col)
+    s.text(x + 100, y + 72, ago, 13, 600 if flag == 'late' else 400, col)
     if flag == 'dot':
-        s.circle(x + w - 52, y + 36, 5, s['ok'])
-    s.icon('chevron-right', x + w - 36, y + 24, 24, s['muted'])
+        s.circle(x + w - 52, y + 46, 5, s['ok'])
+    s.icon('chevron-right', x + w - 36, y + 34, 24, s['muted'])
 
 
 def board_desktop(s, empty_new=False):
@@ -751,20 +744,18 @@ def board_desktop(s, empty_new=False):
         status_pill(s, cx + 16, 196, st)
         s.text(cx + cw - 16, 212, str({'Nieuw': len(cards), 'In bereiding': 2, 'Geserveerd': 18}[st]), 14, 600, s['muted'], 'end')
         for j, c in enumerate(cards):
-            board_card(s, cx + 12, 232 + j * 82, cw - 24, c)
+            board_card(s, cx + 12, 232 + j * 102, cw - 24, c)
         if st == 'Geserveerd':
-            s.text(cx + cw / 2, 232 + len(cards) * 82 + 24, 'Toon alle 18', 14, 600, s['accent_text'], 'middle')
+            s.text(cx + cw / 2, 232 + len(cards) * 102 + 24, 'Toon alle 18', 14, 600, s['accent_text'], 'middle')
         if not cards:
             mx = cx + cw / 2
-            s.circle(mx, 330, 32, s['surface'])
-            s.icon('check', mx - 14, 316, 28, s['muted'])
             s.text(mx, 396, 'Geen nieuwe bestellingen', 16, 600, anchor='middle')
             s.text(mx, 420, 'Nieuwe bestellingen verschijnen', 13, 400, s['muted'], 'middle')
             s.text(mx, 440, 'hier vanzelf.', 13, 400, s['muted'], 'middle')
 
 
 def gen_board():
-    s = S('08-bord-mobiel', 360, 760, LIGHT, 'Bestellingenbord, mobiel (medewerker)')
+    s = S('08-bord-mobiel', 360, 760, LIGHT, 'Bestellingenbord, mobiel (beheerder)')
     appbar(s, initial='R')
     h1(s, 16, 100, 'Bestellingen', 'Verjaardag Sanne · ververst automatisch')
     x = 16
@@ -780,11 +771,11 @@ def gen_board():
         x += w + bw + 22
     s.line(0, 185, 360, 185)
     for j, c in enumerate(BOARD['Nieuw']):
-        board_card(s, 16, 202 + j * 82, 328, c)
-    s.text(180, 470, 'Tik op een bestelling voor details en status.', 13, 400, s['muted'], 'middle')
+        board_card(s, 16, 202 + j * 102, 328, c)
+    s.text(180, 530, 'Tik op een bestelling voor details en status.', 13, 400, s['muted'], 'middle')
     tabbar(s, STAFF_TABS, 'Bestellingen')
     s.save()
-    s = S('08-bord-desktop', 1280, 800, LIGHT, 'Bestellingenbord, desktop (medewerker)')
+    s = S('08-bord-desktop', 1280, 800, LIGHT, 'Bestellingenbord, desktop (beheerder)')
     board_desktop(s)
     s.save()
     s = S('08-bord-desktop-donker', 1280, 800, DARK, 'Bestellingenbord met lege kolom, desktop, donker')
@@ -818,13 +809,13 @@ def detail_body(s, x, y, w):
 
 
 def gen_detail():
-    s = S('09-bestelling-detail-mobiel', 360, 760, LIGHT, 'Bestellingdetail, mobiel (medewerker)')
-    appbar(s, back='Bestellingen', initial=None)
-    detail_body(s, 16, 112, 328)
-    s.rect(0, 616, 360, 144, s['surface'])
-    s.line(0, 616, 360, 616)
-    button(s, 16, 632, 328, 'Start bereiding', h=52)
-    button(s, 16, 696, 328, 'Annuleer bestelling', 'danger')
+    s = S('09-bestelling-detail-mobiel', 360, 760, LIGHT, 'Bestellingdetail, mobiel (beheerder)')
+    appbar(s, initial='R')
+    back_link(s, 'Bestellingen')
+    detail_body(s, 16, 136, 328)
+    button(s, 16, 520, 328, 'Start bereiding', h=52)
+    button(s, 16, 584, 328, 'Annuleer bestelling', 'danger')
+    tabbar(s, STAFF_TABS, 'Bestellingen')
     s.save()
     s = S('09-bestelling-detail-desktop', 1280, 800, LIGHT, 'Bestellingdetail als paneel, desktop')
     board_desktop(s)
@@ -873,7 +864,7 @@ def gen_on_behalf():
     banner(s, 436, 104, 780, ['Je bestelt namens sanne (18+)'], 'accent', 'user')
     s.text(1196, 131, 'Andere gast', 14, 600, s['accent_text'], 'end')
     x = 436
-    for i, c in enumerate(PRODUCTS):
+    for i, c in enumerate(['Alles', *PRODUCTS]):
         x += chip(s, x, 168, c, i == 0) + 8
     y = 240
     for cat in ['Bier', 'Fris']:
@@ -882,9 +873,8 @@ def gen_on_behalf():
             product_row(s, 436 + i * 398, y + 14, 382, cat, p, 1 if p[0] == 'Frisdrank' else 'add')
         y += 126
     s.rect(436, 712, 780, 64, s['primary'], rx=16)
-    s.text(460, 750, '1 item · namens sanne', 15, 600, s['on_primary'])
-    s.text(1020, 750, '€ 2,50', 16, 700, s['on_primary'], 'end')
-    button(s, 1048, 724, 156, 'Bestellen', 'inverse', h=40)
+    s.text(460, 750, 'Winkelwagen · sanne', 15, 600, s['on_primary'])
+    s.text(1192, 750, '€ 2,50', 16, 700, s['on_primary'], 'end')
     s.save()
 
 
@@ -1005,10 +995,12 @@ def gen_products():
     button(s, 800, 716, 392, 'Opslaan', h=48)
     s.save()
 
-    s = S('13-product-formulier-mobiel', 360, 760, LIGHT, 'Productformulier, mobiel (beheerder)')
-    appbar(s, back='Producten', initial=None)
-    s.icon('trash', 320, 16, 24, s['danger'])
-    h1(s, 16, 100, 'Frisdrank', size=24)
+    s = S('13-product-formulier-mobiel', 360, 860, LIGHT, 'Productformulier, mobiel (beheerder)')
+    appbar(s, initial='R')
+    back_link(s, 'Producten')
+    s.icon('trash', 320, 104, 24, s['danger'])
+    h1(s, 16, 124, 'Frisdrank', size=24)
+    s.add('<g transform="translate(0 24)">')
     photo(s, 16, 120, 96, 80, 'glass')
     button(s, 124, 138, 160, 'Foto wijzigen', 'secondary', icon='upload', size=14)
     field(s, 16, 236, 328, 'Naam', 'Frisdrank')
@@ -1031,14 +1023,14 @@ def gen_products():
         s.rect(x, 642, w, 26, s['surface'], rx=13, stroke=s['border'])
         s.text(x + w / 2, 659, o, 13, 600, s['accent_text'] if o.startswith('+') else s['text'], 'middle')
         x += w + 6
-    s.rect(0, 696, 360, 64, s['surface'])
-    s.line(0, 696, 360, 696)
-    button(s, 16, 706, 328, 'Opslaan')
+    button(s, 16, 698, 328, 'Opslaan')
+    s.add('</g>')
+    tabbar(s, STAFF_TABS, 'Meer')
     s.save()
 
 
-PAST_EVENTS = [('BBQ buren', '14 sep 2026, 16:00', '14 sep, 23:40'), ('Housewarming', '3 mei 2026, 20:00', '4 mei, 02:10'),
-               ('Oud en nieuw', '31 dec 2025, 21:00', '1 jan, 03:00'), ('Kerstborrel', '20 dec 2025, 19:00', '21 dec, 01:15')]
+PAST_EVENTS = [('BBQ buren', '14 sep 2026, 16:00', '7 u 40 min'), ('Housewarming', '3 mei 2026, 20:00', '6 u 10 min'),
+               ('Oud en nieuw', '31 dec 2025, 21:00', '6 u'), ('Kerstborrel', '20 dec 2025, 19:00', '6 u 15 min')]
 
 
 def gen_events():
@@ -1057,28 +1049,22 @@ def gen_events():
         if i:
             s.line(32, ry, 328, ry)
         s.text(32, ry + 28, n, 15, 600)
-        s.text(32, ry + 47, f'{a} – {b}', 13, 400, s['muted'])
+        s.text(32, ry + 47, a, 13, 400, s['muted'])
+        s.text(328, ry + 47, b, 13, 400, s['muted'], 'end')
     tabbar(s, STAFF_TABS, 'Meer')
     s.save()
     s = S('14-events-desktop', 1280, 800, LIGHT, 'Events zonder lopend event: starten, desktop (beheerder)')
     topnav(s, ADMIN_LINKS, 'Events', 'R', 'rocco', event=None)
     h1(s, 64, 124, 'Events', 'Er kan maar één event tegelijk lopen.', size=32)
     banner(s, 64, 168, 1152, ['Er loopt nu geen event. Gasten kunnen niet bestellen.'], 'warn')
-    card(s, 64, 236, 520, 420, rx=16)
+    card(s, 64, 236, 520, 308, rx=16)
     s.text(88, 276, 'Nieuw event starten', 18, 700)
     field(s, 88, 312, 472, 'Naam', 'Kerstborrel 2026')
     s.text(88, 396, 'Voorraad', 13, 600)
-    for i, (t, d, on) in enumerate([('Huidige voorraad meenemen', 'Alles wat er nu staat, telt door.', True),
-                                    ('Voorraad op 0 zetten', 'Alle hoeveelheden naar 0, per item gelogd.', False)]):
-        oy = 408 + i * 76
-        s.rect(88, oy, 472, 64, s['accent_bg'] if on else s['surface'], rx=12,
-               stroke=s['accent_text'] if on else s['border'], sw=2 if on else 1)
-        radio(s, 112, oy + 32, on)
-        s.text(136, oy + 28, t, 15, 600)
-        s.text(136, oy + 47, d, 13, 400, s['muted'])
-    button(s, 88, 580, 472, 'Event starten', h=48, icon='calendar')
+    segmented(s, 88, 404, 472, ['Voorraad meenemen', 'Voorraad op 0 zetten'], 'Voorraad meenemen')
+    button(s, 88, 472, 472, 'Event starten', h=48, icon='calendar')
     s.text(616, 260, 'Eerdere events', 18, 700)
-    table(s, 616, 276, [('Naam', 220, 'start'), ('Start', 190, 'start'), ('Einde', 190, 'start')],
+    table(s, 616, 276, [('Naam', 220, 'start'), ('Datum', 220, 'start'), ('Duur', 160, 'start')],
           [['*' + n, a, b] for n, a, b in PAST_EVENTS])
     s.save()
 
@@ -1115,7 +1101,7 @@ def gen_users():
            for n, r, a, me in USERS], selected=3)
     card(s, 776, 176, 440, 500, rx=16)
     s.text(800, 214, 'Gebruiker wijzigen', 18, 700)
-    field(s, 800, 252, 392, 'Gebruikersnaam', 'daan', readonly=True)
+    field(s, 800, 252, 392, 'Gebruikersnaam', 'daan')
     s.text(800, 336, 'Rol', 13, 600)
     segmented(s, 800, 344, 392, ['Gast', 'Medewerker', 'Beheerder'], 'Gast')
     s.text(800, 426, '18 jaar of ouder', 15, 500)
@@ -1154,7 +1140,6 @@ def gen_more():
         if v:
             s.text(300, ry + 34, v, 14, 400, s['muted'], 'end')
             s.icon('chevron-right', 308, ry + 16, 24, s['muted'])
-    s.text(180, 600, 'Tapp 1.0', 12, 400, s['muted'], 'middle')
     tabbar(s, STAFF_TABS, 'Meer')
     s.save()
 

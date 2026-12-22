@@ -3,6 +3,11 @@
 	import Button from './Button.svelte';
 	import Icon from './Icon.svelte';
 
+	let {
+		text = 'Zodra de bar opengaat, kun je hier bestellen.',
+		link = null
+	}: { text?: string; link?: { href: string; label: string } | null } = $props();
+
 	$effect(() => {
 		const timer = setInterval(() => void invalidateAll(), 15_000);
 		return () => clearInterval(timer);
@@ -12,8 +17,10 @@
 <section class="no-event">
 	<span class="icon"><Icon name="calendar" size={32} /></span>
 	<h1>Er loopt nu geen event</h1>
-	<p class="muted">Zodra de bar opengaat, kun je hier bestellen. Deze pagina ververst vanzelf.</p>
-	<Button variant="secondary" href="/mijn-bestellingen">Mijn bestellingen</Button>
+	<p class="muted">{text} Deze pagina ververst vanzelf.</p>
+	{#if link}
+		<Button variant="secondary" href={link.href}>{link.label}</Button>
+	{/if}
 </section>
 
 <style>

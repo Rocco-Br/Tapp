@@ -39,7 +39,7 @@ Build in this order: all Must steps first (top to bottom), then Should, then Cou
 | My orders | Dates as UTC, guest's own order list with status | 3a, 3b |
 | Order board | Guest names on orders, board with 10 s refresh, detail with status actions | 4a, 4c, 4d |
 
-Also part of the MVP, enforced by the API: 18+ check on orders, price stored per order line, rough stock deduction, rate limit and max 10 items per order, hiding products.
+Also part of the MVP, enforced by the API: 18+ check on orders, price stored per order line, rough stock deduction, rate limit and max 10 items per order, storing a repeated order only once, hiding products.
 
 ### Should
 
@@ -49,7 +49,7 @@ Also part of the MVP, enforced by the API: 18+ check on orders, price stored per
 | Order on behalf | Staff order for a guest | 5a, 5b, 5c, 5d |
 | Status rules | Server only allows valid status transitions | 4b |
 | My orders | Refresh every 10 s | 3c |
-| Users | Delete users, admin password reset | 9a, 9e, 9b, 9f |
+| Users | Delete and rename users, admin password reset | 9a, 9e, 9b, 9f, 9g |
 | Stock | Stock log per item | 6e |
 
 ### Could
@@ -57,7 +57,7 @@ Also part of the MVP, enforced by the API: 18+ check on orders, price stored per
 | Area | What | Steps |
 |---|---|---|
 | Account | Own password change, dark theme, separate lockout message | 1b, 1h, 1g, 1a |
-| Stock | Low-stock threshold per item (until then a fixed 5) | 6a |
+| Stock | Low-stock threshold per item (default 5) | 6a |
 | Products | Product pictures | 7c |
 | Events | List of previous events | 8c |
 | 18+ requests | Guest requests 18+, admin approves or rejects | 10a to 10d |
@@ -75,21 +75,21 @@ Also part of the MVP, enforced by the API: 18+ check on orders, price stored per
 | Push notifications | "Your order is ready" for guests, new-order alerts for staff |
 | QR / magic-link login | Guests without passwords |
 | CSV export | Event stats |
-| Offline-tolerant ordering | Queue orders while the connection drops |
+| Offline-tolerant ordering | Queue orders while the connection drops. Sending an order again by hand is already safe |
 | Audit log | Admin actions |
 | Payments / tabs | Running bill per guest, built on stored order prices |
 | Venues | Multiple venues, each with own data |
 | English UI | Dutch first |
 | Order cancel/undo by guest | Short time window |
 | Previous events in guest history | Guests only see the running event |
-| Out-of-stock products hidden | Stock tracking is rough on purpose |
+| Out-of-stock products hidden or blocked | Stock tracking is rough on purpose. They only get the label "Op" |
 
 ## 4. Roles
 
 | Role | Can do in the MVP |
 |---|---|
 | Admin | Everything an employee can, plus users, products, stock and events |
-| Employee | See the board and move orders, view stock |
+| Employee | See the board and move orders, order for a guest, view stock |
 | Guest | Browse the menu, order for themselves, see their own orders |
 
 - Guests are created by an admin with a username and password.

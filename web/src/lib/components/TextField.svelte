@@ -128,4 +128,8 @@
 		color: var(--color-danger);
 		font-size: var(--size-small);
 	}
+
+	.error :global(svg) {
+		flex: none;
+	}
 </style>

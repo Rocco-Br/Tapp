@@ -3,15 +3,14 @@
 	import Alert from '#lib/components/Alert.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import TextField from '#lib/components/TextField.svelte';
+	import { focusResult } from '#lib/focusResult.js';
 	let {
 		action,
 		values,
-		saved = false,
 		errors
 	}: {
 		action?: string;
 		values?: { name: string; unit: string; lowAt: number | string };
-		saved?: boolean;
 		errors?: { name?: string; unit?: string; lowAt?: string; form?: string };
 	} = $props();
 
@@ -24,16 +23,15 @@
 	novalidate
 	use:enhance={() => {
 		submitting = true;
-		return async ({ update }) => {
+		return async ({ formElement, result, update }) => {
 			await update({ reset: false });
 			submitting = false;
+			await focusResult(formElement, result);
 		};
 	}}
 >
 	{#if errors?.form}
 		<Alert>{errors.form}</Alert>
-	{:else if saved}
-		<Alert variant="ok">Voorraaditem opgeslagen</Alert>
 	{/if}
 	<TextField
 		label="Naam"

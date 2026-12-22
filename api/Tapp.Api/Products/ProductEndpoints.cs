@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
 
@@ -46,9 +47,12 @@ public static class ProductEndpoints
                 return TypedResults.ValidationProblem(errors);
             }
 
-            Apply(product, request);
+            Apply(product, request, await CategorySpelling(request, product, db));
             db.Products.Add(product);
-            await db.SaveChangesAsync();
+            if (await Save(db) is { Count: > 0 } saveErrors)
+            {
+                return TypedResults.ValidationProblem(saveErrors);
+            }
             return TypedResults.Created($"/api/products/{product.Id}", ToDto(product));
         });
 
@@ -64,8 +68,11 @@ public static class ProductEndpoints
                 return TypedResults.ValidationProblem(errors);
             }
 
-            Apply(product, request);
-            await db.SaveChangesAsync();
+            Apply(product, request, await CategorySpelling(request, product, db));
+            if (await Save(db) is { Count: > 0 } saveErrors)
+            {
+                return TypedResults.ValidationProblem(saveErrors);
+            }
             return TypedResults.Ok(ToDto(product));
         });
 
@@ -90,11 +97,21 @@ public static class ProductEndpoints
     private static List<StockAmount> FromDtos(List<StockAmountDto>? amounts) =>
         [.. (amounts ?? []).Select(a => new StockAmount { StockItemId = a.StockItemId, Amount = a.Amount })];
 
-    private static void Apply(Product product, ProductRequest request)
+    private static async Task<string> CategorySpelling(ProductRequest request, Product product, AppDbContext db)
+    {
+        var category = request.Category.Trim();
+        return await db.Products
+            .Where(p => p.Id != product.Id && p.Category.ToLower() == category.ToLower())
+            .OrderByDescending(p => p.Category == category).ThenBy(p => p.Id)
+            .Select(p => p.Category)
+            .FirstOrDefaultAsync() ?? category;
+    }
+
+    private static void Apply(Product product, ProductRequest request, string category)
     {
         product.Name = request.Name.Trim();
         product.Description = (request.Description ?? "").Trim();
-        product.Category = request.Category.Trim();
+        product.Category = category;
         product.PriceCents = request.PriceCents;
         product.Is18Plus = request.Is18Plus;
         product.IsHidden = request.IsHidden;
@@ -112,6 +129,24 @@ public static class ProductEndpoints
             })];
             return group;
         })];
+    }
+
+    private static async Task<Dictionary<string, string[]>> Save(AppDbContext db)
+    {
+        try
+        {
+            await db.SaveChangesAsync();
+            return [];
+        }
+        catch (DbUpdateException e) when (e.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.ForeignKeyViolation,
+            ConstraintName: "FK_ProductStockAmounts_StockItems_StockItemId" or "FK_OptionStockAmounts_StockItems_StockItemId",
+        } violation)
+        {
+            var prefix = violation.TableName == "OptionStockAmounts" ? "Option" : "";
+            return new() { [$"{prefix}StockItemUnknown"] = ["Stock item does not exist."] };
+        }
     }
 
     private static async Task<Dictionary<string, string[]>> Validate(
@@ -143,9 +178,13 @@ public static class ProductEndpoints
         {
             errors["CategoryTooLong"] = ["Category is at most 50 characters."];
         }
-        if (request.PriceCents is < 0 or > MaxPriceCents)
+        if (request.PriceCents < 0)
         {
-            errors["PriceInvalid"] = [$"Price is between 0 and {MaxPriceCents} cents."];
+            errors["PriceInvalid"] = ["Price cannot be negative."];
+        }
+        else if (request.PriceCents > MaxPriceCents)
+        {
+            errors["PriceTooHigh"] = [$"Price is at most {MaxPriceCents} cents."];
         }
         await ValidateStockUsage([request.StockAmounts], "", db, errors);
         await ValidateOptionGroups(request.OptionGroups ?? [], product, db, errors);

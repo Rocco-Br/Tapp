@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
 
@@ -37,7 +38,13 @@ public static class StockEndpoints
                 return TypedResults.ValidationProblem(errors);
             }
 
-            var item = new StockItem { Name = request.Name.Trim(), Unit = request.Unit.Trim(), LowAt = request.LowAt };
+            var name = request.Name.Trim();
+            if (await NameTaken(name, db))
+            {
+                return NameTakenProblem();
+            }
+
+            var item = new StockItem { Name = name, Unit = request.Unit.Trim(), LowAt = request.LowAt };
             db.StockItems.Add(item);
             await db.SaveChangesAsync();
             return TypedResults.Created($"/api/stock/{item.Id}", ToDto(item));
@@ -55,7 +62,13 @@ public static class StockEndpoints
                 return TypedResults.NotFound();
             }
 
-            item.Name = request.Name.Trim();
+            var name = request.Name.Trim();
+            if (name != item.Name && await NameTaken(name, db, id))
+            {
+                return NameTakenProblem();
+            }
+
+            item.Name = name;
             item.Unit = request.Unit.Trim();
             item.LowAt = request.LowAt;
             await db.SaveChangesAsync();
@@ -69,9 +82,16 @@ public static class StockEndpoints
             {
                 return TypedResults.Conflict();
             }
-            return await db.StockItems.Where(i => i.Id == id).ExecuteDeleteAsync() > 0
-                ? TypedResults.NoContent()
-                : TypedResults.NotFound();
+            try
+            {
+                return await db.StockItems.Where(i => i.Id == id).ExecuteDeleteAsync() > 0
+                    ? TypedResults.NoContent()
+                    : TypedResults.NotFound();
+            }
+            catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.RestrictViolation)
+            {
+                return TypedResults.Conflict();
+            }
         });
 
         admin.MapPost("/{id:int}/corrections", async Task<Results<Ok<StockItemDto>, NotFound, ValidationProblem>> (
@@ -136,6 +156,12 @@ public static class StockEndpoints
     }
 
     private static StockItemDto ToDto(StockItem item) => new(item.Id, item.Name, item.Unit, item.Quantity, item.LowAt);
+
+    private static Task<bool> NameTaken(string name, AppDbContext db, int? ownId = null) =>
+        db.StockItems.AnyAsync(i => i.Id != ownId && i.Name.ToLower() == name.ToLower());
+
+    private static ValidationProblem NameTakenProblem() =>
+        TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["NameTaken"] = ["Name is already in use."] });
 
     private static Dictionary<string, string[]> Validate(StockItemRequest request)
     {

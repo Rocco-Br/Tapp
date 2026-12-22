@@ -7,41 +7,65 @@ skinparam wrapWidth 200
 actor Gast
 participant MenuPage
 participant OrderEndpoints
-participant UserManager
+participant PartitionedRateLimiter
 participant AppDbContext
 
 Gast -> MenuPage : tikt op "Bestellen"
-MenuPage -> OrderEndpoints : PlaceAsync(PlaceOrderRequest)
-OrderEndpoints -> UserManager : GetUserAsync(principal)
-UserManager --> OrderEndpoints : AppUser (gast)
+MenuPage -> OrderEndpoints : Place(PlaceOrderRequest met Key)
+
+OrderEndpoints -> AppDbContext : Orders (zelfde PlacedById en Key)
+AppDbContext --> OrderEndpoints : eerdere bestelling of niets
+opt bestelling was al opgeslagen
+  OrderEndpoints --> MenuPage : 201 Created + eerste PlacedOrderDto
+  MenuPage --> Gast : bevestiging met nummer
+end
+
+OrderEndpoints -> PartitionedRateLimiter : AttemptAcquire(userId)
+PartitionedRateLimiter --> OrderEndpoints : RateLimitLease
+opt meer dan 5 bestellingen in 10 seconden
+  OrderEndpoints --> MenuPage : 429 Too Many Requests
+  MenuPage --> Gast : "Even rustig aan, probeer het zo opnieuw."
+end
+
+OrderEndpoints -> AppDbContext : Guests()
+AppDbContext --> OrderEndpoints : AppUser (gast)
 
 OrderEndpoints -> AppDbContext : Events (lopend event)
 AppDbContext --> OrderEndpoints : Event
-alt geen lopend event
+opt geen lopend event
   OrderEndpoints --> MenuPage : 409 Conflict
   MenuPage --> Gast : "Er loopt nu geen event"
 end
 
-OrderEndpoints -> AppDbContext : Products (met OptionGroups, Options, StockAmount)
+OrderEndpoints -> OrderEndpoints : aantal controleren (1 t/m 10)
+OrderEndpoints -> AppDbContext : Products (zichtbaar, met OptionGroups, Options, StockAmounts)
 AppDbContext --> OrderEndpoints : producten
+opt aantal klopt niet of product niet beschikbaar
+  OrderEndpoints --> MenuPage : 400 Bad Request
+  MenuPage --> Gast : melding in de winkelwagen
+end
 
-alt gast niet 18+ en 18+-product in bestelling
+opt gast niet 18+ en 18+-product in bestelling
   OrderEndpoints --> MenuPage : 403 Forbidden
-  MenuPage --> Gast : "Deze bestelling bevat 18+-producten"
+  MenuPage --> Gast : "Deze bestelling bevat 18+-producten."
 end
 
 loop per bestelregel
   OrderEndpoints -> OrderEndpoints : opties controleren,\nOrderLine aanmaken,\nverbruik optellen
+  opt optie ontbreekt of hoort niet bij het product
+    OrderEndpoints --> MenuPage : 400 Bad Request
+    MenuPage --> Gast : melding in de winkelwagen
+  end
 end
 
 OrderEndpoints -> AppDbContext : BeginTransactionAsync()
+OrderEndpoints -> AppDbContext : Events (loopt het event nog?)
 loop per gebruikt StockItem
   OrderEndpoints -> AppDbContext : StockItems (Quantity verlagen, minimaal 0)
 end
 OrderEndpoints -> AppDbContext : Orders (Order toevoegen)
 OrderEndpoints -> AppDbContext : SaveChangesAsync()
 note over OrderEndpoints, AppDbContext : transactie wordt gecommit: voorraad en bestelling samen of niets
-OrderEndpoints -> OrderEndpoints : ToDto(Order)
-OrderEndpoints --> MenuPage : 201 Created + OrderDto
-MenuPage --> Gast : bevestiging met nummer en totaal
+OrderEndpoints --> MenuPage : 201 Created + PlacedOrderDto
+MenuPage --> Gast : bevestiging met nummer
 @enduml

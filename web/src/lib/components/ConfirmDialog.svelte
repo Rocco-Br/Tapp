@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { enhance } from '$app/forms';
+	import { invalidateAll } from '$app/navigation';
 	import Button from './Button.svelte';
 	import type { IconName } from './icons';
 
@@ -11,23 +13,33 @@
 		confirm,
 		action,
 		fields = {},
-		children
-	}: {
+		onopen,
+		children,
+		...rest
+	}: HTMLButtonAttributes & {
 		trigger: string;
 		icon?: IconName;
 		title: string;
 		confirm: string;
 		action: string;
 		fields?: Record<string, string | number>;
+		onopen?: () => void;
 		children: Snippet;
 	} = $props();
 
 	const id = $props.id();
 	let dialog: HTMLDialogElement;
 	let submitting = $state(false);
+
+	function open() {
+		dialog.showModal();
+		onopen?.();
+	}
 </script>
 
-<Button type="button" variant="danger" {icon} onclick={() => dialog.showModal()}>{trigger}</Button>
+<Button {...rest} type="button" variant="danger" {icon} onclick={open}>
+	{trigger}
+</Button>
 
 <dialog bind:this={dialog} aria-labelledby="{id}-title">
 	<h2 id="{id}-title">{title}</h2>
@@ -37,9 +49,10 @@
 		{action}
 		use:enhance={() => {
 			submitting = true;
-			return async ({ update }) => {
-				dialog.close();
-				await update();
+			return async ({ result, update }) => {
+				dialog?.close();
+				await update({ navigate: false });
+				if (result.type === 'failure') await invalidateAll();
 				submitting = false;
 			};
 		}}
@@ -47,7 +60,7 @@
 		{#each Object.entries(fields) as [name, value] (name)}
 			<input type="hidden" {name} {value} />
 		{/each}
-		<Button type="button" variant="secondary" onclick={() => dialog.close()}>Annuleren</Button>
+		<Button type="button" variant="secondary" onclick={() => dialog.close()}>Terug</Button>
 		<Button variant="danger" loading={submitting}>{confirm}</Button>
 	</form>
 </dialog>

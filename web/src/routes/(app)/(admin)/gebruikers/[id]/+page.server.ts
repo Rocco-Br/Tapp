@@ -26,7 +26,7 @@ export const actions: Actions = {
 		const response = await api(event, `/api/users/${event.params.id}`, jsonBody('PUT', body));
 		if (response.ok) redirect(303, `/gebruikers/${event.params.id}?opgeslagen`);
 		if (response.status === 404) error(404, 'Deze gebruiker bestaat niet.');
-		return fail(400, { values: body, errors: await userErrors(response) });
+		return fail(400, { values: body, errors: await userErrors(response, body) });
 	},
 	password: async (event) => {
 		const form = await event.request.formData();
@@ -40,12 +40,17 @@ export const actions: Actions = {
 		);
 		if (response.ok) return { passwordSet: true };
 		if (response.status === 404) error(404, 'Deze gebruiker bestaat niet.');
-		const errors = await userErrors(response);
+		const errors = await userErrors(response, body);
 		return fail(400, { errors: { password: errors.password ?? errors.form } });
 	},
 	delete: async (event) => {
 		const response = await api(event, `/api/users/${event.params.id}`, { method: 'DELETE' });
 		if (response.ok || response.status === 404) redirect(303, '/gebruikers');
+		if (response.status === 400) {
+			const problem =
+				(await response.json()) as components['schemas']['HttpValidationProblemDetails'];
+			if (problem.errors?.HasOrders) return fail(400, { hasOrders: true });
+		}
 		return fail(400, { errors: { form: 'Verwijderen lukt nu niet. Probeer het opnieuw.' } });
 	}
 };

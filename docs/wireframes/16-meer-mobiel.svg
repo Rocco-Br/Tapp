@@ -36,7 +36,6 @@
 <line x1="56.0" y1="484.0" x2="328.0" y2="484.0" stroke="#e5e5e5" stroke-width="1"/>
 <g transform="translate(32.0 501.0) scale(0.917)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4.5a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="m10 8-4 4 4 4M6 12h10"/></g>
 <text x="66.0" y="518.0" font-size="15" font-weight="600" fill="#b42318" text-anchor="start">Uitloggen</text>
-<text x="180.0" y="600.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Tapp 1.0</text>
 <rect x="0.0" y="696.0" width="360.0" height="64.0" rx="0" fill="#ffffff"/>
 <line x1="0.0" y1="696.0" x2="360.0" y2="696.0" stroke="#e5e5e5" stroke-width="1"/>
 <g transform="translate(34.0 708.0) scale(0.917)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="15.5" y="4" width="5" height="13" rx="1.5"/></g>

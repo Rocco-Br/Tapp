@@ -4,7 +4,6 @@
 	"private": true,
 	"type": "module",
 	"imports": {
-		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
@@ -17,6 +16,7 @@
 		"api:types": "npx -y openapi-typescript@7.13.0 http://localhost:5105/openapi/v1.json -o src/lib/api/schema.d.ts",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
+		"test": "vitest run",
 		"validate:html": "node scripts/validate-html.js"
 	},
 	"devDependencies": {
@@ -36,6 +36,7 @@
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
-		"vite": "^8.3.8"
+		"vite": "^8.3.8",
+		"vitest": "^5.1.2"
 	}
 }

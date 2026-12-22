@@ -4,12 +4,14 @@
 	let {
 		label,
 		value,
+		min = false,
 		max = false,
 		onminus,
 		onplus
 	}: {
 		label: string;
 		value: number;
+		min?: boolean;
 		max?: boolean;
 		onminus?: () => void;
 		onplus: () => void;
@@ -18,15 +20,23 @@
 
 <div class="stepper" class:empty={value === 0}>
 	{#if value > 0}
-		<button type="button" class="minus" aria-label="{label} minder" onclick={onminus}>
-			<Icon name="minus" size={18} />
-		</button>
+		{#if onminus}
+			<button
+				type="button"
+				class="minus"
+				aria-label="{label} minder"
+				disabled={min}
+				onclick={onminus}
+			>
+				<Icon name="minus" size={18} />
+			</button>
+		{/if}
 		<span aria-label="{value} stuks">{value}</span>
 	{/if}
 	<button
 		type="button"
 		class="plus"
-		aria-label={value ? `${label} meer` : `${label} toevoegen`}
+		aria-label={value && onminus ? `${label} meer` : `${label} toevoegen`}
 		disabled={max}
 		onclick={onplus}
 	>

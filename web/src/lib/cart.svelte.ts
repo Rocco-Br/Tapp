@@ -25,33 +25,55 @@ const isLine = (line: unknown): line is CartLine => {
 const sameOptions = (a: number[], b: number[]) =>
 	a.length === b.length && a.every((id) => b.includes(id));
 
+// crypto.randomUUID does not exist on plain http
+const newKey = () =>
+	Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+		byte.toString(16).padStart(2, '0')
+	)
+		.join('')
+		.replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
+
 export class Cart {
 	lines = $state<CartLine[]>([]);
 	count = $derived(this.lines.reduce((sum, line) => sum + line.quantity, 0));
 	room = $derived(maxItems - this.count);
-	#key: string;
+	orderKey = $state<string>();
+	#storageKey: string;
 
 	constructor(owner: string) {
-		this.#key = `tapp-cart:${owner}`;
+		this.#storageKey = `tapp-cart:${owner}`;
 	}
 
 	load() {
+		let saved = null as { lines?: unknown; orderKey?: unknown } | null;
 		try {
-			const lines: unknown = JSON.parse(localStorage.getItem(this.#key) ?? '[]');
-			this.lines = Array.isArray(lines) ? lines.filter(isLine) : [];
+			saved = JSON.parse(localStorage.getItem(this.#storageKey) ?? 'null') as typeof saved;
 		} catch {
-			this.lines = [];
+			// an unreadable cart is an empty cart
 		}
+		const stored = Array.isArray(saved) ? saved : saved?.lines;
+		const lines = Array.isArray(stored) ? stored.filter(isLine) : [];
+		this.lines = lines;
+		if (typeof saved?.orderKey === 'string') this.orderKey = saved.orderKey;
+		else if (lines.length) this.#save(lines);
 	}
 
-	#save() {
-		localStorage.setItem(this.#key, JSON.stringify(this.lines));
+	#save(lines = this.lines) {
+		const orderKey = lines.length ? newKey() : undefined;
+		this.orderKey = orderKey;
+		localStorage.setItem(this.#storageKey, JSON.stringify({ lines, orderKey }));
 	}
 
 	find(productId: number, optionIds: number[] = []) {
 		return this.lines.find(
 			(line) => line.productId === productId && sameOptions(line.optionIds, optionIds)
 		);
+	}
+
+	quantityOf(productId: number) {
+		return this.lines
+			.filter((line) => line.productId === productId)
+			.reduce((sum, line) => sum + line.quantity, 0);
 	}
 
 	add(product: MenuProduct, optionIds: number[] = [], quantity = 1) {

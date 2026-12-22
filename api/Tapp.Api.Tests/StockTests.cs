@@ -78,6 +78,54 @@ public class StockTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Contains(code, await ApiFactory.ErrorCodes(response));
     }
 
+    [Theory]
+    [InlineData("Dubbel", "Dubbel")]
+    [InlineData("Rosé", " ROSÉ ")]
+    public async Task Create_refuses_a_name_that_exists(string existing, string name)
+    {
+        await AddItem(existing);
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/stock", new StockItemRequest(name, "fles", 5));
+
+        Assert.Equal(["NameTaken"], await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Update_refuses_the_name_of_another_item()
+    {
+        await AddItem("Gin");
+        var item = await AddItem("Jenever");
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/stock/{item.Id}", new StockItemRequest(" gin", "fles", 5));
+
+        Assert.Equal(["NameTaken"], await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Update_can_change_the_case_of_its_own_name()
+    {
+        var item = await AddItem("tonic");
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/stock/{item.Id}", new StockItemRequest("Tonic", "fles", 5));
+
+        Assert.Equal("Tonic", (await response.Content.ReadFromJsonAsync<StockItemDto>())!.Name);
+    }
+
+    [Fact]
+    public async Task Update_of_an_existing_duplicate_works_when_the_name_stays_the_same()
+    {
+        await AddItem("Limoen");
+        var item = await AddItem("Limoen");
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/stock/{item.Id}", new StockItemRequest("Limoen", "stuk", 9));
+
+        Assert.Equal(new StockItemDto(item.Id, "Limoen", "stuk", 0, 9), await response.Content.ReadFromJsonAsync<StockItemDto>());
+    }
+
     [Fact]
     public async Task Create_is_forbidden_for_employees()
     {

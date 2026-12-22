@@ -8,7 +8,8 @@
 
 - List of stock items, alphabetical, with unit and quantity. Items at or below their threshold get the red label "Bijna op", and items at 0 get "Op".
 - Employee: the list only, no buttons.
-- Admin: new item (name, unit, threshold), edit and delete item.
+- Admin: new item (name, unit, threshold), edit and delete item. After saving "Voorraaditem opgeslagen" at the top, above the correction.
+- A name can be used once, capitals do not matter: "Deze naam is al in gebruik."
 - A new item starts at 0; the quantity only changes through a correction.
 - Correction: amount with + or −, reason from quick buttons (Aangevuld, Kapot, Weggegooid, Telling) or free text. After saving "Voorraad bijgewerkt".
 - Stock log per item: date and time, delta (+/−), reason, who. Newest first.
@@ -21,13 +22,14 @@
 |---|---|
 | Stock | `11-voorraad-mobiel.svg`, `11-voorraad-desktop.svg` |
 
-States: loading, empty ("Nog geen voorraaditems." with a Nieuw button for the admin), correction below 0 ("De voorraad kan niet onder 0"), empty field ("Vul een naam in.").
+States: empty ("Nog geen voorraaditems.", the Nieuw button at the top is only there for the admin), search without results, correction below 0 ("De voorraad kan niet onder 0."), empty field ("Vul een naam in.").
 
 ## Rules
 
 - Whole numbers (bottles, pieces, ml).
-- Threshold defaults to 5, set per item. Until 6a is built the UI uses a fixed 5.
-- Orders deduct automatically and stop at 0 (UC-03); that does not go into the stock log.
+- Threshold defaults to 5, set per item.
+- A correction is at most 1,000,000 either way.
+- Orders deduct automatically and stop at 0 (UC-03); that does not go into the stock log. Starting an event with "Voorraad op 0 zetten" does (feature 08).
 
 ## Build steps
 
@@ -41,7 +43,7 @@ States: loading, empty ("Nog geen voorraaditems." with a Nieuw button for the ad
 
 ## Missing in the API
 
-- Threshold per item (6a).
+Nothing.
 
 ## Open points
 

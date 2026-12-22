@@ -12,10 +12,11 @@ if (Rol?) then (gast)
       :Toevoegen aan winkelwagen;
     repeat while (Nog iets toevoegen?) is (ja) not (Bestellen)
     :Melding "Bestelling geplaatst";
+    :Mijn bestellingen;
   else (nee)
     :Wachtscherm "Geen event";
+    note right: ververst vanzelf
   endif
-  :Mijn bestellingen;
 else (medewerker of beheerder)
   :Bestellingenbord;
   split

@@ -1,7 +1,9 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace Tapp.Api.Data;
 
+[JsonConverter(typeof(JsonStringEnumConverter<OrderStatus>))]
 public enum OrderStatus
 {
     New,
@@ -31,6 +33,8 @@ public class Order
     public OrderStatus Status { get; set; }
 
     public DateTime CreatedAt { get; set; }
+
+    public Guid? Key { get; set; }
 
     public List<OrderLine> Lines { get; set; } = [];
 }

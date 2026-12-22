@@ -4,7 +4,7 @@ Three small diagrams of the minimal stack. See the [README](../README.md) for th
 
 ## 1. Components
 
-Three containers started with `docker compose`. The browser only talks to `web`, which renders pages on the server and forwards `/api` to the API. Everything is on one origin, so there is no CORS and the Identity cookie just works. Dashed boxes are planned, not built yet.
+Three containers started with `docker compose`. The browser only talks to `web`, which renders pages on the server and forwards `/api` to the API. Everything is on one origin, so there is no CORS and the Identity cookie just works. The keys that sign that cookie are on their own volume, so a new API container keeps everyone logged in. When `web` cannot reach the API it shows an outage page and keeps the cookie. Dashed boxes are planned, not built yet.
 
 ```mermaid
 flowchart LR
@@ -16,13 +16,15 @@ flowchart LR
         api["api<br/>ASP.NET Core<br/>Identity cookie auth<br/>REST endpoints, OpenAPI"]
         sse["Server-Sent Events"]:::planned
         db[("db<br/>PostgreSQL")]
+        keys[("keys volume<br/>cookie signing keys")]
         pics["pictures volume"]:::planned
     end
 
-    phone -- "HTTPS, same origin" --> web
+    phone -- "HTTP(S), same origin" --> web
     pwa -.-> phone
     web -- "HTTP, JSON" --> api
     api -- "EF Core (Npgsql)" --> db
+    api --> keys
     api -.-> pics
     api -.-> sse
     sse -.-> web
@@ -32,7 +34,7 @@ flowchart LR
 
 ## 2. Order flow
 
-`POST /api/orders` for a guest (or staff ordering on a guest's behalf). Every check happens on the server. Stock never blocks an order: quantities just stop at 0.
+`POST /api/orders` for a guest (or staff ordering on a guest's behalf). Every check happens on the server. Stock never blocks an order: quantities just stop at 0. The web app sends a key with every order that stays the same until the cart changes, so sending an order again after a lost reply never places it twice.
 
 ```mermaid
 sequenceDiagram
@@ -40,8 +42,14 @@ sequenceDiagram
     participant API
     participant DB as PostgreSQL
 
-    Guest->>API: POST /api/orders (lines, option ids)
-    API->>API: Logged in, rate limit (5 per 10 s per user)
+    Guest->>API: POST /api/orders (lines, option ids, key)
+    API->>API: Logged in
+    API->>DB: Look up an order by this user with the same key
+    alt already placed
+        API-->>Guest: 201 Created (the first order)
+    end
+    API->>API: Rate limit (5 per 10 s per user)
+    API->>DB: Load the guest the order is for
     API->>DB: Load running event
     alt no running event
         API-->>Guest: 409
@@ -50,14 +58,14 @@ sequenceDiagram
     API->>DB: Load products with option groups and stock
     API->>API: 18+ check on the guest the order is for
     API->>API: Exactly one option per group
-    API->>DB: Begin transaction
+    API->>DB: Begin transaction, lock the event against stopping
     API->>DB: Deduct stock (floor at 0)
-    API->>DB: Insert order with lines (name, options, price copied)
+    API->>DB: Insert order with lines (name, options, price copied) and key
     API->>DB: Commit
-    API-->>Guest: 201 Created (order with total)
+    API-->>Guest: 201 Created (order id and total)
 ```
 
-Failed checks return 400 (validation), 403 (guest mismatch or 18+) or 429 (rate limit). Staff must pass a `guestId`; a guest may only order for themselves.
+Failed checks return 400 (validation), 403 (guest mismatch or 18+) or 429 (rate limit). Staff must pass the `guestId` of a user with the Guest role; a guest may only order for themselves. If two requests with the same key arrive at once, a unique index lets one through and the other gets that same order back.
 
 ## 3. Data model
 
@@ -72,7 +80,7 @@ erDiagram
     Event {
         int Id PK
         string Name
-        bool IsRunning "only one true"
+        datetime EndedAt "null while running, only one null"
     }
     Order {
         int Id PK
@@ -80,6 +88,7 @@ erDiagram
         string GuestId FK
         string PlacedById FK
         string Status "New, Preparing, Served, Cancelled"
+        uuid Key "unique per PlacedById"
     }
     OrderLine {
         int Id PK
@@ -91,6 +100,7 @@ erDiagram
     Product {
         int Id PK
         string Name
+        string Category
         int PriceCents
         bool Is18Plus
         bool IsHidden
@@ -111,8 +121,9 @@ erDiagram
         int Id PK
         string Name
         int Quantity
+        int LowAt
     }
-    StockLog {
+    StockLogEntry {
         int Id PK
         int StockItemId FK
         int Delta
@@ -128,5 +139,5 @@ erDiagram
     Product ||--o{ StockAmount : deducts
     Option ||--o{ StockAmount : "deducts extra"
     StockAmount }o--|| StockItem : of
-    StockItem ||--o{ StockLog : "changes logged"
+    StockItem ||--o{ StockLogEntry : "changes logged"
 ```

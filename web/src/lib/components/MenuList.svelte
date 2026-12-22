@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { euro } from '#lib/products.js';
-	import type { MenuCategory, MenuProduct } from '#lib/menu.js';
+	import { categoryIcon, type MenuCategory, type MenuProduct } from '#lib/menu.js';
 	import Badge from './Badge.svelte';
 	import Icon from './Icon.svelte';
 
@@ -39,7 +39,7 @@
 			<ul>
 				{#each category.products as product (product.id)}
 					<li class="card">
-						<span class="picture"><Icon name="glass" /></span>
+						<span class="picture"><Icon name={categoryIcon(category.name)} /></span>
 						<div class="text">
 							<h3>{product.name}</h3>
 							{#if product.description}<p class="description muted">
@@ -48,6 +48,7 @@
 							<p class="price">
 								{euro(product.priceCents)}
 								{#if product.is18Plus}<Badge>18+</Badge>{/if}
+								{#if product.isSoldOut}<Badge tone="warn">Op</Badge>{/if}
 							</p>
 						</div>
 						{#if product.is18Plus && !allow18}

@@ -37,6 +37,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/guests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GuestDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/menu": {
         parameters: {
             query?: never;
@@ -79,7 +114,33 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderDto"][];
+                    };
+                };
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         put?: never;
         post: {
             parameters: {
@@ -125,6 +186,68 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/orders/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangeStatusRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         trace?: never;
     };
     "/api/auth/login": {
@@ -1076,6 +1199,9 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ChangeStatusRequest: {
+            status: null | components["schemas"]["OrderStatus"];
+        };
         CreateUserRequest: {
             username: string;
             password: string;
@@ -1090,6 +1216,11 @@ export interface components {
             startedAt: string;
             /** Format: date-time */
             endedAt: null | string;
+        };
+        GuestDto: {
+            id: string;
+            username: string;
+            is18Plus: boolean;
         };
         HttpValidationProblemDetails: {
             type?: null | string;
@@ -1114,6 +1245,7 @@ export interface components {
             /** Format: int32 */
             id: number;
             name: string;
+            isSoldOut: boolean;
         };
         MenuOptionGroupDto: {
             /** Format: int32 */
@@ -1129,6 +1261,7 @@ export interface components {
             /** Format: int32 */
             priceCents: number;
             is18Plus: boolean;
+            isSoldOut: boolean;
             optionGroups: components["schemas"]["MenuOptionGroupDto"][];
         };
         MeResponse: {
@@ -1166,6 +1299,28 @@ export interface components {
             /** Format: int32 */
             open: number;
         };
+        OrderDto: {
+            /** Format: int32 */
+            id: number;
+            /** Format: date-time */
+            createdAt: string;
+            status: components["schemas"]["OrderStatus"];
+            guestName: string;
+            placedByName: string;
+            lines: components["schemas"]["OrderLineDto"][];
+            /** Format: int32 */
+            totalCents: number;
+        };
+        OrderLineDto: {
+            productName: string;
+            optionsText: string;
+            /** Format: int32 */
+            quantity: number;
+            /** Format: int32 */
+            unitPriceCents: number;
+        };
+        /** @enum {unknown} */
+        OrderStatus: "New" | "Preparing" | "Served" | "Cancelled";
         PlacedOrderDto: {
             /** Format: int32 */
             id: number;
@@ -1181,6 +1336,9 @@ export interface components {
         };
         PlaceOrderRequest: {
             lines: components["schemas"]["PlaceOrderLine"][];
+            guestId?: null | string;
+            /** Format: uuid */
+            key?: null | string;
         };
         ProductDto: {
             /** Format: int32 */
@@ -1264,6 +1422,7 @@ export interface components {
             username: string;
             role: string;
             is18Plus: boolean;
+            hasOrders: boolean;
         };
     };
     responses: never;

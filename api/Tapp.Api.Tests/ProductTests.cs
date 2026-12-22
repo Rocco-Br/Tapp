@@ -77,7 +77,7 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
     [InlineData(" ", "Fris", 250, "NameRequired")]
     [InlineData("Cola", "", 250, "CategoryRequired")]
     [InlineData("Cola", "Fris", -1, "PriceInvalid")]
-    [InlineData("Cola", "Fris", 100_001, "PriceInvalid")]
+    [InlineData("Cola", "Fris", 100_001, "PriceTooHigh")]
     public async Task Create_returns_error_code(string name, string category, int priceCents, string code)
     {
         var client = await api.LoginAsAdmin();
@@ -120,6 +120,48 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equivalent(new ProductDto(product.Id, "Bier", "Van de tap", "Bier", 300, true, true, [], []),
             await response.Content.ReadFromJsonAsync<ProductDto>(), strict: true);
+    }
+
+    private static async Task<string> CategoryOf(HttpResponseMessage response) =>
+        (await response.Content.ReadFromJsonAsync<ProductDto>())!.Category;
+
+    [Fact]
+    public async Task Save_reuses_the_spelling_of_an_existing_category()
+    {
+        await AddProduct("Merlot", "Wijnen");
+        var client = await api.LoginAsAdmin();
+
+        var created = await client.PostAsJsonAsync("/api/products", Request("Rosé", " wijnen "));
+        var product = await AddProduct("Malbec", "Rood");
+        var updated = await client.PutAsJsonAsync($"/api/products/{product.Id}", Request("Malbec", "WIJNEN"));
+
+        Assert.Equal("Wijnen", await CategoryOf(created));
+        Assert.Equal("Wijnen", await CategoryOf(updated));
+    }
+
+    [Fact]
+    public async Task Update_can_change_the_case_of_a_category_only_this_product_uses()
+    {
+        var product = await AddProduct("Tosti", "tosti's");
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/products/{product.Id}", Request("Tosti", "Tosti's"));
+
+        Assert.Equal("Tosti's", await CategoryOf(response));
+    }
+
+    [Fact]
+    public async Task Save_keeps_the_chosen_spelling_when_a_category_already_exists_in_two_spellings()
+    {
+        await AddProduct("Espresso", "Koffie");
+        await AddProduct("Latte", "koffie");
+        var client = await api.LoginAsAdmin();
+
+        var upper = await client.PostAsJsonAsync("/api/products", Request("Mokka", "Koffie"));
+        var lower = await client.PostAsJsonAsync("/api/products", Request("Lungo", "koffie"));
+
+        Assert.Equal("Koffie", await CategoryOf(upper));
+        Assert.Equal("koffie", await CategoryOf(lower));
     }
 
     [Fact]
@@ -211,6 +253,64 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.Conflict, refused.StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, allowed.StatusCode);
+    }
+
+    private Task<HttpResponseMessage> SendDuring(Func<AppDbContext, Task> change, Func<Task<HttpResponseMessage>> send) =>
+        api.InDb(async db =>
+        {
+            await using var transaction = await db.Database.BeginTransactionAsync();
+            await change(db);
+            var response = send();
+            while (!response.IsCompleted && !await db.Database
+                .SqlQuery<bool>($"SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted) AS \"Value\"").SingleAsync())
+            {
+                await Task.Delay(20);
+            }
+            await transaction.CommitAsync();
+            return await response;
+        });
+
+    [Fact]
+    public async Task Stock_item_cannot_be_deleted_while_a_product_that_uses_it_is_being_saved()
+    {
+        var item = await AddStockItem("Net gekozen");
+        var client = await api.LoginAsAdmin();
+
+        var response = await SendDuring(db =>
+        {
+            db.Products.Add(new Product { Name = "P", Category = "C", StockAmounts = [new() { StockItemId = item.Id, Amount = 1 }] });
+            return db.SaveChangesAsync();
+        }, () => client.DeleteAsync($"/api/stock/{item.Id}"));
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Create_while_its_stock_item_is_being_deleted_returns_error_code()
+    {
+        var item = await AddStockItem("Net weg");
+        var client = await api.LoginAsAdmin();
+
+        var response = await SendDuring(
+            db => db.StockItems.Where(i => i.Id == item.Id).ExecuteDeleteAsync(),
+            () => client.PostAsJsonAsync("/api/products", Request(stockAmounts: [new(item.Id, 1)])));
+
+        Assert.Equal(["StockItemUnknown"], await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Update_while_the_stock_item_of_an_option_is_being_deleted_returns_its_own_error_code()
+    {
+        var item = await AddStockItem("Net weg bij optie");
+        var product = await AddProduct("Met optie", "Fris");
+        var client = await api.LoginAsAdmin();
+
+        var response = await SendDuring(
+            db => db.StockItems.Where(i => i.Id == item.Id).ExecuteDeleteAsync(),
+            () => client.PutAsJsonAsync($"/api/products/{product.Id}",
+                Request(optionGroups: [new(null, "Smaak", [new(null, "Zero", [new(item.Id, 1)])])])));
+
+        Assert.Equal(["OptionStockItemUnknown"], await ApiFactory.ErrorCodes(response));
     }
 
     [Fact]

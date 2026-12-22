@@ -3,6 +3,7 @@
 	import Alert from '#lib/components/Alert.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import TextField from '#lib/components/TextField.svelte';
+	import { focusResult } from '#lib/focusResult.js';
 
 	let {
 		values,
@@ -25,9 +26,10 @@
 	novalidate
 	use:enhance={() => {
 		submitting = true;
-		return async ({ update }) => {
+		return async ({ formElement, result, update }) => {
 			await update();
 			submitting = false;
+			await focusResult(formElement, result);
 		};
 	}}
 >

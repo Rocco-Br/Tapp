@@ -4,6 +4,7 @@
 	import Button from '#lib/components/Button.svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import TextField from '#lib/components/TextField.svelte';
+	import { focusResult } from '#lib/focusResult.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -22,11 +23,13 @@
 
 	<form
 		method="POST"
+		novalidate
 		use:enhance={() => {
 			submitting = true;
-			return async ({ update }) => {
+			return async ({ formElement, result, update }) => {
 				await update();
 				submitting = false;
+				await focusResult(formElement, result);
 			};
 		}}
 	>
@@ -39,8 +42,11 @@
 			label="Gebruikersnaam"
 			name="username"
 			autocomplete="username"
+			autocapitalize="none"
+			autocorrect="off"
 			required
 			value={form?.username ?? ''}
+			error={form?.errors?.username}
 		/>
 		<TextField
 			label="Wachtwoord"
@@ -48,7 +54,7 @@
 			type="password"
 			autocomplete="current-password"
 			required
-			error={form?.wrongPassword ? 'Controleer je wachtwoord' : undefined}
+			error={form?.errors?.password}
 		/>
 		<Button loading={submitting}>{submitting ? 'Bezig met inloggen…' : 'Inloggen'}</Button>
 	</form>

@@ -10,12 +10,14 @@
 		cart,
 		lines,
 		error,
+		guest,
 		onclose,
 		children
 	}: {
 		cart: Cart;
 		lines: PricedLine[];
 		error?: string;
+		guest?: string;
 		onclose?: () => void;
 		children?: Snippet;
 	} = $props();
@@ -32,6 +34,7 @@
 			<span class="muted">{cart.count} {cart.count === 1 ? 'item' : 'items'}</span>
 		{/if}
 	</header>
+	{#if guest}<p class="muted guest">Voor {guest}</p>{/if}
 	{#if error && lines.length}
 		<Alert>{error}</Alert>
 	{/if}
@@ -121,6 +124,11 @@
 	p {
 		margin: 0;
 		font-size: var(--size-label);
+	}
+
+	.guest {
+		margin-bottom: 0.5rem;
+		overflow-wrap: anywhere;
 	}
 
 	.name {

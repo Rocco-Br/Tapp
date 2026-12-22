@@ -35,7 +35,7 @@ export function navFor(user: User): { tabs: NavItem[]; top: NavItem[] } {
 					href: '/meer',
 					label: 'Meer',
 					icon: 'dots',
-					sub: adminItems.map((item) => item.href)
+					sub: [...adminItems, account].map((item) => item.href)
 				}
 			],
 			top: [...staff, ...adminItems]
