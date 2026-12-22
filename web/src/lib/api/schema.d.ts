@@ -1274,6 +1274,8 @@ export interface components {
             optionsText: string;
             /** Format: int32 */
             quantity: number;
+            /** Format: int32 */
+            unitPriceCents: number;
         };
         /** @enum {unknown} */
         OrderStatus: "New" | "Preparing" | "Served" | "Cancelled";

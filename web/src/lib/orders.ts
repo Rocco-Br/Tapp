@@ -10,3 +10,11 @@ export const statusLabels: Record<OrderStatus, string> = {
 	Served: 'Geserveerd',
 	Cancelled: 'Geannuleerd'
 };
+
+export const isOpen = (order: Order) => order.status === 'New' || order.status === 'Preparing';
+
+export const minutesWaiting = (order: Order, now: number) =>
+	Math.floor((now - Date.parse(order.createdAt)) / 60_000);
+
+export const waitingText = (minutes: number) =>
+	minutes < 1 ? 'zojuist' : `${minutes} min geleden`;

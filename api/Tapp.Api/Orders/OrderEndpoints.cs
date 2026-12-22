@@ -13,7 +13,7 @@ public record PlaceOrderRequest(List<PlaceOrderLine> Lines);
 
 public record PlacedOrderDto(int Id, int TotalCents);
 
-public record OrderLineDto(string ProductName, string OptionsText, int Quantity);
+public record OrderLineDto(string ProductName, string OptionsText, int Quantity, int UnitPriceCents);
 
 public record OrderDto(
     int Id, DateTime CreatedAt, OrderStatus Status, string GuestName, string PlacedByName,
@@ -69,7 +69,7 @@ public static class OrderEndpoints
             return TypedResults.Ok(await orders
                 .OrderByDescending(o => o.CreatedAt).ThenByDescending(o => o.Id)
                 .Select(o => new OrderDto(o.Id, o.CreatedAt, o.Status, o.Guest.UserName!, o.PlacedBy.UserName!,
-                    o.Lines.OrderBy(l => l.Id).Select(l => new OrderLineDto(l.ProductName, l.OptionsText, l.Quantity)).ToList(),
+                    o.Lines.OrderBy(l => l.Id).Select(l => new OrderLineDto(l.ProductName, l.OptionsText, l.Quantity, l.UnitPriceCents)).ToList(),
                     o.Lines.Sum(l => l.UnitPriceCents * l.Quantity)))
                 .ToListAsync());
         }).RequireAuthorization(policy => policy.RequireRole(Roles.All));
