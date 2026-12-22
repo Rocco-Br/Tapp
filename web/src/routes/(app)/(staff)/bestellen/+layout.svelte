@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { Cart } from '#lib/cart.svelte.js';
+	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -63,6 +64,9 @@
 				<h1 id="guests-title">Bestellen namens</h1>
 				<p class="muted">Kies eerst de gast, daarna zie je het menu.</p>
 			</header>
+			{#if page.url.searchParams.get('gast') === 'verwijderd'}
+				<Alert>Deze gast bestaat niet meer.</Alert>
+			{/if}
 			{#if data.guests.length}
 				<form role="search">
 					<SearchField label="Zoek gast" name="q" bind:value={query} />
