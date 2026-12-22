@@ -60,7 +60,7 @@
 		{#each Object.entries(fields) as [name, value] (name)}
 			<input type="hidden" {name} {value} />
 		{/each}
-		<Button type="button" variant="secondary" onclick={() => dialog.close()}>Annuleren</Button>
+		<Button type="button" variant="secondary" onclick={() => dialog.close()}>Terug</Button>
 		<Button variant="danger" loading={submitting}>{confirm}</Button>
 	</form>
 </dialog>

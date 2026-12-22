@@ -115,7 +115,7 @@
 					{action}
 					fields={{ status: 'Cancelled' }}
 				>
-					Dit kan niet ongedaan worden. De voorraad gaat niet terug.
+					Dit kun je niet ongedaan maken. De voorraad gaat niet terug.
 				</ConfirmDialog>
 				<p class="hint muted">Annuleren vraagt eerst om bevestiging.</p>
 			{/if}
