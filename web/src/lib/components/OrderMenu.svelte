@@ -37,11 +37,14 @@
 	let sending = $state(false);
 	let offline = $state(false);
 	let error = $state<string>();
+	let sentKey = $state<string>();
+	const cartUnchanged = $derived(cart.orderKey === sentKey);
 
 	const order: SubmitFunction<never, { error: string }> = () => {
 		sending = true;
 		offline = false;
 		error = undefined;
+		sentKey = cart.orderKey;
 		return async ({ result, update }) => {
 			// an expired session also redirects, to the login page
 			if (result.type === 'redirect' && result.location.includes('?geplaatst=')) cart.clear();
@@ -73,7 +76,7 @@
 		<Button loading={sending} disabled={lines.some((line) => !line.product)}>
 			Bestellen · {euro(total)}
 		</Button>
-		{#if offline}
+		{#if offline && cartUnchanged}
 			<p class="offline" role="alert">
 				Geen verbinding. De bestelling is misschien al binnen. Opnieuw proberen kan veilig,
 				je bestelt nooit dubbel.
@@ -105,7 +108,9 @@
 
 	{#if !guest}
 		<aside class="card">
-			<CartPanel {cart} {lines} {error}>{@render orderButton()}</CartPanel>
+			<CartPanel {cart} {lines} error={cartUnchanged ? error : undefined}>
+				{@render orderButton()}
+			</CartPanel>
 		</aside>
 	{/if}
 </div>
@@ -123,7 +128,12 @@
 {/if}
 
 <Sheet label="Winkelwagen" bind:open={cartOpen}>
-	<CartPanel {cart} {lines} {error} onclose={() => (cartOpen = false)}>
+	<CartPanel
+		{cart}
+		{lines}
+		error={cartUnchanged ? error : undefined}
+		onclose={() => (cartOpen = false)}
+	>
 		{@render orderButton()}
 	</CartPanel>
 </Sheet>
