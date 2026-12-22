@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { enhance } from '$app/forms';
+	import { invalidateAll } from '$app/navigation';
 	import Button from './Button.svelte';
 	import type { IconName } from './icons';
 
@@ -41,9 +42,10 @@
 		{action}
 		use:enhance={() => {
 			submitting = true;
-			return async ({ update }) => {
+			return async ({ result, update }) => {
 				dialog.close();
 				await update();
+				if (result.type === 'failure') await invalidateAll();
 				submitting = false;
 			};
 		}}

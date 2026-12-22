@@ -316,7 +316,7 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal([second.Id, first.Id], orders!.Select(o => o.Id));
         Assert.Equal([OrderStatus.New, OrderStatus.Preparing], orders.Select(o => o.Status));
-        Assert.Equal([new OrderLineDto("Frisdrank", "Fanta", 1), new OrderLineDto("Cola", "", 1)], orders[0].Lines);
+        Assert.Equal([new OrderLineDto("Frisdrank", "Fanta", 1, 300), new OrderLineDto("Cola", "", 1, 250)], orders[0].Lines);
         Assert.Equal([550, 500], orders.Select(o => o.TotalCents));
         Assert.All(orders, o => Assert.Equal(DateTimeKind.Utc, o.CreatedAt.Kind));
         Assert.All(orders, o => Assert.StartsWith("guest-", o.GuestName));
