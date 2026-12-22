@@ -258,6 +258,10 @@
 	}
 
 	@media (min-width: 64rem) {
+		.empty :global(.button) {
+			width: auto;
+		}
+
 		.active {
 			grid-template-columns: 1fr 1fr;
 			gap: 2rem;
