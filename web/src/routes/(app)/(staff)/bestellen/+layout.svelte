@@ -61,7 +61,9 @@
 	<div class="behalf" class:chosen>
 		<section class="guests" aria-labelledby="guests-title">
 			<header>
-				<h1 id="guests-title">Bestellen namens</h1>
+				<svelte:element this={chosen ? 'div' : 'h1'} id="guests-title" class="title">
+					Bestellen namens
+				</svelte:element>
 				<p class="muted">Kies eerst de gast, daarna zie je het menu.</p>
 			</header>
 			{#if page.url.searchParams.get('gast') === 'verwijderd'}
@@ -130,8 +132,11 @@
 </Sheet>
 
 <style>
-	h1 {
+	.title {
 		margin-bottom: 0.25rem;
+		font-size: var(--size-h1);
+		font-weight: 700;
+		line-height: 1.2;
 	}
 
 	header p {
