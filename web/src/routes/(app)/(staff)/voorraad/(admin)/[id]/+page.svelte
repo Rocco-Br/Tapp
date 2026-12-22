@@ -28,6 +28,10 @@
 		</p>
 	</div>
 
+	{#if data.saved && !form}
+		<Alert variant="ok">Voorraaditem opgeslagen</Alert>
+	{/if}
+
 	<section>
 		<h3>Correctie</h3>
 		{#key item.id}
@@ -47,12 +51,7 @@
 	<section>
 		<h3>Wijzigen</h3>
 		{#key item.id}
-			<StockItemForm
-				action="?/save"
-				values={form?.values ?? item}
-				saved={data.saved && !form}
-				errors={form?.errors}
-			/>
+			<StockItemForm action="?/save" values={form?.values ?? item} errors={form?.errors} />
 		{/key}
 	</section>
 

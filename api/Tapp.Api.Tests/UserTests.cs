@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Tapp.Api.Auth;
@@ -27,14 +28,28 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var zoe = await api.CreateUser("Zoe", Roles.Employee, is18Plus: true);
         var bram = await api.CreateUser("bram", Roles.Guest);
+        await api.CreateUser("\u00c9mile", Roles.Guest);
         var client = await api.LoginAsAdmin();
 
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
 
-        var names = users!.Select(u => u.Username).ToList();
-        Assert.Equal(names.OrderBy(n => n, StringComparer.OrdinalIgnoreCase), names);
+        string[] expected = ["bram", "\u00c9mile", "Zoe"];
+        Assert.Equal(expected, users!.Select(u => u.Username).Where(expected.Contains));
         Assert.Contains(new UserDto(zoe.Id, "Zoe", Roles.Employee, true, false), users);
         Assert.Contains(new UserDto(bram.Id, "bram", Roles.Guest, false, false), users);
+    }
+
+    [Fact]
+    public async Task Guests_are_listed_alphabetically_with_accents()
+    {
+        await api.CreateUser("yara", Roles.Guest);
+        await api.CreateUser("\u00c9va", Roles.Guest);
+        var client = await api.LoginAsAdmin();
+
+        var guests = await client.GetFromJsonAsync<List<GuestDto>>("/api/guests");
+
+        string[] expected = ["\u00c9va", "yara"];
+        Assert.Equal(expected, guests!.Select(g => g.Username).Where(expected.Contains));
     }
 
     [Fact]
@@ -93,14 +108,78 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     [InlineData("taken", "secret", "Guest", "DuplicateUserName")]
     [InlineData("short-password", "12345", "Guest", "PasswordTooShort")]
     [InlineData("bad-role", "secret", "Owner", "InvalidRole")]
-    public async Task Create_returns_identity_error_code(string username, string password, string role, string code)
+    [InlineData("", "secret", "Guest", "InvalidUserName")]
+    [InlineData(null, "secret", "Guest", "InvalidUserName")]
+    [InlineData("Zo\u00eb B", "secret", "Guest", "InvalidUserName")]
+    [InlineData("2\u00d73", "secret", "Guest", "InvalidUserName")]
+    public async Task Create_returns_identity_error_code(string? username, string password, string role, string code)
     {
         await api.CreateUser("taken", Roles.Guest);
         var client = await api.LoginAsAdmin();
 
-        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username, password, role, false));
+        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username!, password, role, false));
 
         Assert.Contains(code, await ApiFactory.ErrorCodes(response));
+    }
+
+    [Theory]
+    [InlineData("no spaces", "12345")]
+    [InlineData("", "")]
+    public async Task Create_returns_username_and_password_errors_together(string username, string password)
+    {
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username, password, Roles.Guest, false));
+
+        Assert.Equal(["InvalidUserName", "PasswordTooShort"], (await ApiFactory.ErrorCodes(response)).Order());
+    }
+
+    [Theory]
+    [InlineData("Zo\u00eb")]
+    [InlineData("Rene\u0301")]
+    [InlineData("\u0218tefan")]
+    [InlineData("Nguy\u1ec5n")]
+    public async Task Create_accepts_accents_and_login_ignores_case_and_encoding(string username)
+    {
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username, "secret", Roles.Guest, false));
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.Equal(username.Normalize(), (await response.Content.ReadFromJsonAsync<UserDto>())!.Username);
+        foreach (var form in new[] { NormalizationForm.FormC, NormalizationForm.FormD })
+        {
+            await api.LoginAs(username.Normalize(form), "secret");
+            await api.LoginAs(username.ToUpperInvariant().Normalize(form), "secret");
+            await api.LoginAs(username.ToLowerInvariant().Normalize(form), "secret");
+        }
+    }
+
+    [Theory]
+    [InlineData("ANA\u00cfS")]
+    [InlineData("anai\u0308s")]
+    public async Task Accented_username_is_unique_whatever_the_case_or_encoding(string username)
+    {
+        await api.CreateUser("Ana\u00efs", Roles.Guest);
+        var user = await api.CreateUser($"rename-{username.Length}", Roles.Guest);
+        var client = await api.LoginAsAdmin();
+
+        var create = await client.PostAsJsonAsync("/api/users", new CreateUserRequest(username, "secret", Roles.Guest, false));
+        var update = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest(username, Roles.Guest, false));
+
+        Assert.Contains("DuplicateUserName", await ApiFactory.ErrorCodes(create));
+        Assert.Contains("DuplicateUserName", await ApiFactory.ErrorCodes(update));
+    }
+
+    [Fact]
+    public async Task Update_accepts_a_decomposed_accent()
+    {
+        var user = await api.CreateUser("Chloe", Roles.Guest);
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("Chloe\u0308", Roles.Guest, false));
+
+        Assert.Equal(new UserDto(user.Id, "Chlo\u00eb", Roles.Guest, false, false), await response.Content.ReadFromJsonAsync<UserDto>());
     }
 
     [Fact]

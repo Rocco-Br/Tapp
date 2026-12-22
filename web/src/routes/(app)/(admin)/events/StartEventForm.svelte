@@ -5,6 +5,7 @@
 	import Button from '#lib/components/Button.svelte';
 	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
 	import TextField from '#lib/components/TextField.svelte';
+	import { focusResult } from '#lib/focusResult.js';
 
 	let {
 		values,
@@ -24,10 +25,11 @@
 	novalidate
 	use:enhance={() => {
 		submitting = true;
-		return async ({ result, update }) => {
+		return async ({ formElement, result, update }) => {
 			await update();
 			if (result.type === 'failure' && result.status === 409) await invalidateAll();
 			submitting = false;
+			await focusResult(formElement, result);
 		};
 	}}
 >

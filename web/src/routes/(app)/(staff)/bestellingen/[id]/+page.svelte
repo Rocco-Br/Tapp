@@ -93,6 +93,8 @@
 							await update({ navigate: false });
 							if (result.type === 'failure') await invalidateAll();
 							submitting = undefined;
+							if (document.activeElement === document.body)
+								title?.focus({ preventScroll: true });
 						};
 					}}
 				>

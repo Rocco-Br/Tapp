@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { HTMLButtonAttributes, MouseEventHandler } from 'svelte/elements';
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons';
 
@@ -18,6 +18,11 @@
 		href?: string;
 		children: Snippet;
 	} = $props();
+
+	const onclick: MouseEventHandler<HTMLButtonElement> = (event) => {
+		if (loading) event.preventDefault();
+		else rest.onclick?.(event);
+	};
 </script>
 
 {#snippet content()}
@@ -31,8 +36,9 @@
 	<button
 		{...rest}
 		class="button {variant}"
-		disabled={loading || rest.disabled}
+		aria-disabled={loading || undefined}
 		aria-busy={loading}
+		{onclick}
 	>
 		{@render content()}
 	</button>
@@ -54,7 +60,8 @@
 		cursor: pointer;
 	}
 
-	.button:disabled {
+	.button:disabled,
+	.button[aria-disabled='true'] {
 		cursor: default;
 		opacity: 0.6;
 	}

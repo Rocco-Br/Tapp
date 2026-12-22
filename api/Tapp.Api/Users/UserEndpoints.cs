@@ -23,14 +23,14 @@ public static class UserEndpoints
     public static void MapUserEndpoints(this IEndpointRouteBuilder app)
     {
         app.MapGet("/api/guests", async (AppDbContext db) => TypedResults.Ok(await db.Guests()
-            .OrderBy(u => u.NormalizedUserName)
+            .OrderBy(u => EF.Functions.Collate(u.NormalizedUserName!, "nl-x-icu"))
             .Select(u => new GuestDto(u.Id, u.UserName!, u.Is18Plus))
             .ToListAsync())).RequireAuthorization(Policies.Staff);
 
         var group = app.MapGroup("/api/users").RequireAuthorization(Policies.Admin);
 
         group.MapGet("/", async (AppDbContext db) => TypedResults.Ok(await db.Users
-            .OrderBy(u => u.NormalizedUserName)
+            .OrderBy(u => EF.Functions.Collate(u.NormalizedUserName!, "nl-x-icu"))
             .Select(u => new UserDto(
                 u.Id,
                 u.UserName!,
@@ -49,8 +49,24 @@ public static class UserEndpoints
                 return InvalidRole();
             }
 
-            var user = new AppUser { UserName = request.Username, Is18Plus = request.Is18Plus };
-            var result = await users.CreateAsync(user, request.Password ?? "");
+            var user = new AppUser { UserName = request.Username?.Normalize(), Is18Plus = request.Is18Plus };
+            var password = request.Password ?? "";
+            // CreateAsync skips the username when the password is wrong
+            var errors = new List<IdentityError>();
+            foreach (var validator in users.UserValidators)
+            {
+                errors.AddRange((await validator.ValidateAsync(users, user)).Errors);
+            }
+            foreach (var validator in users.PasswordValidators)
+            {
+                errors.AddRange((await validator.ValidateAsync(users, user, password)).Errors);
+            }
+            if (errors.Count > 0)
+            {
+                return Problem(IdentityResult.Failed([.. errors]));
+            }
+
+            var result = await users.CreateAsync(user, password);
             if (result.Succeeded)
             {
                 result = await users.AddToRoleAsync(user, request.Role);
@@ -78,9 +94,10 @@ public static class UserEndpoints
             }
 
             user.Is18Plus = request.Is18Plus;
-            var result = user.UserName == request.Username
+            var username = request.Username?.Normalize();
+            var result = user.UserName == username
                 ? await users.UpdateAsync(user)
-                : await users.SetUserNameAsync(user, request.Username);
+                : await users.SetUserNameAsync(user, username);
             if (result.Succeeded)
             {
                 result = await users.RemoveFromRolesAsync(user, await users.GetRolesAsync(user));

@@ -4,6 +4,7 @@
 	import Button from '#lib/components/Button.svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import TextField from '#lib/components/TextField.svelte';
+	import { focusResult } from '#lib/focusResult.js';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -25,9 +26,10 @@
 		novalidate
 		use:enhance={() => {
 			submitting = true;
-			return async ({ update }) => {
+			return async ({ formElement, result, update }) => {
 				await update();
 				submitting = false;
+				await focusResult(formElement, result);
 			};
 		}}
 	>
