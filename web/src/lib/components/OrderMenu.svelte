@@ -69,12 +69,14 @@
 				}))
 			)}
 		/>
+		<input type="hidden" name="key" value={cart.orderKey} />
 		<Button loading={sending} disabled={lines.some((line) => !line.product)}>
 			Bestellen · {euro(total)}
 		</Button>
 		{#if offline}
 			<p class="offline" role="alert">
-				Geen verbinding. Je bestelling is niet verstuurd.
+				Geen verbinding. De bestelling is misschien al binnen. Opnieuw proberen kan veilig,
+				je bestelt nooit dubbel.
 				<button>Opnieuw</button>
 			</p>
 		{:else}

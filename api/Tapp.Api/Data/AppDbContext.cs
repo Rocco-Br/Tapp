@@ -8,6 +8,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 {
     public const string RunningEventIndex = "IX_Events_Running";
 
+    public const string OrderKeyIndex = "IX_Orders_PlacedById_Key";
+
     public DbSet<StockItem> StockItems => Set<StockItem>();
 
     public DbSet<StockLogEntry> StockLogs => Set<StockLogEntry>();
@@ -38,6 +40,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
             order.HasOne(o => o.Guest).WithMany().OnDelete(DeleteBehavior.Restrict);
             order.HasOne(o => o.PlacedBy).WithMany().OnDelete(DeleteBehavior.Restrict);
             order.HasIndex(o => new { o.EventId, o.Status });
+            order.HasIndex(o => new { o.PlacedById, o.Key }, OrderKeyIndex).IsUnique();
         });
     }
 

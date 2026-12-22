@@ -34,6 +34,8 @@ public class Order
 
     public DateTime CreatedAt { get; set; }
 
+    public Guid? Key { get; set; }
+
     public List<OrderLine> Lines { get; set; } = [];
 }
 

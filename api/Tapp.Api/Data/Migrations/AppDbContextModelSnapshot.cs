@@ -316,6 +316,9 @@ namespace Tapp.Api.Data.Migrations
                         .HasMaxLength(450)
                         .HasColumnType("character varying(450)");
 
+                    b.Property<Guid?>("Key")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("PlacedById")
                         .IsRequired()
                         .HasMaxLength(450)
@@ -330,9 +333,10 @@ namespace Tapp.Api.Data.Migrations
 
                     b.HasIndex("GuestId");
 
-                    b.HasIndex("PlacedById");
-
                     b.HasIndex("EventId", "Status");
+
+                    b.HasIndex(new[] { "PlacedById", "Key" }, "IX_Orders_PlacedById_Key")
+                        .IsUnique();
 
                     b.ToTable("Orders");
                 });

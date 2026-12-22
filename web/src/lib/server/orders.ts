@@ -19,13 +19,15 @@ export async function loadMenu(event: RequestEvent) {
 const unavailable = 'Een product is niet meer beschikbaar. Pas je wagen aan.';
 
 export async function placeOrder(event: RequestEvent, board: string, guestId?: string) {
+	const form = await event.request.formData();
+	const key = field(form, 'key') || undefined;
 	let lines: unknown;
 	try {
-		lines = JSON.parse(field(await event.request.formData(), 'lines'));
+		lines = JSON.parse(field(form, 'lines'));
 	} catch {
 		lines = [];
 	}
-	const response = await api(event, '/api/orders', jsonBody('POST', { lines, guestId }));
+	const response = await api(event, '/api/orders', jsonBody('POST', { lines, guestId, key }));
 	if (response.status === 201) {
 		const order = (await response.json()) as components['schemas']['PlacedOrderDto'];
 		redirect(303, `${board}?geplaatst=${order.id}`);

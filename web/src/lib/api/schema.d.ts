@@ -1335,6 +1335,8 @@ export interface components {
         PlaceOrderRequest: {
             lines: components["schemas"]["PlaceOrderLine"][];
             guestId?: null | string;
+            /** Format: uuid */
+            key?: null | string;
         };
         ProductDto: {
             /** Format: int32 */

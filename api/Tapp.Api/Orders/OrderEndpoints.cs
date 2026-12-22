@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
 
@@ -9,7 +10,7 @@ namespace Tapp.Api.Orders;
 
 public record PlaceOrderLine(int ProductId, List<int>? OptionIds, int Quantity);
 
-public record PlaceOrderRequest(List<PlaceOrderLine> Lines, string? GuestId = null);
+public record PlaceOrderRequest(List<PlaceOrderLine> Lines, string? GuestId = null, Guid? Key = null);
 
 public record PlacedOrderDto(int Id, int TotalCents);
 
@@ -24,7 +25,6 @@ public record ChangeStatusRequest(OrderStatus? Status);
 public static class OrderEndpoints
 {
     public const int MaxItems = 10;
-    private const string RateLimit = "orders";
 
     private static readonly HashSet<(OrderStatus From, OrderStatus To)> Transitions =
     [
@@ -37,18 +37,13 @@ public static class OrderEndpoints
     ];
 
     public static IServiceCollection AddOrderRateLimit(this IServiceCollection services) =>
-        services.AddRateLimiter(options =>
-        {
-            options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-            options.AddPolicy(RateLimit, context => RateLimitPartition.GetSlidingWindowLimiter(
-                context.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "",
-                _ => new SlidingWindowRateLimiterOptions
-                {
-                    PermitLimit = 5,
-                    Window = TimeSpan.FromSeconds(10),
-                    SegmentsPerWindow = 10,
-                }));
-        });
+        services.AddSingleton(PartitionedRateLimiter.Create<string, string>(userId =>
+            RateLimitPartition.GetSlidingWindowLimiter(userId, _ => new SlidingWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromSeconds(10),
+                SegmentsPerWindow = 10,
+            })));
 
     public static void MapOrderEndpoints(this IEndpointRouteBuilder app)
     {
@@ -74,10 +69,21 @@ public static class OrderEndpoints
                 .ToListAsync());
         }).RequireAuthorization(policy => policy.RequireRole(Roles.All));
 
-        app.MapPost("/api/orders", async Task<Results<Created<PlacedOrderDto>, Conflict, ValidationProblem, ForbidHttpResult>> (
-            PlaceOrderRequest request, ClaimsPrincipal principal, AppDbContext db) =>
+        app.MapPost("/api/orders", async Task<Results<Created<PlacedOrderDto>, Conflict, ValidationProblem, ForbidHttpResult, StatusCodeHttpResult>> (
+            PlaceOrderRequest request, ClaimsPrincipal principal, AppDbContext db, PartitionedRateLimiter<string> limiter) =>
         {
             var userId = principal.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            var earlier = db.Orders.Where(o => o.PlacedById == userId && o.Key == request.Key)
+                .Select(o => new PlacedOrderDto(o.Id, o.Lines.Sum(l => l.UnitPriceCents * l.Quantity)));
+            if (request.Key != null && await earlier.SingleOrDefaultAsync() is { } repeated)
+            {
+                return Placed(repeated);
+            }
+            if (!limiter.AttemptAcquire(userId).IsAcquired)
+            {
+                return TypedResults.StatusCode(StatusCodes.Status429TooManyRequests);
+            }
+
             var guestId = principal.IsInRole(Roles.Guest) ? request.GuestId ?? userId : request.GuestId;
             if (principal.IsInRole(Roles.Guest) && guestId != userId)
             {
@@ -123,6 +129,7 @@ public static class OrderEndpoints
                 PlacedById = userId,
                 Status = OrderStatus.New,
                 CreatedAt = DateTime.UtcNow,
+                Key = request.Key,
             };
             var usage = new Dictionary<int, int>();
             foreach (var line in lines)
@@ -164,12 +171,23 @@ public static class OrderEndpoints
                     s.SetProperty(i => i.Quantity, i => i.Quantity > amount ? i.Quantity - amount : 0));
             }
             db.Orders.Add(order);
-            await db.SaveChangesAsync();
+            try
+            {
+                await db.SaveChangesAsync();
+            }
+            catch (DbUpdateException e) when (e.InnerException is PostgresException
+            {
+                SqlState: PostgresErrorCodes.UniqueViolation,
+                ConstraintName: AppDbContext.OrderKeyIndex,
+            })
+            {
+                await transaction.RollbackAsync();
+                return Placed(await earlier.SingleAsync());
+            }
             await transaction.CommitAsync();
 
-            return TypedResults.Created($"/api/orders/{order.Id}",
-                new PlacedOrderDto(order.Id, order.Lines.Sum(l => l.UnitPriceCents * l.Quantity)));
-        }).RequireAuthorization(policy => policy.RequireRole(Roles.All)).RequireRateLimiting(RateLimit);
+            return Placed(new PlacedOrderDto(order.Id, order.Lines.Sum(l => l.UnitPriceCents * l.Quantity)));
+        }).RequireAuthorization(policy => policy.RequireRole(Roles.All));
 
         app.MapPatch("/api/orders/{id:int}/status", async Task<Results<NoContent, NotFound, Conflict, ValidationProblem>> (
             int id, ChangeStatusRequest request, AppDbContext db) =>
@@ -194,6 +212,9 @@ public static class OrderEndpoints
             return changed == 1 ? TypedResults.NoContent() : TypedResults.Conflict();
         }).RequireAuthorization(Policies.Staff);
     }
+
+    private static Created<PlacedOrderDto> Placed(PlacedOrderDto order) =>
+        TypedResults.Created($"/api/orders/{order.Id}", order);
 
     private static ValidationProblem Invalid(string code, string message) =>
         TypedResults.ValidationProblem(new Dictionary<string, string[]> { [code] = [message] });

@@ -366,6 +366,121 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.Created, (await PlaceFor(anna.Client, null, Line(product.Id))).StatusCode);
     }
 
+    private static async Task<int> PlaceWithKey(HttpClient client, Guid? key, params PlaceOrderLine[] lines)
+    {
+        var response = await client.PostAsJsonAsync("/api/orders", new { key, lines });
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        return (await response.Content.ReadFromJsonAsync<PlacedOrderDto>())!.Id;
+    }
+
+    private Task<int> QuantityOf(StockItem item) =>
+        api.InDb(db => db.StockItems.Where(i => i.Id == item.Id).Select(i => i.Quantity).SingleAsync());
+
+    [Fact]
+    public async Task Place_again_with_the_same_key_returns_the_first_order_and_deducts_stock_once()
+    {
+        await RunEvent();
+        var stock = await AddStock(10);
+        var product = await AddProduct(stock: [new StockAmount { StockItemId = stock.Id, Amount = 1 }]);
+        var guest = await User(Roles.Guest);
+        var key = Guid.NewGuid();
+
+        var first = await guest.Client.PostAsJsonAsync("/api/orders", new { key, lines = new[] { Line(product.Id, 2) } });
+        var again = await guest.Client.PostAsJsonAsync("/api/orders", new { key, lines = new[] { Line(product.Id, 2) } });
+
+        Assert.Equal(HttpStatusCode.Created, again.StatusCode);
+        Assert.Equal(await first.Content.ReadFromJsonAsync<PlacedOrderDto>(), await again.Content.ReadFromJsonAsync<PlacedOrderDto>());
+        Assert.Equal(1, await api.InDb(db => db.Orders.CountAsync(o => o.PlacedById == guest.Id)));
+        Assert.Equal(8, await QuantityOf(stock));
+    }
+
+    [Fact]
+    public async Task Place_again_with_the_same_key_works_after_the_event_stopped_and_the_product_was_hidden()
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        var client = await Guest();
+        var key = Guid.NewGuid();
+        var first = await PlaceWithKey(client, key, Line(product.Id));
+        await api.InDb(db => db.Products.Where(p => p.Id == product.Id)
+            .ExecuteUpdateAsync(s => s.SetProperty(p => p.IsHidden, true)));
+        await EndEvent();
+
+        Assert.Equal(first, await PlaceWithKey(client, key, Line(product.Id)));
+    }
+
+    [Fact]
+    public async Task Place_again_with_the_same_key_works_when_the_rate_limit_is_reached()
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        var client = await Guest();
+        var key = Guid.NewGuid();
+        var first = await PlaceWithKey(client, key, Line(product.Id));
+        for (var i = 0; i < 4; i++)
+        {
+            await PlaceWithKey(client, Guid.NewGuid(), Line(product.Id));
+        }
+
+        var limited = await client.PostAsJsonAsync("/api/orders", new { key = Guid.NewGuid(), lines = new[] { Line(product.Id) } });
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        Assert.Equal(first, await PlaceWithKey(client, key, Line(product.Id)));
+    }
+
+    [Fact]
+    public async Task Place_twice_at_the_same_time_with_the_same_key_saves_one_order()
+    {
+        await RunEvent();
+        var stock = await AddStock(10);
+        var product = await AddProduct(stock: [new StockAmount { StockItemId = stock.Id, Amount = 1 }]);
+        var guest = await User(Roles.Guest);
+        var key = Guid.NewGuid();
+
+        var ids = await api.InDb(async db =>
+        {
+            // locking the stock row holds both requests past the check for an earlier order
+            await using var transaction = await db.Database.BeginTransactionAsync();
+            await db.StockItems.FromSql($"SELECT * FROM \"StockItems\" WHERE \"Id\" = {stock.Id} FOR UPDATE").SingleAsync();
+            var requests = Enumerable.Range(0, 2).Select(_ => PlaceWithKey(guest.Client, key, Line(product.Id))).ToList();
+            for (var i = 0; i < 100 && await db.Database
+                .SqlQuery<int>($"SELECT count(*)::int AS \"Value\" FROM pg_stat_activity WHERE wait_event_type = 'Lock'")
+                .SingleAsync() < 2; i++)
+            {
+                await Task.Delay(50);
+            }
+            await transaction.CommitAsync();
+            return await Task.WhenAll(requests);
+        });
+
+        Assert.Equal(ids[0], ids[1]);
+        Assert.Equal(1, await api.InDb(db => db.Orders.CountAsync(o => o.PlacedById == guest.Id)));
+        Assert.Equal(9, await QuantityOf(stock));
+    }
+
+    [Fact]
+    public async Task Place_with_the_same_key_by_different_users_saves_an_order_for_each()
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        var key = Guid.NewGuid();
+
+        var anna = await PlaceWithKey(await Guest(), key, Line(product.Id));
+        var bram = await PlaceWithKey(await Guest(), key, Line(product.Id));
+
+        Assert.NotEqual(anna, bram);
+    }
+
+    [Fact]
+    public async Task Place_twice_without_a_key_saves_two_orders()
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        var client = await Guest();
+
+        Assert.NotEqual(await PlaceWithKey(client, null, Line(product.Id)), await PlaceWithKey(client, null, Line(product.Id)));
+    }
+
     [Fact]
     public async Task Order_counts_return_all_and_open_orders_of_the_event()
     {
