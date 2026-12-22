@@ -11,6 +11,7 @@ const messages: Record<string, [Field, string]> = {
 	CategoryRequired: ['category', 'Vul een categorie in.'],
 	CategoryTooLong: ['category', 'Gebruik maximaal 50 tekens.'],
 	PriceInvalid: ['price', 'Vul een prijs in.'],
+	PriceTooHigh: ['price', 'Maximaal € 1000.'],
 	StockItemUnknown: ['stock', 'Kies bij elke regel een voorraaditem.'],
 	StockItemDuplicate: ['stock', 'Kies elk voorraaditem maar één keer.'],
 	StockAmountInvalid: ['stock', 'Vul een hoeveelheid van 1 of meer in.'],
@@ -26,8 +27,9 @@ const messages: Record<string, [Field, string]> = {
 export const missingProduct = 'Dit product bestaat niet.';
 
 function parseCents(price: string) {
-	const [, euros, decimals = ''] = /^(?:€\s*)?(\d{1,7})(?:[.,](\d{1,2}))?$/.exec(price) ?? [];
-	return euros ? Number(euros) * 100 + Number(decimals.padEnd(2, '0')) : -1;
+	const [, euros, decimals = ''] = /^(?:€\s*)?(\d+)(?:[.,](\d{1,2}))?$/.exec(price) ?? [];
+	const cents = Number(euros) * 100 + Number(decimals.padEnd(2, '0'));
+	return euros ? Math.min(cents, 2 ** 31 - 1) : -1;
 }
 
 const isInt32 = (value: unknown): value is number =>
