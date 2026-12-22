@@ -100,6 +100,8 @@ cd api && dotnet format --verify-no-changes && dotnet test
 cd web && npm run lint && npm run check && npm test && npm run build && npm run validate:html
 ```
 
+Every push to `main` that passes CI publishes the images to GitHub Container Registry, and the Raspberry Pi picks them up: see [deploy/pi/README.md](deploy/pi/README.md).
+
 `npm run format` fixes the formatting of the web app, `dotnet format` that of the API. `npm test` covers the cart and the price field. `validate:html` starts the built app (run `npm run build` first) and checks the server-rendered pages of every role with `html-validate`. It needs no API or database: `web/scripts/stub-api.js` answers with fixed data that is type-checked against the API types. Add new pages to the list in `web/scripts/validate-html.js`.
 
 ## 📚 Docs
