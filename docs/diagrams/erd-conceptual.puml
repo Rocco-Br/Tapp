@@ -18,7 +18,6 @@ entity Event {
   naam
   starttijd
   eindtijd
-  loopt
 }
 entity Bestelling {
   nummer
@@ -34,7 +33,7 @@ entity Bestelregel {
 entity Product {
   naam
   omschrijving
-  foto
+  foto (gepland)
   categorie
   prijs
   is18plus
@@ -50,6 +49,7 @@ entity Voorraaditem {
   naam
   eenheid
   hoeveelheid
+  drempel
 }
 entity Voorraadmutatie {
   verschil

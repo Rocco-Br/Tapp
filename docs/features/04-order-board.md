@@ -7,14 +7,15 @@
 ## Acceptance criteria
 
 - Three columns (desktop) or tabs with a counter (mobile): New, Preparing, Served.
-- A card shows number, guest name and waiting time ("2 min geleden"). After 10 minutes in New or Preparing the waiting time turns amber.
+- A card shows number, guest name, the ordered items ("2× Cola (Zero), 1× Chips") and waiting time ("2 min geleden"). After 10 minutes in New or Preparing the waiting time turns amber. Served and cancelled orders show the time of the order.
 - An order that arrived since the previous refresh gets a green dot.
 - New and Preparing: oldest first. Served and Cancelled share the last column, newest first, the last 5 with "Toon alle n".
-- The board refreshes every 10 seconds while visible (feature 12 replaces this).
+- The board refreshes every 10 seconds while visible and follows when the event stops or another one starts (feature 12 replaces this).
 - Tapping a card opens the detail: number, status, guest, time, who placed it, lines with options and price, total.
-- In the detail: a button for the next step (Start bereiding, Geserveerd), Cancel after confirmation, and one step back (Preparing → New, Served → Preparing).
+- In the detail: a button for the next step (Start bereiding, Geserveerd), Annuleer bestelling after confirmation (Terug closes the question), and one step back (Preparing → New, Served → Preparing).
 - Cancelled is final.
-- Desktop: detail as a panel on the right, the board stays visible. Mobile: own page with a back button.
+- Desktop: detail as a panel on the right, the board stays visible. Mobile: own page with a link back, the tab bar stays.
+- An order that is not on the board, for example from an earlier event, leads back to the board.
 - Button "Bestellen namens gast" to feature 05.
 
 ## Screens
@@ -24,7 +25,7 @@
 | Board | `08-bord-mobiel.svg`, `08-bord-desktop.svg`, `08-bord-desktop-donker.svg` (empty column) |
 | Detail | `09-bestelling-detail-mobiel.svg`, `09-bestelling-detail-desktop.svg` |
 
-States: loading, empty column ("Geen nieuwe bestellingen. Nieuwe bestellingen verschijnen hier vanzelf."), no event ("Er loopt nu geen event" with a link to Events for the admin), status change failed (message, status unchanged).
+States: empty column ("Geen nieuwe bestellingen. Nieuwe bestellingen verschijnen hier vanzelf.", "Niets in bereiding.", "Nog niets geserveerd."), no event ("Er loopt nu geen event" with a link to Events for the admin), refresh failed (last board stays, short message), status change failed (message, status unchanged), someone else was first ("Deze stap kan niet meer. De status is al aangepast.").
 
 ## Rules
 
@@ -43,8 +44,7 @@ States: loading, empty column ("Geen nieuwe bestellingen. Nieuwe bestellingen ve
 
 ## Missing in the API
 
-- Guest and placer names on the order (4a).
-- Check on status transitions; today any status can go to any status (4b).
+Nothing.
 
 ## Open points
 

@@ -10,11 +10,17 @@
 - After login a guest goes to the menu, an employee or admin to the order board.
 - A wrong password shows "Gebruikersnaam of wachtwoord klopt niet. Probeer het opnieuw." There is no counter of remaining attempts.
 - After 5 failed attempts the account is locked for 5 minutes and the user sees "Te veel pogingen. Probeer het over een paar minuten opnieuw."
+- An empty field on login shows "Vul je gebruikersnaam in." or "Vul je wachtwoord in."
 - An expired session (401 on any request) sends the user to login with "Je bent uitgelogd. Log opnieuw in." The cart is kept.
-- Navigation depends on role and width (tab bar below 64rem, top bar above), see design doc 5.2.
+- An update or restart of the server does not log anyone out.
+- If the API cannot be reached, a page "Tapp is even niet bereikbaar" with Opnieuw proberen appears. The user stays logged in.
+- An unknown address, or a product, stock item or user that no longer exists, shows "Niet gevonden" with what is missing and a button Naar beginscherm.
+- An address for another role sends the user to a page of their own role.
+- Navigation depends on role and width (tab bar below 64rem, top bar above), see design doc 5.2. The tab bar stays visible on sub-pages.
 - On desktop the running event, or "Geen event", is shown top right.
-- Account shows username, role and 18+. The user picks light or dark, changes their password and logs out.
-- Light is the default. The dark choice is stored in the browser and applies immediately, without a flash on load.
+- Account shows username, role and 18+, with a button to log out.
+- Planned: change your own password on Account (1b, 1h).
+- Planned: pick light or dark on Account (1g). Light is the default. The dark choice is stored in the browser and applies immediately, without a flash on load.
 
 ## Screens
 
@@ -25,13 +31,15 @@
 | More (admin, mobile) | `16-meer-mobiel.svg` |
 | Navigation | Tab bar and top bar on every wireframe |
 
-States: logging in (button shows loading, cannot be clicked twice), error, locked, session expired.
+States: logging in (button shows loading, cannot be clicked twice), error, locked, session expired, API unreachable while logging in ("Inloggen lukt nu niet. Probeer het zo opnieuw." or the outage page).
 
 ## Rules
 
 - Password: at least 6 characters, no other requirements (Identity password options).
-- Changing the password asks for the current password and the new one twice.
-- The username cannot be changed.
+- Changing your own password asks for the current password and the new one twice (1h).
+- Users cannot change their own username; an admin can (feature 09).
+- Capitals in a username do not matter at login: "ZOË" and "zoë" are the same user.
+- After a failed login or admin form, focus moves to the first wrong field.
 - UI text is Dutch.
 
 ## Build steps
@@ -51,10 +59,8 @@ One step is one sub-chat and one PR.
 
 ## Missing in the API
 
-- Separate status for a locked account (1a).
 - Endpoint to change your own password (1b).
 
 ## Open points
 
-- The local WIP commit on `features/frontend-basis` already has an API client, navigation and a theme helper. Steps 1c and 1d may start from it, but the colours must move to the new scheme.
 - The Account wireframe has no block yet for changing the password and the 18+ request (feature 10).

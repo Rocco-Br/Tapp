@@ -23,10 +23,12 @@ node "Server of laptop met Docker" <<device>> as Host {
     database "PostgreSQL 18\ndatabase tapp" as Db
   }
   storage "Docker-volume db" as Volume
+  storage "Docker-volume keys" as Keys
 }
 
 Browser --> App : HTTP(S), HTML\n+ sessiecookie
 App --> Api : HTTP, JSON\n/api doorgestuurd
 Api --> Db : EF Core (Npgsql)
 Db --> Volume : data
+Api --> Keys : sleutels van\nde inlogcookies
 @enduml

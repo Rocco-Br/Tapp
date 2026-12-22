@@ -12,7 +12,8 @@
 - Set a new password for an existing user, with Tonen.
 - Delete after confirmation. If the user has orders, the button is disabled with "Kan niet: … heeft al bestellingen geplaatst."
 - The admin cannot edit or delete their own account here; that form is read-only with a pointer to Account.
-- After saving "Gebruiker opgeslagen". Errors next to the field: name already taken, password shorter than 6 characters.
+- After saving "Gebruiker opgeslagen", after a new password "Wachtwoord ingesteld".
+- Errors next to the field, all at once: "Vul een gebruikersnaam in.", "Deze naam is al in gebruik.", "Gebruik alleen letters, cijfers en - . _ @ +", "Vul een wachtwoord in.", "Het wachtwoord moet minimaal 6 tekens hebben."
 - Desktop: table on the left, form on the right. Mobile: list, form as its own page.
 
 ## Screens
@@ -21,12 +22,14 @@
 |---|---|
 | Users | `15-gebruikers-mobiel.svg`, `15-gebruikers-desktop.svg` |
 
-States: loading, search without results, saving, the errors above.
+States: search without results, saving, the errors above.
 
 ## Rules
 
 - Password at least 6 characters.
-- Identity error codes (`DuplicateUserName`, `PasswordTooShort`) are translated to Dutch messages in the frontend.
+- A username has letters (accents allowed, such as "Zoë"), digits and `- . _ @ +`, no spaces. Capitals do not make it a different name.
+- A new password also lifts a lockout and ends the sessions of that user.
+- Identity error codes (`DuplicateUserName`, `InvalidUserName`, `PasswordTooShort`) are translated to Dutch messages in the frontend.
 
 ## Build steps
 
@@ -42,7 +45,7 @@ States: loading, search without results, saving, the errors above.
 
 ## Missing in the API
 
-- None.
+Nothing.
 
 ## Open points
 

@@ -26,7 +26,7 @@ const messages: Record<string, [Field, string]> = {
 
 export const missingProduct = 'Dit product bestaat niet.';
 
-function parseCents(price: string) {
+export function parseCents(price: string) {
 	const [, euros, decimals = ''] = /^(?:€\s*)?(\d+)(?:[.,](\d{1,2}))?$/.exec(price) ?? [];
 	const cents = Number(euros) * 100 + Number(decimals.padEnd(2, '0'));
 	return euros ? Math.min(cents, 2 ** 31 - 1) : -1;

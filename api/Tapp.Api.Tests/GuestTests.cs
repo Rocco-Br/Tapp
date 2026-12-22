@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Tapp.Api.Auth;
+using Tapp.Api.Users;
 
 namespace Tapp.Api.Tests;
 
@@ -39,5 +40,16 @@ public class GuestTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.Forbidden, guest.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+    }
+
+    [Fact]
+    public async Task Creating_a_user_is_forbidden_for_a_guest()
+    {
+        await api.CreateUser("creating-guest", Roles.Guest);
+        var client = await api.LoginAs("creating-guest", "secret");
+
+        var response = await client.PostAsJsonAsync("/api/users", new CreateUserRequest("made-by-guest", "secret", Roles.Admin, true));
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 }
