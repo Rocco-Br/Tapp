@@ -1,4 +1,4 @@
-import { redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { expiredUrl } from '#lib/server/api.js';
 import type { User } from '#lib/session.js';
@@ -37,7 +37,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.user = me.ok ? ((await me.json()) as User) : null;
 
 	if (!event.locals.user && event.url.pathname !== '/inloggen') {
-		const expired = me.status === 401 && event.cookies.get(sessionCookie) !== undefined;
+		if (me.status !== 401) error(502, 'Tapp is even niet bereikbaar.');
+		const expired = event.cookies.get(sessionCookie) !== undefined;
 		redirect(303, expired ? expiredUrl : '/inloggen');
 	}
 
