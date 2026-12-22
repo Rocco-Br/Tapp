@@ -122,6 +122,48 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
             await response.Content.ReadFromJsonAsync<ProductDto>(), strict: true);
     }
 
+    private static async Task<string> CategoryOf(HttpResponseMessage response) =>
+        (await response.Content.ReadFromJsonAsync<ProductDto>())!.Category;
+
+    [Fact]
+    public async Task Save_reuses_the_spelling_of_an_existing_category()
+    {
+        await AddProduct("Merlot", "Wijnen");
+        var client = await api.LoginAsAdmin();
+
+        var created = await client.PostAsJsonAsync("/api/products", Request("Rosé", " wijnen "));
+        var product = await AddProduct("Malbec", "Rood");
+        var updated = await client.PutAsJsonAsync($"/api/products/{product.Id}", Request("Malbec", "WIJNEN"));
+
+        Assert.Equal("Wijnen", await CategoryOf(created));
+        Assert.Equal("Wijnen", await CategoryOf(updated));
+    }
+
+    [Fact]
+    public async Task Update_can_change_the_case_of_a_category_only_this_product_uses()
+    {
+        var product = await AddProduct("Tosti", "tosti's");
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/products/{product.Id}", Request("Tosti", "Tosti's"));
+
+        Assert.Equal("Tosti's", await CategoryOf(response));
+    }
+
+    [Fact]
+    public async Task Save_keeps_the_chosen_spelling_when_a_category_already_exists_in_two_spellings()
+    {
+        await AddProduct("Espresso", "Koffie");
+        await AddProduct("Latte", "koffie");
+        var client = await api.LoginAsAdmin();
+
+        var upper = await client.PostAsJsonAsync("/api/products", Request("Mokka", "Koffie"));
+        var lower = await client.PostAsJsonAsync("/api/products", Request("Lungo", "koffie"));
+
+        Assert.Equal("Koffie", await CategoryOf(upper));
+        Assert.Equal("koffie", await CategoryOf(lower));
+    }
+
     [Fact]
     public async Task Update_unknown_product_returns_404()
     {

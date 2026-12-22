@@ -47,7 +47,7 @@ public static class ProductEndpoints
                 return TypedResults.ValidationProblem(errors);
             }
 
-            Apply(product, request);
+            Apply(product, request, await CategorySpelling(request, product, db));
             db.Products.Add(product);
             if (await Save(db) is { Count: > 0 } saveErrors)
             {
@@ -68,7 +68,7 @@ public static class ProductEndpoints
                 return TypedResults.ValidationProblem(errors);
             }
 
-            Apply(product, request);
+            Apply(product, request, await CategorySpelling(request, product, db));
             if (await Save(db) is { Count: > 0 } saveErrors)
             {
                 return TypedResults.ValidationProblem(saveErrors);
@@ -97,11 +97,21 @@ public static class ProductEndpoints
     private static List<StockAmount> FromDtos(List<StockAmountDto>? amounts) =>
         [.. (amounts ?? []).Select(a => new StockAmount { StockItemId = a.StockItemId, Amount = a.Amount })];
 
-    private static void Apply(Product product, ProductRequest request)
+    private static async Task<string> CategorySpelling(ProductRequest request, Product product, AppDbContext db)
+    {
+        var category = request.Category.Trim();
+        return await db.Products
+            .Where(p => p.Id != product.Id && p.Category.ToLower() == category.ToLower())
+            .OrderByDescending(p => p.Category == category).ThenBy(p => p.Id)
+            .Select(p => p.Category)
+            .FirstOrDefaultAsync() ?? category;
+    }
+
+    private static void Apply(Product product, ProductRequest request, string category)
     {
         product.Name = request.Name.Trim();
         product.Description = (request.Description ?? "").Trim();
-        product.Category = request.Category.Trim();
+        product.Category = category;
         product.PriceCents = request.PriceCents;
         product.Is18Plus = request.Is18Plus;
         product.IsHidden = request.IsHidden;
