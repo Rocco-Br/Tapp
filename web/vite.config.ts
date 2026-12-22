@@ -1,6 +1,6 @@
 import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
 	plugins: [
@@ -12,5 +12,7 @@ export default defineConfig({
 			},
 			adapter: adapter()
 		})
-	]
+	],
+	// without this Vitest compiles the cart for the server, where runes are not reactive
+	test: { environment: './scripts/vitest-client.js' }
 });
