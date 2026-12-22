@@ -20,17 +20,20 @@
 		self = false,
 		saved = false,
 		passwordSet = false,
+		refused = false,
 		errors
 	}: {
 		user?: User;
-		values?: Omit<User, 'id'>;
+		values?: Omit<User, 'id' | 'hasOrders'>;
 		self?: boolean;
 		saved?: boolean;
 		passwordSet?: boolean;
+		refused?: boolean;
 		errors?: Errors;
 	} = $props();
 
 	const current = $derived(values ?? user);
+	const id = $props.id();
 
 	const roles = ['Guest', 'Employee', 'Admin'].map((value) => ({
 		value,
@@ -134,6 +137,8 @@
 		</form>
 		<div class="delete">
 			<ConfirmDialog
+				disabled={user.hasOrders}
+				aria-describedby={user.hasOrders ? `${id}-has-orders` : undefined}
 				trigger="Gebruiker verwijderen"
 				icon="trash"
 				title="{user.username} verwijderen?"
@@ -142,6 +147,11 @@
 			>
 				{user.username} kan daarna niet meer inloggen. Dit kun je niet ongedaan maken.
 			</ConfirmDialog>
+			{#if user.hasOrders}
+				<p id="{id}-has-orders" class="muted" role={refused ? 'alert' : undefined}>
+					Kan niet: {user.username} heeft al bestellingen geplaatst.
+				</p>
+			{/if}
 		</div>
 	{/if}
 </section>
@@ -187,6 +197,11 @@
 		margin-top: 1.5rem;
 		padding-top: 1.5rem;
 		border-top: 1px solid var(--color-border);
+	}
+
+	.delete p {
+		margin: 0.5rem 0 0;
+		font-size: var(--size-small);
 	}
 
 	.self {

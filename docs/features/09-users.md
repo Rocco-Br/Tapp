@@ -42,7 +42,7 @@ States: loading, search without results, saving, the errors above.
 
 ## Missing in the API
 
-- Whether a user has orders (9a). Without it the frontend only finds out after a failed delete.
+- None.
 
 ## Open points
 

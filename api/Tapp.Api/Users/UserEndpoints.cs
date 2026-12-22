@@ -2,12 +2,13 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
 
 namespace Tapp.Api.Users;
 
-public record UserDto(string Id, string Username, string Role, bool Is18Plus);
+public record UserDto(string Id, string Username, string Role, bool Is18Plus, bool HasOrders);
 
 public record CreateUserRequest(string Username, string Password, string Role, bool Is18Plus);
 
@@ -29,7 +30,8 @@ public static class UserEndpoints
                 db.UserRoles.Where(ur => ur.UserId == u.Id)
                     .Join(db.Roles, ur => ur.RoleId, r => r.Id, (ur, r) => r.Name!)
                     .FirstOrDefault() ?? Roles.Guest,
-                u.Is18Plus))
+                u.Is18Plus,
+                db.Orders.Any(o => o.GuestId == u.Id || o.PlacedById == u.Id)))
             .ToListAsync()));
 
         group.MapPost("/", async Task<Results<Created<UserDto>, ValidationProblem>> (
@@ -48,12 +50,12 @@ public static class UserEndpoints
             }
 
             return result.Succeeded
-                ? TypedResults.Created($"/api/users/{user.Id}", new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus))
+                ? TypedResults.Created($"/api/users/{user.Id}", new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus, false))
                 : Problem(result);
         });
 
         group.MapPut("/{id}", async Task<Results<Ok<UserDto>, NotFound, ForbidHttpResult, ValidationProblem>> (
-            string id, UpdateUserRequest request, ClaimsPrincipal principal, UserManager<AppUser> users) =>
+            string id, UpdateUserRequest request, ClaimsPrincipal principal, UserManager<AppUser> users, AppDbContext db) =>
         {
             if (id == users.GetUserId(principal))
             {
@@ -82,7 +84,8 @@ public static class UserEndpoints
             }
 
             return result.Succeeded
-                ? TypedResults.Ok(new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus))
+                ? TypedResults.Ok(new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus,
+                    await db.Orders.AnyAsync(o => o.GuestId == id || o.PlacedById == id)))
                 : Problem(result);
         });
 
@@ -98,8 +101,18 @@ public static class UserEndpoints
                 return TypedResults.NotFound();
             }
 
-            var result = await users.DeleteAsync(user);
-            return result.Succeeded ? TypedResults.NoContent() : Problem(result);
+            try
+            {
+                var result = await users.DeleteAsync(user);
+                return result.Succeeded ? TypedResults.NoContent() : Problem(result);
+            }
+            catch (DbUpdateException e) when (e.InnerException is PostgresException
+            {
+                SqlState: PostgresErrorCodes.RestrictViolation,
+            })
+            {
+                return Problem(IdentityResult.Failed(new IdentityError { Code = "HasOrders", Description = "User has orders." }));
+            }
         });
 
         group.MapPost("/{id}/password", async Task<Results<NoContent, NotFound, ForbidHttpResult, ValidationProblem>> (
