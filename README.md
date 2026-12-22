@@ -98,6 +98,8 @@ cd api && dotnet format --verify-no-changes && dotnet test
 cd web && npm run lint && npm run check && npm run build && npm run validate:html
 ```
 
+Every push to `main` that passes CI publishes the images to GitHub Container Registry, and the Raspberry Pi picks them up: see [deploy/pi/README.md](deploy/pi/README.md).
+
 `npm run format` fixes the formatting of the web app, `dotnet format` that of the API. `validate:html` starts the built app and checks the server-rendered pages with `html-validate`; add new pages to the list in `web/scripts/validate-html.js`.
 
 ## 📚 Docs

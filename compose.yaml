@@ -19,6 +19,7 @@ services:
 
   api:
     build: api
+    image: ghcr.io/rocco-br/tapp-api:latest
     environment:
       ConnectionStrings__Default: Host=db;Database=tapp;Username=tapp;Password=${POSTGRES_PASSWORD:-tapp}
       Admin__Username: ${ADMIN_USERNAME:-admin}
@@ -29,6 +30,7 @@ services:
 
   web:
     build: web
+    image: ghcr.io/rocco-br/tapp-web:latest
     environment:
       API_URL: http://api:8080
       ORIGIN: ${ORIGIN:-http://localhost:8080}
