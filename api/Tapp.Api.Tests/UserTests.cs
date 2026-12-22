@@ -28,14 +28,28 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
     {
         var zoe = await api.CreateUser("Zoe", Roles.Employee, is18Plus: true);
         var bram = await api.CreateUser("bram", Roles.Guest);
+        await api.CreateUser("\u00c9mile", Roles.Guest);
         var client = await api.LoginAsAdmin();
 
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
 
-        var names = users!.Select(u => u.Username).ToList();
-        Assert.Equal(names.OrderBy(n => n, StringComparer.OrdinalIgnoreCase), names);
+        string[] expected = ["bram", "\u00c9mile", "Zoe"];
+        Assert.Equal(expected, users!.Select(u => u.Username).Where(expected.Contains));
         Assert.Contains(new UserDto(zoe.Id, "Zoe", Roles.Employee, true, false), users);
         Assert.Contains(new UserDto(bram.Id, "bram", Roles.Guest, false, false), users);
+    }
+
+    [Fact]
+    public async Task Guests_are_listed_alphabetically_with_accents()
+    {
+        await api.CreateUser("yara", Roles.Guest);
+        await api.CreateUser("\u00c9va", Roles.Guest);
+        var client = await api.LoginAsAdmin();
+
+        var guests = await client.GetFromJsonAsync<List<GuestDto>>("/api/guests");
+
+        string[] expected = ["\u00c9va", "yara"];
+        Assert.Equal(expected, guests!.Select(g => g.Username).Where(expected.Contains));
     }
 
     [Fact]

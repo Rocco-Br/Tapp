@@ -23,14 +23,14 @@ public static class UserEndpoints
     public static void MapUserEndpoints(this IEndpointRouteBuilder app)
     {
         app.MapGet("/api/guests", async (AppDbContext db) => TypedResults.Ok(await db.Guests()
-            .OrderBy(u => u.NormalizedUserName)
+            .OrderBy(u => EF.Functions.Collate(u.NormalizedUserName!, "nl-x-icu"))
             .Select(u => new GuestDto(u.Id, u.UserName!, u.Is18Plus))
             .ToListAsync())).RequireAuthorization(Policies.Staff);
 
         var group = app.MapGroup("/api/users").RequireAuthorization(Policies.Admin);
 
         group.MapGet("/", async (AppDbContext db) => TypedResults.Ok(await db.Users
-            .OrderBy(u => u.NormalizedUserName)
+            .OrderBy(u => EF.Functions.Collate(u.NormalizedUserName!, "nl-x-icu"))
             .Select(u => new UserDto(
                 u.Id,
                 u.UserName!,
