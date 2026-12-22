@@ -11,11 +11,12 @@
 
 {#key data.selected.id}
 	<UserForm
-		user={data.selected}
+		user={form?.hasOrders ? { ...data.selected, hasOrders: true } : data.selected}
 		values={form?.values}
 		self={data.self}
 		saved={data.saved}
 		passwordSet={form?.passwordSet}
+		refused={form?.hasOrders}
 		errors={form?.errors}
 	/>
 {/key}

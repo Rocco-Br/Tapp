@@ -10,6 +10,18 @@ namespace Tapp.Api.Tests;
 
 public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 {
+    private Task<int> PlaceOrder(AppUser guest, AppUser placedBy) => api.InDb(db =>
+    {
+        db.Orders.Add(new Order
+        {
+            Event = new Event { Name = "Feest", StartedAt = DateTime.UtcNow, EndedAt = DateTime.UtcNow },
+            GuestId = guest.Id,
+            PlacedById = placedBy.Id,
+            CreatedAt = DateTime.UtcNow,
+        });
+        return db.SaveChangesAsync();
+    });
+
     [Fact]
     public async Task List_returns_users_alphabetically_with_role_and_18plus()
     {
@@ -21,8 +33,27 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         var names = users!.Select(u => u.Username).ToList();
         Assert.Equal(names.OrderBy(n => n, StringComparer.OrdinalIgnoreCase), names);
-        Assert.Contains(new UserDto(zoe.Id, "Zoe", Roles.Employee, true), users);
-        Assert.Contains(new UserDto(bram.Id, "bram", Roles.Guest, false), users);
+        Assert.Contains(new UserDto(zoe.Id, "Zoe", Roles.Employee, true, false), users);
+        Assert.Contains(new UserDto(bram.Id, "bram", Roles.Guest, false, false), users);
+    }
+
+    [Fact]
+    public async Task List_shows_whether_user_is_guest_or_placer_of_an_order()
+    {
+        var guest = await api.CreateUser("ordering-guest", Roles.Guest);
+        var waiter = await api.CreateUser("ordering-waiter", Roles.Employee);
+        var idle = await api.CreateUser("idle-guest", Roles.Guest);
+        var other = await api.CreateUser("other-guest", Roles.Guest);
+        await PlaceOrder(guest, guest);
+        await PlaceOrder(other, waiter);
+        var client = await api.LoginAsAdmin();
+
+        var users = (await client.GetFromJsonAsync<List<UserDto>>("/api/users"))!.ToDictionary(u => u.Id, u => u.HasOrders);
+
+        Assert.True(users[guest.Id]);
+        Assert.True(users[waiter.Id]);
+        Assert.True(users[other.Id]);
+        Assert.False(users[idle.Id]);
     }
 
     [Fact]
@@ -53,7 +84,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var created = await response.Content.ReadFromJsonAsync<UserDto>();
-        Assert.Equal(new UserDto(created!.Id, "new-guest", Roles.Guest, true), created);
+        Assert.Equal(new UserDto(created!.Id, "new-guest", Roles.Guest, true, false), created);
         var guest = await api.LoginAs("new-guest", "secret");
         Assert.Equal(new MeResponse("new-guest", Roles.Guest, true), await guest.GetFromJsonAsync<MeResponse>("/api/auth/me"));
     }
@@ -82,7 +113,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
         var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Contains(new UserDto(user.Id, "promote-me", Roles.Employee, true), users!);
+        Assert.Contains(new UserDto(user.Id, "promote-me", Roles.Employee, true, false), users!);
     }
 
     [Fact]
@@ -93,7 +124,7 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("new-name", Roles.Guest, false));
 
-        Assert.Equal(new UserDto(user.Id, "new-name", Roles.Guest, false), await response.Content.ReadFromJsonAsync<UserDto>());
+        Assert.Equal(new UserDto(user.Id, "new-name", Roles.Guest, false, false), await response.Content.ReadFromJsonAsync<UserDto>());
         var guest = await api.LoginAs("new-name", "secret");
         Assert.Equal(new MeResponse("new-name", Roles.Guest, false), await guest.GetFromJsonAsync<MeResponse>("/api/auth/me"));
     }
@@ -110,6 +141,19 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
         var response = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest(username, Roles.Guest, false));
 
         Assert.Contains(code, await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Update_returns_whether_user_has_orders()
+    {
+        var waiter = await api.CreateUser("update-placer", Roles.Employee);
+        var guest = await api.CreateUser("update-guest", Roles.Guest);
+        await PlaceOrder(guest, waiter);
+        var client = await api.LoginAsAdmin();
+
+        var response = await client.PutAsJsonAsync($"/api/users/{waiter.Id}", new UpdateUserRequest("update-placer", Roles.Employee, false));
+
+        Assert.True((await response.Content.ReadFromJsonAsync<UserDto>())!.HasOrders);
     }
 
     [Fact]
@@ -156,6 +200,23 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         Assert.DoesNotContain(users!, u => u.Id == user.Id);
+    }
+
+    [Fact]
+    public async Task Delete_guest_or_placer_of_an_order_returns_error_code_and_keeps_user()
+    {
+        var guest = await api.CreateUser("has-orders", Roles.Guest);
+        var waiter = await api.CreateUser("placed-orders", Roles.Employee);
+        await PlaceOrder(guest, waiter);
+        var client = await api.LoginAsAdmin();
+
+        foreach (var user in new[] { guest, waiter })
+        {
+            var response = await client.DeleteAsync($"/api/users/{user.Id}");
+
+            Assert.Contains("HasOrders", await ApiFactory.ErrorCodes(response));
+            await api.LoginAs(user.UserName!, "secret");
+        }
     }
 
     [Fact]

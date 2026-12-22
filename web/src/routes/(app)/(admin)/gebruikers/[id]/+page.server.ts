@@ -46,6 +46,11 @@ export const actions: Actions = {
 	delete: async (event) => {
 		const response = await api(event, `/api/users/${event.params.id}`, { method: 'DELETE' });
 		if (response.ok || response.status === 404) redirect(303, '/gebruikers');
+		if (response.status === 400) {
+			const problem =
+				(await response.json()) as components['schemas']['HttpValidationProblemDetails'];
+			if (problem.errors?.HasOrders) return fail(400, { hasOrders: true });
+		}
 		return fail(400, { errors: { form: 'Verwijderen lukt nu niet. Probeer het opnieuw.' } });
 	}
 };

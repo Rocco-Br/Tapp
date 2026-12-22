@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { enhance } from '$app/forms';
 	import Button from './Button.svelte';
 	import type { IconName } from './icons';
@@ -11,8 +12,9 @@
 		confirm,
 		action,
 		fields = {},
-		children
-	}: {
+		children,
+		...rest
+	}: HTMLButtonAttributes & {
 		trigger: string;
 		icon?: IconName;
 		title: string;
@@ -27,7 +29,9 @@
 	let submitting = $state(false);
 </script>
 
-<Button type="button" variant="danger" {icon} onclick={() => dialog.showModal()}>{trigger}</Button>
+<Button {...rest} type="button" variant="danger" {icon} onclick={() => dialog.showModal()}>
+	{trigger}
+</Button>
 
 <dialog bind:this={dialog} aria-labelledby="{id}-title">
 	<h2 id="{id}-title">{title}</h2>

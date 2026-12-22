@@ -1308,6 +1308,7 @@ export interface components {
             username: string;
             role: string;
             is18Plus: boolean;
+            hasOrders: boolean;
         };
     };
     responses: never;
