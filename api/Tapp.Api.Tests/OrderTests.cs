@@ -370,4 +370,122 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.NoContent, guest.StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, staff.StatusCode);
     }
+
+    private Task<int> PlaceWithStatus(OrderStatus status, int stockItemId = 0) => api.InDb(async db =>
+    {
+        var running = await RunEvent();
+        var guest = await api.CreateUser($"guest-{Guid.NewGuid():N}"[..20], Roles.Guest);
+        var product = await AddProduct(stock: stockItemId == 0 ? null : [new StockAmount { StockItemId = stockItemId, Amount = 1 }]);
+        var order = new Order
+        {
+            EventId = running.Id,
+            GuestId = guest.Id,
+            PlacedById = guest.Id,
+            Status = status,
+            CreatedAt = DateTime.UtcNow,
+            Lines = [new OrderLine { ProductId = product.Id, ProductName = product.Name, UnitPriceCents = 250, Quantity = 1 }],
+        };
+        db.Orders.Add(order);
+        await db.SaveChangesAsync();
+        return order.Id;
+    });
+
+    private Task<OrderStatus> StatusOf(int id) =>
+        api.InDb(db => db.Orders.Where(o => o.Id == id).Select(o => o.Status).SingleAsync());
+
+    private static Task<HttpResponseMessage> ChangeStatus(HttpClient client, int id, object body) =>
+        client.PatchAsJsonAsync($"/api/orders/{id}/status", body);
+
+    public static TheoryData<OrderStatus, OrderStatus, bool> AllTransitions()
+    {
+        var allowed = new HashSet<(OrderStatus, OrderStatus)>
+        {
+            (OrderStatus.New, OrderStatus.Preparing),
+            (OrderStatus.Preparing, OrderStatus.New),
+            (OrderStatus.Preparing, OrderStatus.Served),
+            (OrderStatus.Served, OrderStatus.Preparing),
+            (OrderStatus.New, OrderStatus.Cancelled),
+            (OrderStatus.Preparing, OrderStatus.Cancelled),
+        };
+        var data = new TheoryData<OrderStatus, OrderStatus, bool>();
+        foreach (var from in Enum.GetValues<OrderStatus>())
+        {
+            foreach (var to in Enum.GetValues<OrderStatus>())
+            {
+                data.Add(from, to, allowed.Contains((from, to)));
+            }
+        }
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(AllTransitions))]
+    public async Task Change_status_allows_only_valid_transitions(OrderStatus from, OrderStatus to, bool allowed)
+    {
+        var id = await PlaceWithStatus(from);
+        var admin = await api.LoginAsAdmin();
+
+        var response = await ChangeStatus(admin, id, new { status = to.ToString() });
+
+        Assert.Equal(allowed ? HttpStatusCode.NoContent : HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Equal(allowed ? to : from, await StatusOf(id));
+    }
+
+    [Fact]
+    public async Task Change_status_works_for_an_employee_and_is_forbidden_for_a_guest()
+    {
+        var id = await PlaceWithStatus(OrderStatus.New);
+        await api.CreateUser("status-employee", Roles.Employee);
+        var employee = await api.LoginAs("status-employee", "secret");
+
+        var guest = await ChangeStatus(await Guest(), id, new { status = "Preparing" });
+        var anonymous = await ChangeStatus(api.CreateClient(), id, new { status = "Preparing" });
+        Assert.Equal(OrderStatus.New, await StatusOf(id));
+        var staff = await ChangeStatus(employee, id, new { status = "Preparing" });
+
+        Assert.Equal(HttpStatusCode.Forbidden, guest.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, staff.StatusCode);
+        Assert.Equal(OrderStatus.Preparing, await StatusOf(id));
+    }
+
+    [Fact]
+    public async Task Change_status_returns_404_for_an_unknown_order_or_one_of_an_ended_event()
+    {
+        var id = await PlaceWithStatus(OrderStatus.New);
+        var admin = await api.LoginAsAdmin();
+        await EndEvent();
+
+        var ended = await ChangeStatus(admin, id, new { status = "Preparing" });
+        var unknown = await ChangeStatus(admin, 999_999, new { status = "Preparing" });
+
+        Assert.Equal(HttpStatusCode.NotFound, ended.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, unknown.StatusCode);
+        Assert.Equal(OrderStatus.New, await StatusOf(id));
+    }
+
+    [Fact]
+    public async Task Change_status_without_status_returns_error_code()
+    {
+        var id = await PlaceWithStatus(OrderStatus.New);
+        var admin = await api.LoginAsAdmin();
+
+        var response = await ChangeStatus(admin, id, new { });
+
+        Assert.Equal(["Status"], await ApiFactory.ErrorCodes(response));
+        Assert.Equal(OrderStatus.New, await StatusOf(id));
+    }
+
+    [Fact]
+    public async Task Cancel_does_not_return_stock()
+    {
+        var stock = await AddStock(5);
+        var id = await PlaceWithStatus(OrderStatus.Preparing, stock.Id);
+        var admin = await api.LoginAsAdmin();
+
+        var response = await ChangeStatus(admin, id, new { status = "Cancelled" });
+
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        Assert.Equal(5, await api.InDb(db => db.StockItems.Where(i => i.Id == stock.Id).Select(i => i.Quantity).SingleAsync()));
+    }
 }
