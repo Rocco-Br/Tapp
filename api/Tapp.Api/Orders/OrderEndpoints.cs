@@ -19,10 +19,22 @@ public record OrderDto(
     int Id, DateTime CreatedAt, OrderStatus Status, string GuestName, string PlacedByName,
     List<OrderLineDto> Lines, int TotalCents);
 
+public record ChangeStatusRequest(OrderStatus? Status);
+
 public static class OrderEndpoints
 {
     public const int MaxItems = 10;
     private const string RateLimit = "orders";
+
+    private static readonly HashSet<(OrderStatus From, OrderStatus To)> Transitions =
+    [
+        (OrderStatus.New, OrderStatus.Preparing),
+        (OrderStatus.Preparing, OrderStatus.New),
+        (OrderStatus.Preparing, OrderStatus.Served),
+        (OrderStatus.Served, OrderStatus.Preparing),
+        (OrderStatus.New, OrderStatus.Cancelled),
+        (OrderStatus.Preparing, OrderStatus.Cancelled),
+    ];
 
     public static IServiceCollection AddOrderRateLimit(this IServiceCollection services) =>
         services.AddRateLimiter(options =>
@@ -149,6 +161,29 @@ public static class OrderEndpoints
             return TypedResults.Created($"/api/orders/{order.Id}",
                 new PlacedOrderDto(order.Id, order.Lines.Sum(l => l.UnitPriceCents * l.Quantity)));
         }).RequireAuthorization(Policies.Guest).RequireRateLimiting(RateLimit);
+
+        app.MapPatch("/api/orders/{id:int}/status", async Task<Results<NoContent, NotFound, Conflict, ValidationProblem>> (
+            int id, ChangeStatusRequest request, AppDbContext db) =>
+        {
+            if (request.Status is not { } to)
+            {
+                return Invalid("Status", "Choose a status.");
+            }
+
+            var running = db.Orders.Where(o => o.Id == id && o.Event.EndedAt == null);
+            if (await running.Select(o => (OrderStatus?)o.Status).SingleOrDefaultAsync() is not { } from)
+            {
+                return TypedResults.NotFound();
+            }
+            if (!Transitions.Contains((from, to)))
+            {
+                return TypedResults.Conflict();
+            }
+
+            var changed = await running.Where(o => o.Status == from)
+                .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, to));
+            return changed == 1 ? TypedResults.NoContent() : TypedResults.Conflict();
+        }).RequireAuthorization(Policies.Staff);
     }
 
     private static ValidationProblem Invalid(string code, string message) =>
