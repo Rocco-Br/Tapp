@@ -15,7 +15,9 @@ public record PlacedOrderDto(int Id, int TotalCents);
 
 public record OrderLineDto(string ProductName, string OptionsText, int Quantity);
 
-public record OrderDto(int Id, DateTime CreatedAt, OrderStatus Status, List<OrderLineDto> Lines, int TotalCents);
+public record OrderDto(
+    int Id, DateTime CreatedAt, OrderStatus Status, string GuestName, string PlacedByName,
+    List<OrderLineDto> Lines, int TotalCents);
 
 public static class OrderEndpoints
 {
@@ -46,15 +48,19 @@ public static class OrderEndpoints
                 return TypedResults.NoContent();
             }
 
-            var guestId = principal.FindFirstValue(ClaimTypes.NameIdentifier)!;
-            return TypedResults.Ok(await db.Orders
-                .Where(o => o.EventId == eventId && o.GuestId == guestId)
+            var orders = db.Orders.Where(o => o.EventId == eventId);
+            if (principal.IsInRole(Roles.Guest))
+            {
+                var guestId = principal.FindFirstValue(ClaimTypes.NameIdentifier)!;
+                orders = orders.Where(o => o.GuestId == guestId);
+            }
+            return TypedResults.Ok(await orders
                 .OrderByDescending(o => o.CreatedAt).ThenByDescending(o => o.Id)
-                .Select(o => new OrderDto(o.Id, o.CreatedAt, o.Status,
+                .Select(o => new OrderDto(o.Id, o.CreatedAt, o.Status, o.Guest.UserName!, o.PlacedBy.UserName!,
                     o.Lines.OrderBy(l => l.Id).Select(l => new OrderLineDto(l.ProductName, l.OptionsText, l.Quantity)).ToList(),
                     o.Lines.Sum(l => l.UnitPriceCents * l.Quantity)))
                 .ToListAsync());
-        }).RequireAuthorization(Policies.Guest);
+        }).RequireAuthorization(policy => policy.RequireRole(Roles.All));
 
         app.MapPost("/api/orders", async Task<Results<Created<PlacedOrderDto>, Conflict, ValidationProblem, ForbidHttpResult>> (
             PlaceOrderRequest request, ClaimsPrincipal principal, AppDbContext db) =>
