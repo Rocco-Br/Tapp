@@ -1,11 +1,11 @@
-import { error } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
 import { loadMenu, placeOrder } from '#lib/server/orders.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
 	const { guests } = await event.parent();
 	const guest = guests.find((guest) => guest.id === event.params.id);
-	if (!guest) error(404, 'Deze gast bestaat niet.');
+	if (!guest) redirect(303, '/bestellen?gast=verwijderd');
 	return { guest, menu: await loadMenu(event) };
 };
 

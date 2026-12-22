@@ -19,9 +19,9 @@
 	>
 		<div class="bar">
 			<Icon name="user" size={20} />
-			<p>
+			<h1>
 				Je bestelt namens {data.guest.username} ({data.guest.is18Plus ? '18+' : 'onder 18'})
-			</p>
+			</h1>
 			<a href="/bestellen">Andere gast</a>
 		</div>
 	</OrderMenu>
@@ -44,11 +44,14 @@
 		flex: none;
 	}
 
-	p {
+	h1 {
 		flex: 1;
 		min-width: 0;
 		margin: 0;
 		padding: 0.5rem 0;
+		font-size: inherit;
+		font-weight: inherit;
+		line-height: inherit;
 		overflow-wrap: anywhere;
 	}
 

@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { Cart } from '#lib/cart.svelte.js';
+	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -60,9 +61,14 @@
 	<div class="behalf" class:chosen>
 		<section class="guests" aria-labelledby="guests-title">
 			<header>
-				<h1 id="guests-title">Bestellen namens</h1>
+				<svelte:element this={chosen ? 'div' : 'h1'} id="guests-title" class="title">
+					Bestellen namens
+				</svelte:element>
 				<p class="muted">Kies eerst de gast, daarna zie je het menu.</p>
 			</header>
+			{#if page.url.searchParams.get('gast') === 'verwijderd'}
+				<Alert>Deze gast bestaat niet meer.</Alert>
+			{/if}
 			{#if data.guests.length}
 				<form role="search">
 					<SearchField label="Zoek gast" name="q" bind:value={query} />
@@ -126,8 +132,11 @@
 </Sheet>
 
 <style>
-	h1 {
+	.title {
 		margin-bottom: 0.25rem;
+		font-size: var(--size-h1);
+		font-weight: 700;
+		line-height: 1.2;
 	}
 
 	header p {

@@ -5,16 +5,19 @@
 	import Badge from './Badge.svelte';
 	import Button from './Button.svelte';
 	import Icon from './Icon.svelte';
+	import type { IconName } from './icons.js';
 	import Sheet from './Sheet.svelte';
 	import Stepper from './Stepper.svelte';
 
 	let {
 		product,
+		icon,
 		room,
 		onadd,
 		onclose
 	}: {
 		product: MenuProduct;
+		icon: IconName;
 		room: number;
 		onadd: (optionIds: number[], quantity: number) => void;
 		onclose: () => void;
@@ -40,7 +43,7 @@
 
 <Sheet label={product.name} bind:open>
 	<div class="picture">
-		<Icon name="glass" size={56} />
+		<Icon name={icon} size={56} />
 		<button type="button" class="close" aria-label="Sluiten" onclick={() => (open = false)}>
 			<Icon name="x" />
 		</button>
@@ -65,6 +68,7 @@
 							/>
 							<Icon name="tick" size={16} />
 							{option.name}
+							{#if option.isSoldOut}<Badge tone="warn">Op</Badge>{/if}
 						</label>
 					{/each}
 				</div>
@@ -74,9 +78,10 @@
 			<Stepper
 				label={product.name}
 				value={quantity}
+				min={quantity <= 1}
 				max={quantity >= room}
-				onminus={() => (quantity = Math.max(1, quantity - 1))}
-				onplus={() => (quantity = Math.min(room, quantity + 1))}
+				onminus={() => quantity--}
+				onplus={() => quantity++}
 			/>
 			<Button>Toevoegen · {euro(product.priceCents * quantity)}</Button>
 		</div>
