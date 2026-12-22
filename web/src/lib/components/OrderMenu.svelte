@@ -10,7 +10,7 @@
 	import OptionsDialog from './OptionsDialog.svelte';
 	import Sheet from './Sheet.svelte';
 	import Stepper from './Stepper.svelte';
-	import type { MenuCategory, MenuProduct } from '#lib/menu.js';
+	import { categoryIcon, type MenuCategory, type MenuProduct } from '#lib/menu.js';
 	import { euro } from '#lib/products.js';
 
 	let {
@@ -121,8 +121,10 @@
 
 {#if chosen}
 	{@const product = chosen}
+	{@const category = menu.find(({ products }) => products.some(({ id }) => id === product.id))}
 	<OptionsDialog
 		{product}
+		icon={categoryIcon(category?.name ?? '')}
 		room={cart.room}
 		onadd={(optionIds: number[], quantity: number) => cart.add(product, optionIds, quantity)}
 		onclose={() => (chosen = undefined)}
