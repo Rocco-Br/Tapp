@@ -13,6 +13,7 @@
 		confirm,
 		action,
 		fields = {},
+		onopen,
 		children,
 		...rest
 	}: HTMLButtonAttributes & {
@@ -22,15 +23,21 @@
 		confirm: string;
 		action: string;
 		fields?: Record<string, string | number>;
+		onopen?: () => void;
 		children: Snippet;
 	} = $props();
 
 	const id = $props.id();
 	let dialog: HTMLDialogElement;
 	let submitting = $state(false);
+
+	function open() {
+		dialog.showModal();
+		onopen?.();
+	}
 </script>
 
-<Button {...rest} type="button" variant="danger" {icon} onclick={() => dialog.showModal()}>
+<Button {...rest} type="button" variant="danger" {icon} onclick={open}>
 	{trigger}
 </Button>
 
@@ -43,8 +50,8 @@
 		use:enhance={() => {
 			submitting = true;
 			return async ({ result, update }) => {
-				dialog.close();
-				await update();
+				dialog?.close();
+				await update({ navigate: false });
 				if (result.type === 'failure') await invalidateAll();
 				submitting = false;
 			};
@@ -53,7 +60,7 @@
 		{#each Object.entries(fields) as [name, value] (name)}
 			<input type="hidden" {name} {value} />
 		{/each}
-		<Button type="button" variant="secondary" onclick={() => dialog.close()}>Annuleren</Button>
+		<Button type="button" variant="secondary" onclick={() => dialog.close()}>Terug</Button>
 		<Button variant="danger" loading={submitting}>{confirm}</Button>
 	</form>
 </dialog>

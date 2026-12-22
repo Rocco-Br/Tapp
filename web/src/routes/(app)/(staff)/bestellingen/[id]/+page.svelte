@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
+	import { afterNavigate, invalidateAll } from '$app/navigation';
 	import Alert from '#lib/components/Alert.svelte';
 	import Button from '#lib/components/Button.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
@@ -28,7 +28,17 @@
 	};
 	const step = $derived(steps[order.status]);
 	let submitting = $state<string>();
+
+	let title: HTMLElement;
+	let close: HTMLElement;
+	afterNavigate(() => title.focus());
+
+	function closeOnEscape(event: KeyboardEvent) {
+		if (event.key === 'Escape' && !document.querySelector('dialog[open]')) close.click();
+	}
 </script>
+
+<svelte:window onkeydown={closeOnEscape} />
 
 <svelte:head>
 	<title>Bestelling #{order.id} · Tapp</title>
@@ -38,9 +48,9 @@
 
 <article class="detail">
 	<header>
-		<h2><span class="sr-only">Bestelling </span>#{order.id}</h2>
+		<h2 bind:this={title} tabindex="-1"><span class="sr-only">Bestelling </span>#{order.id}</h2>
 		<StatusLabel status={order.status} />
-		<a class="close" href={back} aria-label="Sluiten"><Icon name="x" /></a>
+		<a class="close" bind:this={close} href={back} aria-label="Sluiten"><Icon name="x" /></a>
 	</header>
 	<p class="meta" class:late={isOpen(order) && minutes >= 10}>
 		{order.guestName} ·
@@ -80,7 +90,7 @@
 					use:enhance={({ submitter }) => {
 						submitting = submitter?.getAttribute('value') ?? undefined;
 						return async ({ result, update }) => {
-							await update();
+							await update({ navigate: false });
 							if (result.type === 'failure') await invalidateAll();
 							submitting = undefined;
 						};
@@ -115,7 +125,7 @@
 					{action}
 					fields={{ status: 'Cancelled' }}
 				>
-					Dit kan niet ongedaan worden. De voorraad gaat niet terug.
+					Dit kun je niet ongedaan maken. De voorraad gaat niet terug.
 				</ConfirmDialog>
 				<p class="hint muted">Annuleren vraagt eerst om bevestiging.</p>
 			{/if}

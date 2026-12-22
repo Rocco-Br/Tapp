@@ -42,7 +42,7 @@
 				{/each}
 			</ul>
 		{:else}
-			<p class="empty muted">Nog geen events.</p>
+			<p class="empty muted">Nog geen eerdere events.</p>
 		{/if}
 	</div>
 </section>

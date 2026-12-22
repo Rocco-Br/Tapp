@@ -15,7 +15,7 @@
 
 	const placed = $derived(page.url.searchParams.get('geplaatst'));
 	const isActive = (order: Order) => order.status === 'New' || order.status === 'Preparing';
-	const poll = pollOrders(() => data.orders);
+	const poll = pollOrders(() => data);
 	const orders = $derived(poll.orders);
 	const active = $derived(orders?.filter(isActive) ?? []);
 	const finished = $derived(orders?.filter((order) => !isActive(order)) ?? []);
@@ -40,7 +40,7 @@
 {/if}
 
 {#if orders === null}
-	<NoEvent link={null} />
+	<NoEvent />
 {:else}
 	<h1>Mijn bestellingen</h1>
 	{#if data.event}<p class="muted event">{data.event.name}</p>{/if}
@@ -258,6 +258,10 @@
 	}
 
 	@media (min-width: 64rem) {
+		.empty :global(.button) {
+			width: auto;
+		}
+
 		.active {
 			grid-template-columns: 1fr 1fr;
 			gap: 2rem;

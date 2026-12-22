@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { invalidateAll } from '$app/navigation';
 	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
@@ -8,7 +9,9 @@
 
 	let { data, form }: PageProps = $props();
 
-	const time = new Intl.DateTimeFormat('nl-NL', {
+	const started = new Intl.DateTimeFormat('nl-NL', {
+		day: 'numeric',
+		month: 'short',
 		hour: '2-digit',
 		minute: '2-digit',
 		timeZone: 'Europe/Amsterdam'
@@ -38,8 +41,8 @@
 				<Badge tone="new">Loopt</Badge>
 				<h2 id="running-event">{data.event.name}</h2>
 				<p class="muted">
-					Gestart om <time datetime={data.event.startedAt}>
-						{time.format(new Date(data.event.startedAt))}
+					Gestart op <time datetime={data.event.startedAt}>
+						{started.format(new Date(data.event.startedAt))}
 					</time>
 					{#if data.counts}
 						· {data.counts.total}
@@ -52,10 +55,13 @@
 					confirm="Event stoppen"
 					action="?/stop"
 					fields={{ id: data.event.id }}
+					onopen={() => void invalidateAll()}
 				>
 					{#if data.counts?.open}
-						Er staan nog {data.counts.open} open
-						{data.counts.open === 1 ? 'bestelling' : 'bestellingen'}.
+						{data.counts.open === 1
+							? 'Er staat nog 1 open bestelling.'
+							: `Er staan nog ${data.counts.open} open bestellingen.`}
+						Na het stoppen zien gasten en personeel die niet meer.
 					{/if}
 					Gasten kunnen daarna niet meer bestellen.
 				</ConfirmDialog>

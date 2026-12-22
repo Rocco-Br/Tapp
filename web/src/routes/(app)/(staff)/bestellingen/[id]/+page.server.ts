@@ -1,12 +1,11 @@
-import { error, fail, redirect } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import { api, field, jsonBody } from '#lib/server/api.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
 	const { orders } = await event.parent();
-	if (!orders) redirect(303, '/bestellingen');
-	const order = orders.find((order) => String(order.id) === event.params.id);
-	if (!order) error(404, 'Deze bestelling staat niet op het bord.');
+	const order = orders?.find((order) => String(order.id) === event.params.id);
+	if (!order) redirect(303, '/bestellingen');
 	return { order };
 };
 

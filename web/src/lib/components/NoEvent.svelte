@@ -5,7 +5,7 @@
 
 	let {
 		text = 'Zodra de bar opengaat, kun je hier bestellen.',
-		link = { href: '/mijn-bestellingen', label: 'Mijn bestellingen' }
+		link = null
 	}: { text?: string; link?: { href: string; label: string } | null } = $props();
 
 	$effect(() => {

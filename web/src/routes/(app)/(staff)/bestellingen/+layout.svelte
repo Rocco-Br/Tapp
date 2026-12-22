@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import Alert from '#lib/components/Alert.svelte';
 	import Button from '#lib/components/Button.svelte';
@@ -8,6 +9,7 @@
 	import StatusLabel from '#lib/components/StatusLabel.svelte';
 	import {
 		isOpen,
+		itemsText,
 		minutesWaiting,
 		statusLabels,
 		waitingText,
@@ -22,7 +24,7 @@
 
 	let fresh = $state(new Set<number>());
 	const poll = pollOrders(
-		() => data.orders,
+		() => data,
 		(next, previous) => {
 			const known = new Set(previous?.map((order) => order.id));
 			fresh = new Set(next?.filter((order) => !known.has(order.id)).map((order) => order.id));
@@ -56,6 +58,11 @@
 		}
 	});
 	const detail = $derived(page.params.id !== undefined);
+
+	afterNavigate(({ from, to }) => {
+		if (from?.route.id === '/(app)/(staff)/bestellingen/[id]' && !to?.params?.id)
+			document.getElementById(`bestelling-${from.params?.id}`)?.focus();
+	});
 
 	const oldestFirst = (status: OrderStatus) =>
 		(orders ?? []).filter((order) => order.status === status).sort((a, b) => a.id - b.id);
@@ -166,6 +173,7 @@
 							{#each visible as order (order.id)}
 								<li>
 									<a
+										id="bestelling-{order.id}"
 										class="card order"
 										href="/bestellingen/{order.id}{search}"
 										aria-current={String(order.id) === page.params.id
@@ -180,6 +188,7 @@
 													<StatusLabel status="Cancelled" />
 												{/if}
 											</span>
+											<span class="items">{itemsText(order)}</span>
 											<span class="since" class:late={late(order)}>
 												<Icon name="clock" size={15} />
 												<time datetime={order.createdAt}>
@@ -209,7 +218,9 @@
 				</section>
 			{/each}
 		</div>
-		<p class="hint muted">Tik op een bestelling voor details en status.</p>
+		{#if columns.find((column) => column.key === tab)?.orders.length}
+			<p class="hint muted">Tik op een bestelling voor details en status.</p>
+		{/if}
 	</div>
 	{#if detail}
 		<a class="scrim" href="/bestellingen{search}" tabindex="-1" aria-hidden="true"></a>
@@ -260,6 +271,7 @@
 		margin: 1.5rem 0 1rem;
 		border-bottom: 1px solid var(--color-border);
 		overflow-x: auto;
+		scrollbar-width: none;
 	}
 
 	.tabs a {
@@ -351,6 +363,15 @@
 		gap: 0.125rem 0.5rem;
 	}
 
+	.items {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		font-size: var(--size-small);
+	}
+
 	.since {
 		display: flex;
 		align-items: center;
@@ -400,8 +421,17 @@
 	}
 
 	@media (max-width: 63.999rem) {
-		.detail {
+		.detail > :not(header),
+		.detail .summary {
 			display: none;
+		}
+
+		.detail h1 {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
 		}
 	}
 
