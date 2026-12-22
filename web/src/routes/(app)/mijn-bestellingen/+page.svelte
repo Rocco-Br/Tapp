@@ -40,7 +40,7 @@
 {/if}
 
 {#if orders === null}
-	<NoEvent link={null} />
+	<NoEvent />
 {:else}
 	<h1>Mijn bestellingen</h1>
 	{#if data.event}<p class="muted event">{data.event.name}</p>{/if}

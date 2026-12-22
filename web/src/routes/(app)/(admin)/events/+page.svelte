@@ -54,8 +54,10 @@
 					fields={{ id: data.event.id }}
 				>
 					{#if data.counts?.open}
-						Er staan nog {data.counts.open} open
-						{data.counts.open === 1 ? 'bestelling' : 'bestellingen'}.
+						{data.counts.open === 1
+							? 'Er staat nog 1 open bestelling.'
+							: `Er staan nog ${data.counts.open} open bestellingen.`}
+						Na het stoppen zien gasten en personeel die niet meer.
 					{/if}
 					Gasten kunnen daarna niet meer bestellen.
 				</ConfirmDialog>
