@@ -78,9 +78,13 @@
 		</Button>
 		{#if offline && cartUnchanged}
 			<p class="offline" role="alert">
-				Geen verbinding. De bestelling is misschien al binnen. Opnieuw proberen kan veilig,
-				je bestelt nooit dubbel.
+				Geen verbinding. De bestelling is misschien al binnen. Opnieuw proberen is veilig.
 				<button>Opnieuw</button>
+			</p>
+		{:else if offline}
+			<p class="offline" role="alert">
+				Geen verbinding. De vorige bestelling is misschien al binnen. Kijk eerst bij de
+				bestellingen.
 			</p>
 		{:else}
 			<p class="muted note">
