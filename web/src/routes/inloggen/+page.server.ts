@@ -1,4 +1,4 @@
-import { error, fail, redirect } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import type { components } from '#lib/api/schema.js';
 import { homeFor, type User } from '#lib/session.js';
 import type { Actions, PageServerLoad } from './$types';
@@ -16,10 +16,17 @@ export const actions: Actions = {
 			return typeof value === 'string' ? value : '';
 		};
 		const username = text('username');
-		const body: components['schemas']['LoginRequest'] = {
-			username,
-			password: text('password')
-		};
+		const password = text('password');
+		if (!username || !password) {
+			return fail(400, {
+				username,
+				errors: {
+					username: username ? undefined : 'Vul je gebruikersnaam in.',
+					password: password ? undefined : 'Vul je wachtwoord in.'
+				}
+			});
+		}
+		const body: components['schemas']['LoginRequest'] = { username, password };
 		const response = await fetch('/api/auth/login', {
 			method: 'POST',
 			headers: { 'content-type': 'application/json' },
@@ -30,17 +37,19 @@ export const actions: Actions = {
 		if (response.status === 423) {
 			return fail(423, {
 				username,
-				message: 'Te veel pogingen. Probeer het over een paar minuten opnieuw.',
-				wrongPassword: false
+				message: 'Te veel pogingen. Probeer het over een paar minuten opnieuw.'
 			});
 		}
 		if (response.status === 400 || response.status === 401) {
 			return fail(401, {
 				username,
 				message: 'Gebruikersnaam of wachtwoord klopt niet. Probeer het opnieuw.',
-				wrongPassword: true
+				errors: { password: 'Controleer je wachtwoord' }
 			});
 		}
-		error(502, 'Inloggen lukt nu niet. Probeer het zo opnieuw.');
+		return fail(502, {
+			username,
+			message: 'Inloggen lukt nu niet. Probeer het zo opnieuw.'
+		});
 	}
 };
