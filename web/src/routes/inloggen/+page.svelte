@@ -22,6 +22,7 @@
 
 	<form
 		method="POST"
+		novalidate
 		use:enhance={() => {
 			submitting = true;
 			return async ({ update }) => {
@@ -39,8 +40,11 @@
 			label="Gebruikersnaam"
 			name="username"
 			autocomplete="username"
+			autocapitalize="none"
+			autocorrect="off"
 			required
 			value={form?.username ?? ''}
+			error={form?.errors?.username}
 		/>
 		<TextField
 			label="Wachtwoord"
@@ -48,7 +52,7 @@
 			type="password"
 			autocomplete="current-password"
 			required
-			error={form?.wrongPassword ? 'Controleer je wachtwoord' : undefined}
+			error={form?.errors?.password}
 		/>
 		<Button loading={submitting}>{submitting ? 'Bezig met inloggen…' : 'Inloggen'}</Button>
 	</form>
