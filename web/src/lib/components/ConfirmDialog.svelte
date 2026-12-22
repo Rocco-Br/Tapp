@@ -50,8 +50,8 @@
 		use:enhance={() => {
 			submitting = true;
 			return async ({ result, update }) => {
-				dialog.close();
-				await update();
+				dialog?.close();
+				await update({ navigate: false });
 				if (result.type === 'failure') await invalidateAll();
 				submitting = false;
 			};

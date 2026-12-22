@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import Alert from '#lib/components/Alert.svelte';
 	import Button from '#lib/components/Button.svelte';
@@ -56,6 +57,11 @@
 		}
 	});
 	const detail = $derived(page.params.id !== undefined);
+
+	afterNavigate(({ from, to }) => {
+		if (from?.route.id === '/(app)/(staff)/bestellingen/[id]' && !to?.params?.id)
+			document.getElementById(`bestelling-${from.params?.id}`)?.focus();
+	});
 
 	const oldestFirst = (status: OrderStatus) =>
 		(orders ?? []).filter((order) => order.status === status).sort((a, b) => a.id - b.id);
@@ -166,6 +172,7 @@
 							{#each visible as order (order.id)}
 								<li>
 									<a
+										id="bestelling-{order.id}"
 										class="card order"
 										href="/bestellingen/{order.id}{search}"
 										aria-current={String(order.id) === page.params.id
