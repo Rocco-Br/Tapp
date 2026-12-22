@@ -5,6 +5,7 @@ import { api, field, jsonBody, problemErrors } from './api.js';
 const messages: Record<string, ['name' | 'unit' | 'lowAt', string]> = {
 	NameRequired: ['name', 'Vul een naam in.'],
 	NameTooLong: ['name', 'Gebruik maximaal 100 tekens.'],
+	NameTaken: ['name', 'Deze naam is al in gebruik.'],
 	UnitRequired: ['unit', 'Vul een eenheid in.'],
 	UnitTooLong: ['unit', 'Gebruik maximaal 50 tekens.'],
 	LowAtNegative: ['lowAt', 'Vul een getal van 0 of meer in.']
@@ -35,7 +36,7 @@ export async function saveItem(event: RequestEvent, method: 'POST' | 'PUT', path
 const correctionMessages: Record<string, ['delta' | 'reason', string]> = {
 	DeltaZero: ['delta', 'Vul een aantal in, zoals +24 of −2.'],
 	DeltaTooLarge: ['delta', 'Vul maximaal 1.000.000 in.'],
-	BelowZero: ['delta', 'De voorraad kan niet onder 0'],
+	BelowZero: ['delta', 'De voorraad kan niet onder 0.'],
 	ReasonRequired: ['reason', 'Kies of typ een reden.'],
 	ReasonTooLong: ['reason', 'Gebruik maximaal 200 tekens.']
 };
