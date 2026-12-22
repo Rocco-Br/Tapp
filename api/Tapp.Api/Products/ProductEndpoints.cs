@@ -178,9 +178,13 @@ public static class ProductEndpoints
         {
             errors["CategoryTooLong"] = ["Category is at most 50 characters."];
         }
-        if (request.PriceCents is < 0 or > MaxPriceCents)
+        if (request.PriceCents < 0)
         {
-            errors["PriceInvalid"] = [$"Price is between 0 and {MaxPriceCents} cents."];
+            errors["PriceInvalid"] = ["Price cannot be negative."];
+        }
+        else if (request.PriceCents > MaxPriceCents)
+        {
+            errors["PriceTooHigh"] = [$"Price is at most {MaxPriceCents} cents."];
         }
         await ValidateStockUsage([request.StockAmounts], "", db, errors);
         await ValidateOptionGroups(request.OptionGroups ?? [], product, db, errors);

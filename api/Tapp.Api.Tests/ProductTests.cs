@@ -77,7 +77,7 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
     [InlineData(" ", "Fris", 250, "NameRequired")]
     [InlineData("Cola", "", 250, "CategoryRequired")]
     [InlineData("Cola", "Fris", -1, "PriceInvalid")]
-    [InlineData("Cola", "Fris", 100_001, "PriceInvalid")]
+    [InlineData("Cola", "Fris", 100_001, "PriceTooHigh")]
     public async Task Create_returns_error_code(string name, string category, int priceCents, string code)
     {
         var client = await api.LoginAsAdmin();
