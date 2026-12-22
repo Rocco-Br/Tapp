@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import Alert from '#lib/components/Alert.svelte';
+	import Button from '#lib/components/Button.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import NoEvent from '#lib/components/NoEvent.svelte';
 	import StatusLabel from '#lib/components/StatusLabel.svelte';
@@ -95,15 +96,24 @@
 	/>
 {:else}
 	<div class="orders" class:detail>
-		<h1>Bestellingen</h1>
-		<p class="muted summary">
-			{data.event?.name} ·
-			<span class="count">
-				{orders.length}
-				{orders.length === 1 ? 'bestelling' : 'bestellingen'} ·
-			</span>
-			ververst automatisch
-		</p>
+		<header>
+			<div>
+				<h1>Bestellingen</h1>
+				<p class="muted summary">
+					{data.event?.name} ·
+					<span class="count">
+						{orders.length}
+						{orders.length === 1 ? 'bestelling' : 'bestellingen'} ·
+					</span>
+					ververst automatisch
+				</p>
+			</div>
+			<div class="behalf">
+				<Button href="/bestellen" variant="secondary" icon="plus">
+					Bestellen namens gast
+				</Button>
+			</div>
+		</header>
 
 		{#if poll.failed}
 			<div class="refresh">
@@ -204,6 +214,17 @@
 {/if}
 
 <style>
+	header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.behalf {
+		display: none;
+	}
+
 	h1 {
 		margin-bottom: 0.25rem;
 	}
@@ -392,6 +413,10 @@
 			padding: 1.5rem 2rem 2rem;
 			overflow-y: auto;
 			background: var(--color-surface);
+		}
+
+		.behalf {
+			display: block;
 		}
 
 		.count {
