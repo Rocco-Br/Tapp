@@ -9,7 +9,7 @@ namespace Tapp.Api.Orders;
 
 public record PlaceOrderLine(int ProductId, List<int>? OptionIds, int Quantity);
 
-public record PlaceOrderRequest(List<PlaceOrderLine> Lines);
+public record PlaceOrderRequest(List<PlaceOrderLine> Lines, string? GuestId = null);
 
 public record PlacedOrderDto(int Id, int TotalCents);
 
@@ -77,6 +77,17 @@ public static class OrderEndpoints
         app.MapPost("/api/orders", async Task<Results<Created<PlacedOrderDto>, Conflict, ValidationProblem, ForbidHttpResult>> (
             PlaceOrderRequest request, ClaimsPrincipal principal, AppDbContext db) =>
         {
+            var userId = principal.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            var guestId = principal.IsInRole(Roles.Guest) ? request.GuestId ?? userId : request.GuestId;
+            if (principal.IsInRole(Roles.Guest) && guestId != userId)
+            {
+                return TypedResults.Forbid();
+            }
+            if (await db.Guests().SingleOrDefaultAsync(u => u.Id == guestId) is not { } guest)
+            {
+                return Invalid("GuestId", "Choose a guest.");
+            }
+
             if (await db.Events.Running().Select(e => (int?)e.Id).SingleOrDefaultAsync() is not { } eventId)
             {
                 return TypedResults.Conflict();
@@ -100,9 +111,7 @@ public static class OrderEndpoints
                 return Invalid("ProductUnavailable", "A product is not available.");
             }
 
-            var guestId = principal.FindFirstValue(ClaimTypes.NameIdentifier)!;
-            if (products.Values.Any(p => p.Is18Plus)
-                && !await db.Users.AnyAsync(u => u.Id == guestId && u.Is18Plus))
+            if (products.Values.Any(p => p.Is18Plus) && !guest.Is18Plus)
             {
                 return TypedResults.Forbid();
             }
@@ -110,8 +119,8 @@ public static class OrderEndpoints
             var order = new Order
             {
                 EventId = eventId,
-                GuestId = guestId,
-                PlacedById = guestId,
+                GuestId = guest.Id,
+                PlacedById = userId,
                 Status = OrderStatus.New,
                 CreatedAt = DateTime.UtcNow,
             };
@@ -160,7 +169,7 @@ public static class OrderEndpoints
 
             return TypedResults.Created($"/api/orders/{order.Id}",
                 new PlacedOrderDto(order.Id, order.Lines.Sum(l => l.UnitPriceCents * l.Quantity)));
-        }).RequireAuthorization(Policies.Guest).RequireRateLimiting(RateLimit);
+        }).RequireAuthorization(policy => policy.RequireRole(Roles.All)).RequireRateLimiting(RateLimit);
 
         app.MapPatch("/api/orders/{id:int}/status", async Task<Results<NoContent, NotFound, Conflict, ValidationProblem>> (
             int id, ChangeStatusRequest request, AppDbContext db) =>

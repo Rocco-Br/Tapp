@@ -37,7 +37,7 @@ States: guest list loading, no guests ("Er zijn nog geen gasten. Een beheerder m
 
 ## Missing in the API
 
-- Check that orders are only placed for guests (5b).
+Nothing.
 
 ## Open points
 

@@ -254,18 +254,116 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
-    public async Task Place_is_forbidden_for_staff_and_401_without_cookie()
+    public async Task Place_without_cookie_returns_401()
+    {
+        var response = await api.CreateClient().PostAsJsonAsync("/api/orders", Request(Line(1)));
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    private async Task<(string Id, HttpClient Client)> User(string role, bool is18Plus = false)
+    {
+        var username = $"{role}-{Guid.NewGuid():N}"[..20];
+        var user = await api.CreateUser(username, role, is18Plus);
+        return (user.Id, await api.LoginAs(username, "secret"));
+    }
+
+    private static Task<HttpResponseMessage> PlaceFor(HttpClient client, string? guestId, params PlaceOrderLine[] lines) =>
+        client.PostAsJsonAsync("/api/orders", new { guestId, lines });
+
+    [Theory]
+    [InlineData(Roles.Employee)]
+    [InlineData(Roles.Admin)]
+    public async Task Place_by_staff_saves_the_order_for_the_guest_and_the_placer(string role)
     {
         await RunEvent();
         var product = await AddProduct();
-        await api.CreateUser("order-employee", Roles.Employee, is18Plus: true);
-        var employee = await api.LoginAs("order-employee", "secret");
+        var guest = await User(Roles.Guest);
+        var staff = await User(role);
 
-        var staff = await employee.PostAsJsonAsync("/api/orders", Request(Line(product.Id)));
-        var anonymous = await api.CreateClient().PostAsJsonAsync("/api/orders", Request(Line(product.Id)));
+        var response = await PlaceFor(staff.Client, guest.Id, Line(product.Id));
 
-        Assert.Equal(HttpStatusCode.Forbidden, staff.StatusCode);
-        Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var placed = await response.Content.ReadFromJsonAsync<PlacedOrderDto>();
+        var order = await api.InDb(db => db.Orders.SingleAsync(o => o.Id == placed!.Id));
+        Assert.Equal(guest.Id, order.GuestId);
+        Assert.Equal(staff.Id, order.PlacedById);
+        Assert.Contains(placed!.Id, (await guest.Client.GetFromJsonAsync<List<OrderDto>>("/api/orders"))!.Select(o => o.Id));
+    }
+
+    [Fact]
+    public async Task Place_by_staff_without_a_guest_or_for_a_non_guest_returns_error_code_and_saves_nothing()
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        var employee = await User(Roles.Employee, is18Plus: true);
+        var colleague = await User(Roles.Employee);
+        var admin = await User(Roles.Admin);
+
+        foreach (var guestId in new[] { null, "", "unknown", employee.Id, colleague.Id })
+        {
+            var response = await PlaceFor(employee.Client, guestId, Line(product.Id));
+            Assert.Equal(["GuestId"], await ApiFactory.ErrorCodes(response));
+        }
+        Assert.Equal(["GuestId"], await ApiFactory.ErrorCodes(await PlaceFor(admin.Client, admin.Id, Line(product.Id))));
+        Assert.False(await api.InDb(db => db.Orders.AnyAsync(o => o.PlacedById == employee.Id || o.PlacedById == admin.Id)));
+    }
+
+    [Fact]
+    public async Task Place_by_a_guest_is_only_allowed_for_themselves()
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        var guest = await User(Roles.Guest);
+        var other = await User(Roles.Guest);
+
+        foreach (var guestId in new[] { other.Id, "unknown", "" })
+        {
+            Assert.Equal(HttpStatusCode.Forbidden, (await PlaceFor(guest.Client, guestId, Line(product.Id))).StatusCode);
+        }
+        Assert.False(await api.InDb(db => db.Orders.AnyAsync(o => o.GuestId == other.Id || o.PlacedById == guest.Id)));
+        Assert.Equal(HttpStatusCode.Created, (await PlaceFor(guest.Client, guest.Id, Line(product.Id))).StatusCode);
+    }
+
+    [Fact]
+    public async Task Place_by_staff_checks_18_plus_on_the_guest()
+    {
+        await RunEvent();
+        var stock = await AddStock(5);
+        var beer = await AddProduct("Hertog Jan", is18Plus: true, stock: [new StockAmount { StockItemId = stock.Id, Amount = 1 }]);
+        var minor = await User(Roles.Guest);
+        var adult = await User(Roles.Guest, is18Plus: true);
+        var adultEmployee = await User(Roles.Employee, is18Plus: true);
+        var minorEmployee = await User(Roles.Employee);
+
+        var refused = await PlaceFor(adultEmployee.Client, minor.Id, Line(beer.Id));
+        var allowed = await PlaceFor(minorEmployee.Client, adult.Id, Line(beer.Id));
+
+        Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
+        Assert.Equal(HttpStatusCode.Created, allowed.StatusCode);
+        Assert.False(await api.InDb(db => db.Orders.AnyAsync(o => o.GuestId == minor.Id)));
+        Assert.Equal(4, await api.InDb(db => db.StockItems.Where(i => i.Id == stock.Id).Select(i => i.Quantity).SingleAsync()));
+    }
+
+    [Fact]
+    public async Task Place_by_staff_counts_the_rate_limit_per_employee()
+    {
+        await RunEvent();
+        var product = await AddProduct();
+        var anna = await User(Roles.Guest);
+        var bram = await User(Roles.Guest);
+        var employee = await User(Roles.Employee);
+        var colleague = await User(Roles.Employee);
+
+        for (var i = 0; i < 5; i++)
+        {
+            Assert.Equal(HttpStatusCode.Created,
+                (await PlaceFor(employee.Client, i % 2 == 0 ? anna.Id : bram.Id, Line(product.Id))).StatusCode);
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await PlaceFor(employee.Client, bram.Id, Line(product.Id))).StatusCode);
+        Assert.Equal(HttpStatusCode.Created, (await PlaceFor(colleague.Client, anna.Id, Line(product.Id))).StatusCode);
+        Assert.Equal(HttpStatusCode.Created, (await PlaceFor(anna.Client, null, Line(product.Id))).StatusCode);
     }
 
     [Fact]

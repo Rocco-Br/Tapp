@@ -1334,6 +1334,7 @@ export interface components {
         };
         PlaceOrderRequest: {
             lines: components["schemas"]["PlaceOrderLine"][];
+            guestId?: null | string;
         };
         ProductDto: {
             /** Format: int32 */
