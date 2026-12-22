@@ -213,6 +213,64 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.NoContent, allowed.StatusCode);
     }
 
+    private Task<HttpResponseMessage> SendDuring(Func<AppDbContext, Task> change, Func<Task<HttpResponseMessage>> send) =>
+        api.InDb(async db =>
+        {
+            await using var transaction = await db.Database.BeginTransactionAsync();
+            await change(db);
+            var response = send();
+            while (!response.IsCompleted && !await db.Database
+                .SqlQuery<bool>($"SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted) AS \"Value\"").SingleAsync())
+            {
+                await Task.Delay(20);
+            }
+            await transaction.CommitAsync();
+            return await response;
+        });
+
+    [Fact]
+    public async Task Stock_item_cannot_be_deleted_while_a_product_that_uses_it_is_being_saved()
+    {
+        var item = await AddStockItem("Net gekozen");
+        var client = await api.LoginAsAdmin();
+
+        var response = await SendDuring(db =>
+        {
+            db.Products.Add(new Product { Name = "P", Category = "C", StockAmounts = [new() { StockItemId = item.Id, Amount = 1 }] });
+            return db.SaveChangesAsync();
+        }, () => client.DeleteAsync($"/api/stock/{item.Id}"));
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Create_while_its_stock_item_is_being_deleted_returns_error_code()
+    {
+        var item = await AddStockItem("Net weg");
+        var client = await api.LoginAsAdmin();
+
+        var response = await SendDuring(
+            db => db.StockItems.Where(i => i.Id == item.Id).ExecuteDeleteAsync(),
+            () => client.PostAsJsonAsync("/api/products", Request(stockAmounts: [new(item.Id, 1)])));
+
+        Assert.Equal(["StockItemUnknown"], await ApiFactory.ErrorCodes(response));
+    }
+
+    [Fact]
+    public async Task Update_while_the_stock_item_of_an_option_is_being_deleted_returns_its_own_error_code()
+    {
+        var item = await AddStockItem("Net weg bij optie");
+        var product = await AddProduct("Met optie", "Fris");
+        var client = await api.LoginAsAdmin();
+
+        var response = await SendDuring(
+            db => db.StockItems.Where(i => i.Id == item.Id).ExecuteDeleteAsync(),
+            () => client.PutAsJsonAsync($"/api/products/{product.Id}",
+                Request(optionGroups: [new(null, "Smaak", [new(null, "Zero", [new(item.Id, 1)])])])));
+
+        Assert.Equal(["OptionStockItemUnknown"], await ApiFactory.ErrorCodes(response));
+    }
+
     [Fact]
     public async Task Database_restricts_deleting_a_used_stock_item()
     {

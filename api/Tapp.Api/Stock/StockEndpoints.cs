@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
 
@@ -69,9 +70,16 @@ public static class StockEndpoints
             {
                 return TypedResults.Conflict();
             }
-            return await db.StockItems.Where(i => i.Id == id).ExecuteDeleteAsync() > 0
-                ? TypedResults.NoContent()
-                : TypedResults.NotFound();
+            try
+            {
+                return await db.StockItems.Where(i => i.Id == id).ExecuteDeleteAsync() > 0
+                    ? TypedResults.NoContent()
+                    : TypedResults.NotFound();
+            }
+            catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.RestrictViolation)
+            {
+                return TypedResults.Conflict();
+            }
         });
 
         admin.MapPost("/{id:int}/corrections", async Task<Results<Ok<StockItemDto>, NotFound, ValidationProblem>> (

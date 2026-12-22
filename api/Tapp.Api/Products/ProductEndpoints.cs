@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
 
@@ -48,7 +49,10 @@ public static class ProductEndpoints
 
             Apply(product, request);
             db.Products.Add(product);
-            await db.SaveChangesAsync();
+            if (await Save(db) is { Count: > 0 } saveErrors)
+            {
+                return TypedResults.ValidationProblem(saveErrors);
+            }
             return TypedResults.Created($"/api/products/{product.Id}", ToDto(product));
         });
 
@@ -65,7 +69,10 @@ public static class ProductEndpoints
             }
 
             Apply(product, request);
-            await db.SaveChangesAsync();
+            if (await Save(db) is { Count: > 0 } saveErrors)
+            {
+                return TypedResults.ValidationProblem(saveErrors);
+            }
             return TypedResults.Ok(ToDto(product));
         });
 
@@ -112,6 +119,24 @@ public static class ProductEndpoints
             })];
             return group;
         })];
+    }
+
+    private static async Task<Dictionary<string, string[]>> Save(AppDbContext db)
+    {
+        try
+        {
+            await db.SaveChangesAsync();
+            return [];
+        }
+        catch (DbUpdateException e) when (e.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.ForeignKeyViolation,
+            ConstraintName: "FK_ProductStockAmounts_StockItems_StockItemId" or "FK_OptionStockAmounts_StockItems_StockItemId",
+        } violation)
+        {
+            var prefix = violation.TableName == "OptionStockAmounts" ? "Option" : "";
+            return new() { [$"{prefix}StockItemUnknown"] = ["Stock item does not exist."] };
+        }
     }
 
     private static async Task<Dictionary<string, string[]>> Validate(
