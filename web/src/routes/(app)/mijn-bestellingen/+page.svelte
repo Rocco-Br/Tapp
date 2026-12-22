@@ -15,7 +15,7 @@
 
 	const placed = $derived(page.url.searchParams.get('geplaatst'));
 	const isActive = (order: Order) => order.status === 'New' || order.status === 'Preparing';
-	const poll = pollOrders(() => data.orders);
+	const poll = pollOrders(() => data);
 	const orders = $derived(poll.orders);
 	const active = $derived(orders?.filter(isActive) ?? []);
 	const finished = $derived(orders?.filter((order) => !isActive(order)) ?? []);

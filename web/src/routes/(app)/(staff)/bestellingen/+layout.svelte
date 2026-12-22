@@ -23,7 +23,7 @@
 
 	let fresh = $state(new Set<number>());
 	const poll = pollOrders(
-		() => data.orders,
+		() => data,
 		(next, previous) => {
 			const known = new Set(previous?.map((order) => order.id));
 			fresh = new Set(next?.filter((order) => !known.has(order.id)).map((order) => order.id));
