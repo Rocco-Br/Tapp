@@ -7,12 +7,10 @@
 	let {
 		action,
 		values,
-		saved = false,
 		errors
 	}: {
 		action?: string;
 		values?: { name: string; unit: string; lowAt: number | string };
-		saved?: boolean;
 		errors?: { name?: string; unit?: string; lowAt?: string; form?: string };
 	} = $props();
 
@@ -34,8 +32,6 @@
 >
 	{#if errors?.form}
 		<Alert>{errors.form}</Alert>
-	{:else if saved}
-		<Alert variant="ok">Voorraaditem opgeslagen</Alert>
 	{/if}
 	<TextField
 		label="Naam"
