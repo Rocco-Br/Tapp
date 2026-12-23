@@ -1,28 +1,69 @@
 @startuml
 title Gelaagd klassendiagram (MVC)
 hide empty members
+left to right direction
 set separator none
-skinparam nodesep 40
-skinparam ranksep 60
+skinparam nodesep 25
+skinparam ranksep 45
 skinparam packageStyle rectangle
 
-package "View (web/src/routes)" {
+package "View (web/src)" as View {
   class LoginPage <<Svelte>>
+  class AccountPage <<Svelte>>
+  class AppLayout <<SvelteKit>>
   class MenuPage <<Svelte>>
   class MyOrdersPage <<Svelte>>
   class StaffPages <<Svelte>>
   class AdminPages <<Svelte>>
+  class Cart {
+    + lines : CartLine[]
+    + count : number
+    + room : number
+    + orderKey : string?
+    - storageKey : string
+    + load()
+    + find(productId, optionIds) : CartLine?
+    + quantityOf(productId) : number
+    + add(product, optionIds, quantity)
+    + setQuantity(line, quantity)
+    + remove(line)
+    + clear()
+    + priced(menu) : PricedLine[]
+    - save()
+  }
+  class CartLine <<type>> {
+    + productId : number
+    + name : string
+    + optionIds : number[]
+    + quantity : number
+  }
+  class PricedLine <<type>> {
+    + product : MenuProduct?
+    + optionsText : string
+    + priceCents : number
+  }
 }
 
-package "Controller (api/Tapp.Api/*/*Endpoints.cs)" {
+package "Controller (api/Tapp.Api/<Onderdeel>)" as Controller {
   class AuthEndpoints <<static>> {
     + MapAuthEndpoints(app)
+    - ToMeAsync(AppUser, UserManager) : MeResponse
+    .. handlers ..
     - Login(LoginRequest) : MeResponse
     - Logout()
     - Me() : MeResponse
   }
+  class AuthSetup <<static>> {
+    + AddAppAuth(services)
+    + SeedAsync(services, configuration)
+  }
+  class Policies <<static>> {
+    + Admin : string
+    + Staff : string
+  }
   class UserEndpoints <<static>> {
     + MapUserEndpoints(app)
+    .. handlers ..
     - ListGuests() : List<GuestDto>
     - ListUsers() : List<UserDto>
     - CreateUser(CreateUserRequest) : UserDto
@@ -32,22 +73,38 @@ package "Controller (api/Tapp.Api/*/*Endpoints.cs)" {
   }
   class MenuEndpoints <<static>> {
     + MapMenuEndpoints(app)
+    - IsSoldOut(usage, stock) : bool
+    .. handlers ..
     - Menu() : List<MenuCategoryDto>
   }
   class ProductEndpoints <<static>> {
+    - MaxPriceCents : int
+    - MaxAmount : int
     + MapProductEndpoints(app)
+    - Validate(ProductRequest, Product, db) : errors
+    - CategorySpelling(ProductRequest, Product, db) : string
+    - Apply(Product, ProductRequest, category)
+    - Save(db) : errors
+    .. handlers ..
     - ListProducts() : List<ProductDto>
     - CreateProduct(ProductRequest) : ProductDto
     - UpdateProduct(id, ProductRequest) : ProductDto
     - DeleteProduct(id)
   }
   class PictureEndpoints <<static>> {
+    - MaxBytes : int
     + MapPictureEndpoints(app)
+    - ContentType(bytes) : string?
+    .. handlers ..
     - SetPicture(id, body)
     - Picture(pictureId) : bytes
   }
   class StockEndpoints <<static>> {
+    - MaxDelta : int
     + MapStockEndpoints(app)
+    - Validate(StockItemRequest) : errors
+    - NameTaken(name, db, ownId) : bool
+    .. handlers ..
     - ListStock() : List<StockItemDto>
     - CreateStockItem(StockItemRequest) : StockItemDto
     - UpdateStockItem(id, StockItemRequest) : StockItemDto
@@ -57,25 +114,109 @@ package "Controller (api/Tapp.Api/*/*Endpoints.cs)" {
   }
   class EventEndpoints <<static>> {
     + MapEventEndpoints(app)
-    - Current() : EventDto
+    .. handlers ..
+    - Current() : EventDto?
     - ListEvents() : List<EventDto>
     - Start(StartEventRequest) : EventDto
     - OrderCounts(id) : OrderCountsDto
     - Stop(id)
   }
   class OrderEndpoints <<static>> {
+    + MaxItems : int
     + AddOrderRateLimit(services)
     + MapOrderEndpoints(app)
-    - ListOrders() : List<OrderDto>
+    .. handlers ..
+    - ListOrders() : List<OrderDto>?
     - Place(PlaceOrderRequest) : PlacedOrderDto
     - ChangeStatus(id, ChangeStatusRequest)
   }
 }
 
-package "Model (api/Tapp.Api/Data)" {
-  class AppUser {
+class "PartitionedRateLimiter<string>" as RateLimiter <<.NET>> {
+  + AttemptAcquire(userId) : RateLimitLease
+}
+
+package "Data access (api/Tapp.Api/Data)" as DataAccess {
+  class UserQueries <<static>> {
+    + Guests(AppDbContext) : IQueryable<AppUser>
+  }
+  class EventQueries <<static>> {
+    + Running(IQueryable<Event>) : IQueryable<Event>
+  }
+  class ProductQueries <<static>> {
+    + LockProduct(AppDbContext, id) : IQueryable<Product>
+  }
+  class AppDbContext {
+    + RunningEventIndex : string
+    + OrderKeyIndex : string
+    + StockItems : DbSet<StockItem>
+    + StockLogs : DbSet<StockLogEntry>
+    + Products : DbSet<Product>
+    + ProductPictures : DbSet<ProductPicture>
+    + OptionGroups : DbSet<OptionGroup>
+    + Options : DbSet<Option>
+    + Events : DbSet<Event>
+    + Orders : DbSet<Order>
+    + OrderLines : DbSet<OrderLine>
+    # OnModelCreating(builder)
+  }
+  class "IdentityDbContext<AppUser>" as IdentityDbContext <<Identity>> {
+    + Users : DbSet<AppUser>
+    + Roles : DbSet<IdentityRole>
+    + UserRoles : DbSet<IdentityUserRole>
+    + Database : DatabaseFacade
+    + SaveChangesAsync() : int
+  }
+  class DatabaseFacade <<EF Core>> {
+    + BeginTransactionAsync() : IDbContextTransaction
+    + CanConnectAsync() : bool
+    + MigrateAsync()
+  }
+  interface IDbContextTransaction <<EF Core>> {
+    + CommitAsync()
+    + RollbackAsync()
+  }
+  class "UserManager<AppUser>" as UserManager <<Identity>> {
+    + GetUserAsync(ClaimsPrincipal) : AppUser?
+    + GetUserId(ClaimsPrincipal) : string?
+    + FindByIdAsync(id) : AppUser?
+    + FindByNameAsync(name) : AppUser?
+    + GetUsersInRoleAsync(role) : IList<AppUser>
+    + GetRolesAsync(AppUser) : IList<string>
+    + CreateAsync(AppUser, password) : IdentityResult
+    + UpdateAsync(AppUser) : IdentityResult
+    + SetUserNameAsync(AppUser, name) : IdentityResult
+    + DeleteAsync(AppUser) : IdentityResult
+    + AddToRoleAsync(AppUser, role) : IdentityResult
+    + RemoveFromRolesAsync(AppUser, roles) : IdentityResult
+    + GeneratePasswordResetTokenAsync(AppUser) : string
+    + ResetPasswordAsync(AppUser, token, password) : IdentityResult
+    + IsLockedOutAsync(AppUser) : bool
+    + SetLockoutEndDateAsync(AppUser, end) : IdentityResult
+  }
+  class "SignInManager<AppUser>" as SignInManager <<Identity>> {
+    + UserManager : UserManager<AppUser>
+    + PasswordSignInAsync(name, password, isPersistent, lockoutOnFailure) : SignInResult
+    + SignOutAsync()
+  }
+  class "RoleManager<IdentityRole>" as RoleManager <<Identity>> {
+    + RoleExistsAsync(role) : bool
+    + CreateAsync(IdentityRole) : IdentityResult
+  }
+}
+
+package "Model (api/Tapp.Api/Data)" as Model {
+  class Roles <<static>> {
+    + Admin : string
+    + Employee : string
+    + Guest : string
+    + All : string[]
+  }
+  class IdentityUser <<Identity>> {
     + Id : string
-    + UserName : string
+    + UserName : string?
+  }
+  class AppUser {
     + Is18Plus : bool
   }
   class Event {
@@ -93,9 +234,14 @@ package "Model (api/Tapp.Api/Data)" {
     + CreatedAt : DateTime
     + Key : Guid?
     + Lines : List<OrderLine>
+    + TotalCents : int
+    - Transitions : HashSet<(OrderStatus, OrderStatus)>
+    + CanChangeTo(OrderStatus) : bool
+    + AddLine(Product, List<Option>, quantity)
   }
   class OrderLine {
     + Id : int
+    + OrderId : int
     + ProductId : int
     + ProductName : string
     + OptionsText : string
@@ -119,6 +265,7 @@ package "Model (api/Tapp.Api/Data)" {
     + PictureId : Guid?
     + StockAmounts : List<StockAmount>
     + OptionGroups : List<OptionGroup>
+    + ChooseOptions(optionIds) : List<Option>?
   }
   class ProductPicture {
     + Id : Guid
@@ -127,11 +274,13 @@ package "Model (api/Tapp.Api/Data)" {
   }
   class OptionGroup {
     + Id : int
+    + ProductId : int
     + Name : string
     + Options : List<Option>
   }
   class Option {
     + Id : int
+    + OptionGroupId : int
     + Name : string
     + StockAmounts : List<StockAmount>
   }
@@ -144,7 +293,7 @@ package "Model (api/Tapp.Api/Data)" {
     + Name : string
     + Unit : string
     + Quantity : int
-    + LowAt : int
+    + LowAt : int = 5
   }
   class StockLogEntry {
     + Id : int
@@ -156,83 +305,83 @@ package "Model (api/Tapp.Api/Data)" {
   }
 }
 
-package "Data access" {
-  class AppDbContext {
-    + Products : DbSet<Product>
-    + ProductPictures : DbSet<ProductPicture>
-    + StockItems : DbSet<StockItem>
-    + StockLogs : DbSet<StockLogEntry>
-    + Events : DbSet<Event>
-    + Orders : DbSet<Order>
-    + Guests() : IQueryable<AppUser>
-    + SaveChangesAsync() : int
-    + BeginTransactionAsync() : Transaction
-  }
-  class UserManager <<Identity>> {
-    + GetUserAsync(ClaimsPrincipal) : AppUser
-    + FindByIdAsync(id) : AppUser
-    + CreateAsync(AppUser, password) : IdentityResult
-    + UpdateAsync(AppUser) : IdentityResult
-    + DeleteAsync(AppUser) : IdentityResult
-    + ResetPasswordAsync(AppUser, token, password) : IdentityResult
-    + GetRolesAsync(AppUser) : List<string>
-  }
-  class SignInManager <<Identity>> {
-    + PasswordSignInAsync(user, password) : SignInResult
-    + SignOutAsync()
-  }
-}
+MenuPage --> Cart
+StaffPages --> Cart
+Cart *-- "0..*" CartLine : lines
+CartLine <|- PricedLine
 
-class "PartitionedRateLimiter<string>" as RateLimiter <<.NET>> {
-  + AttemptAcquire(userId) : RateLimitLease
-}
-
-LoginPage ..> AuthEndpoints : HTTP JSON
-MenuPage ..> MenuEndpoints : HTTP JSON
-MenuPage ..> OrderEndpoints : HTTP JSON
-MenuPage ..> PictureEndpoints : HTTP
-MyOrdersPage ..> OrderEndpoints : HTTP JSON
-MyOrdersPage ..> PictureEndpoints : HTTP
-StaffPages ..> OrderEndpoints : HTTP JSON
-StaffPages ..> PictureEndpoints : HTTP
-AdminPages ..> ProductEndpoints : HTTP JSON
-AdminPages ..> PictureEndpoints : HTTP
-AdminPages ..> StockEndpoints : HTTP JSON
-AdminPages ..> EventEndpoints : HTTP JSON
-AdminPages ..> UserEndpoints : HTTP JSON
-StaffPages ..> UserEndpoints : HTTP JSON
-StaffPages ..> MenuEndpoints : HTTP JSON
-StaffPages ..> StockEndpoints : HTTP JSON
+LoginPage ..> AuthEndpoints
+AccountPage ..> AuthEndpoints
+AppLayout ..> AuthEndpoints
+AppLayout ..> EventEndpoints
+MenuPage ..> MenuEndpoints
+MenuPage ..> OrderEndpoints
+MenuPage ..> PictureEndpoints
+MyOrdersPage ..> OrderEndpoints
+MyOrdersPage ..> EventEndpoints
+MyOrdersPage ..> PictureEndpoints
+StaffPages ..> OrderEndpoints
+StaffPages ..> EventEndpoints
+StaffPages ..> PictureEndpoints
+StaffPages ..> UserEndpoints
+StaffPages ..> MenuEndpoints
+StaffPages ..> StockEndpoints
+AdminPages ..> ProductEndpoints
+AdminPages ..> PictureEndpoints
+AdminPages ..> StockEndpoints
+AdminPages ..> EventEndpoints
+AdminPages ..> UserEndpoints
+AdminPages ..> AuthEndpoints
 
 AuthEndpoints ..> UserManager
 AuthEndpoints ..> SignInManager
+AuthSetup ..> UserManager
+AuthSetup ..> RoleManager
 UserEndpoints ..> UserManager
 UserEndpoints ..> AppDbContext
+UserEndpoints ..> UserQueries
 MenuEndpoints ..> AppDbContext
 ProductEndpoints ..> AppDbContext
+ProductEndpoints ..> ProductQueries
 PictureEndpoints ..> AppDbContext
+PictureEndpoints ..> ProductQueries
 StockEndpoints ..> AppDbContext
 EventEndpoints ..> AppDbContext
+EventEndpoints ..> EventQueries
 OrderEndpoints ..> AppDbContext
+OrderEndpoints ..> UserQueries
+OrderEndpoints ..> EventQueries
 OrderEndpoints ..> RateLimiter
 
-AppDbContext --> Product
-AppDbContext --> ProductPicture
-AppDbContext --> StockItem
-AppDbContext --> StockLogEntry
-AppDbContext --> Event
-AppDbContext --> Order
-UserManager --> AppUser
+UserQueries ..> AppDbContext
+UserQueries ..> Roles
+ProductQueries ..> AppDbContext
+SignInManager --> UserManager
+IdentityDbContext <|-- AppDbContext
+IdentityDbContext --> DatabaseFacade
+DatabaseFacade .> IDbContextTransaction
+AppDbContext ..> Model : DbSet per entiteit
 
-Product "0..1" --> "0..1" ProductPicture
-Product "1" *-- "0..*" OptionGroup
-OptionGroup "1" *-- "1..*" Option
-Product "1" *-- "0..*" StockAmount
-Option "1" *-- "0..*" StockAmount
-StockAmount "0..*" --> "1" StockItem
-StockItem "1" -- "0..*" StockLogEntry
-Event "1" -- "0..*" Order
-AppUser "1" -- "0..*" Order : gast / geplaatst door
-Order "1" *-- "1..*" OrderLine
+IdentityUser <|-- AppUser
+Order "0..*" --> "1" Event : Event
+Order "0..*" --> "1" AppUser : Guest
+Order "0..*" --> "1" AppUser : PlacedBy
+Order "1" *--> "1..*" OrderLine : Lines
 Order --> OrderStatus
+OrderLine .> Product : ProductId (momentopname)
+Product "0..1" --> "0..1" ProductPicture : PictureId
+Product "1" *--> "0..*" OptionGroup
+OptionGroup "1" *--> "1..*" Option
+Product "0..1" *--> "0..*" StockAmount
+Option "0..1" *--> "0..*" StockAmount
+StockAmount "0..*" --> "1" StockItem
+StockLogEntry "0..*" --> "1" StockItem : StockItem
+
+note bottom of StockAmount : hoort bij één product\nof bij één optie
+
+legend top left
+  Pijlen van View naar Controller zijn HTTP-verzoeken met JSON (foto's: ruwe bytes).
+  handlers: methoden die MapXEndpoints() aan een URL koppelt. Parameters die .NET invult (zoals db) zijn weggelaten.
+  Niet getekend: de controllers gebruiken Roles en Policies voor de rechten.
+end legend
 @enduml

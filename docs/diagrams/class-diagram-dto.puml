@@ -1,0 +1,223 @@
+@startuml
+title Klassendiagram: DTO-records per onderdeel (api/Tapp.Api/<Onderdeel>)
+hide empty members
+hide circle
+set separator none
+left to right direction
+skinparam nodesep 15
+skinparam ranksep 50
+skinparam packageStyle rectangle
+
+package "Auth" {
+  class LoginRequest <<record>> {
+    + Username : string
+    + Password : string
+  }
+  class MeResponse <<record>> {
+    + Username : string
+    + Role : string
+    + Is18Plus : bool
+  }
+}
+
+package "Users" {
+  class UserDto <<record>> {
+    + Id : string
+    + Username : string
+    + Role : string
+    + Is18Plus : bool
+    + HasOrders : bool
+  }
+  class GuestDto <<record>> {
+    + Id : string
+    + Username : string
+    + Is18Plus : bool
+  }
+  class CreateUserRequest <<record>> {
+    + Username : string
+    + Password : string
+    + Role : string
+    + Is18Plus : bool
+  }
+  class UpdateUserRequest <<record>> {
+    + Username : string
+    + Role : string
+    + Is18Plus : bool
+  }
+  class SetPasswordRequest <<record>> {
+    + Password : string
+  }
+}
+
+package "Events" {
+  class EventDto <<record>> {
+    + Id : int
+    + Name : string
+    + StartedAt : DateTime
+    + EndedAt : DateTime?
+  }
+  class StartEventRequest <<record>> {
+    + Name : string
+    + ResetStock : bool = false
+  }
+  class OrderCountsDto <<record>> {
+    + Total : int
+    + Open : int
+  }
+}
+
+package "Stock" {
+  class StockItemDto <<record>> {
+    + Id : int
+    + Name : string
+    + Unit : string
+    + Quantity : int
+    + LowAt : int
+  }
+  class StockItemRequest <<record>> {
+    + Name : string
+    + Unit : string
+    + LowAt : int = 5
+  }
+  class StockCorrectionRequest <<record>> {
+    + Delta : int
+    + Reason : string
+  }
+  class StockLogEntryDto <<record>> {
+    + Id : int
+    + Delta : int
+    + Reason : string
+    + User : string
+    + At : DateTime
+  }
+}
+
+package "Menu" {
+  class MenuCategoryDto <<record>> {
+    + Name : string
+    + Products : List<MenuProductDto>
+  }
+  class MenuProductDto <<record>> {
+    + Id : int
+    + Name : string
+    + Description : string
+    + PriceCents : int
+    + Is18Plus : bool
+    + IsSoldOut : bool
+    + OptionGroups : List<MenuOptionGroupDto>
+    + PictureId : Guid?
+  }
+  class MenuOptionGroupDto <<record>> {
+    + Id : int
+    + Name : string
+    + Options : List<MenuOptionDto>
+  }
+  class MenuOptionDto <<record>> {
+    + Id : int
+    + Name : string
+    + IsSoldOut : bool
+  }
+}
+
+package "Orders" {
+  class PlaceOrderRequest <<record>> {
+    + Lines : List<PlaceOrderLine>
+    + GuestId : string?
+    + Key : Guid?
+  }
+  class PlaceOrderLine <<record>> {
+    + ProductId : int
+    + OptionIds : List<int>?
+    + Quantity : int
+  }
+  class PlacedOrderDto <<record>> {
+    + Id : int
+    + TotalCents : int
+  }
+  class OrderDto <<record>> {
+    + Id : int
+    + CreatedAt : DateTime
+    + Status : OrderStatus
+    + GuestName : string
+    + PlacedByName : string
+    + Lines : List<OrderLineDto>
+    + TotalCents : int
+  }
+  class OrderLineDto <<record>> {
+    + ProductName : string
+    + OptionsText : string
+    + Quantity : int
+    + UnitPriceCents : int
+    + PictureId : Guid?
+    + Category : string?
+  }
+  class ChangeStatusRequest <<record>> {
+    + Status : OrderStatus?
+  }
+}
+
+package "Products" {
+  class ProductDto <<record>> {
+    + Id : int
+    + Name : string
+    + Description : string
+    + Category : string
+    + PriceCents : int
+    + Is18Plus : bool
+    + IsHidden : bool
+    + StockAmounts : List<StockAmountDto>
+    + OptionGroups : List<OptionGroupDto>
+    + PictureId : Guid?
+  }
+  class OptionGroupDto <<record>> {
+    + Id : int
+    + Name : string
+    + Options : List<OptionDto>
+  }
+  class OptionDto <<record>> {
+    + Id : int
+    + Name : string
+    + StockAmounts : List<StockAmountDto>
+  }
+  class ProductRequest <<record>> {
+    + Name : string
+    + Description : string
+    + Category : string
+    + PriceCents : int
+    + Is18Plus : bool
+    + IsHidden : bool
+    + StockAmounts : List<StockAmountDto>
+    + OptionGroups : List<OptionGroupRequest>
+  }
+  class OptionGroupRequest <<record>> {
+    + Id : int?
+    + Name : string
+    + Options : List<OptionRequest>
+  }
+  class OptionRequest <<record>> {
+    + Id : int?
+    + Name : string
+    + StockAmounts : List<StockAmountDto>
+  }
+  class StockAmountDto <<record>> {
+    + StockItemId : int
+    + Amount : int
+  }
+}
+
+MenuCategoryDto *--> "1..*" MenuProductDto
+MenuProductDto *--> "0..*" MenuOptionGroupDto
+MenuOptionGroupDto *--> "1..*" MenuOptionDto
+
+PlaceOrderRequest *--> "1..10" PlaceOrderLine
+OrderDto *--> "1..*" OrderLineDto
+
+ProductDto *--> "0..*" OptionGroupDto
+ProductDto *--> "0..*" StockAmountDto
+OptionGroupDto *--> "1..*" OptionDto
+OptionDto *--> "0..*" StockAmountDto
+ProductRequest *--> "0..*" OptionGroupRequest
+ProductRequest *--> "0..*" StockAmountDto
+OptionGroupRequest *--> "1..*" OptionRequest
+OptionRequest *--> "0..*" StockAmountDto
+@enduml

@@ -1,6 +1,6 @@
 # Architecture
 
-Three small diagrams of the minimal stack. See the [README](../README.md) for the reasoning behind the choices.
+Three small diagrams of the minimal stack. See the [README](../README.md) for the reasoning behind the choices. The class diagrams are in the [design document](ontwerp.md#71-gelaagd-klassendiagram) (Dutch).
 
 ## 1. Components
 

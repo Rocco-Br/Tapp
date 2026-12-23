@@ -830,34 +830,42 @@ Tapp gebruikt een variant van **MVC** die past bij een API met een losse fronten
 
 | Laag | MVC-rol | In de code |
 |---|---|---|
-| Presentatie | View | SvelteKit-pagina's in `web/src/routes`. De Node-server rendert ze eerst als HTML (server-side rendering), daarna neemt de browser het over |
-| Controller | Controller | De `*Endpoints`-klassen in `api/Tapp.Api/<Onderdeel>/`. Iedere klasse koppelt URL's aan handlers, controleert rechten en invoer, en roept het model aan. |
-| Model | Model | De entiteiten in `api/Tapp.Api/Data/` (domein), plus de DTO-records die de controller naar de view stuurt |
-| Data | (onderdeel van Model) | `AppDbContext` (Entity Framework Core) en `UserManager` / `SignInManager` (ASP.NET Core Identity) |
+| Presentatie | View | SvelteKit-pagina's in `web/src/routes` en gedeelde code in `web/src/lib`, zoals de klasse `Cart` (winkelwagen). De Node-server rendert de pagina's eerst als HTML (server-side rendering), daarna neemt de browser het over |
+| Controller | Controller | De `*Endpoints`-klassen in `api/Tapp.Api/<Onderdeel>/`. Iedere klasse koppelt URL's aan handlers, controleert rechten en invoer, voert de regels uit waarvoor de database of de ingelogde gebruiker nodig is (zoals de 18+-controle en het afboeken van voorraad) en slaat het resultaat op via de datalaag. De DTO-records van een onderdeel staan in hetzelfde bestand |
+| Model | Model | De entiteiten in `api/Tapp.Api/Data/` (domein). Ze bevatten gegevens, relaties en de regels die alleen over die gegevens gaan: `Product.ChooseOptions` (precies één optie per groep), `Order.AddLine`, `Order.TotalCents` en `Order.CanChangeTo` (toegestane statuswijzigingen) |
+| Data | (onderdeel van Model) | `AppDbContext` (Entity Framework Core), de klassen `UserQueries`, `EventQueries` en `ProductQueries` met gedeelde query's, en `UserManager`, `SignInManager` en `RoleManager` (ASP.NET Core Identity) |
 
-Elke laag praat alleen met de laag eronder. De view kent alleen de JSON van de DTO's, niet de entiteiten.
+Elke laag gebruikt alleen lagen eronder. De view kent alleen de JSON van de DTO's, niet de entiteiten.
 
-In het diagram staan de handlers als methoden van de controllerklasse, met een naam die de actie beschrijft. In de code zijn het lambda's die in `MapXEndpoints()` worden geregistreerd. Het diagram toont de belangrijkste attributen en methoden; Identity-klassen staan er vereenvoudigd in.
+In het diagram staan de handlers onder het kopje *handlers* van de controllerklasse, met dezelfde naam als in de code. `MapXEndpoints()` koppelt elke handler aan een URL. `StaffPages` en `AdminPages` staan voor een groep pagina's, `AppLayout` voor `hooks.server.ts` en de gedeelde lay-out, die bij elke pagina de gebruiker en het lopende event ophalen. Van de klassen uit Identity, Entity Framework Core en .NET staat alleen in het diagram wat Tapp gebruikt. Kleine hulpmethoden van de controllers zijn weggelaten.
 
 ![Gelaagd klassendiagram](diagrams/class-diagram.png)
 
 Bron: [`diagrams/class-diagram.puml`](diagrams/class-diagram.puml)
 
+De DTO-records staan in een eigen diagram. Een naam op `Request` gaat van de view naar de controller, een naam op `Dto` of `Response` gaat terug. `StockAmountDto` en `PlaceOrderLine` zijn onderdelen daarvan.
+
+![Klassendiagram van de DTO-records](diagrams/class-diagram-dto.png)
+
+Bron: [`diagrams/class-diagram-dto.puml`](diagrams/class-diagram-dto.puml)
+
 **Toelichting bij de keuzes**
 
+- *Regels bij de gegevens*: een regel die alleen gegevens van één entiteit nodig heeft, staat in die entiteit en is te testen zonder database (`OrderRuleTests`). Het afboeken van voorraad blijft in de controller, omdat dat samen met de bestelling in één databasetransactie moet gebeuren.
+- *Overerving*: `AppUser` erft van `IdentityUser` en `AppDbContext` van `IdentityDbContext`. Zo komen gebruikersnaam, wachtwoordhash en de tabellen voor rollen uit Identity en hoeft Tapp alleen `Is18Plus` toe te voegen.
 - *Compositie* (◆) bij `Product → OptionGroup → Option` en `Order → OrderLine`: de delen bestaan niet zonder het geheel. Verwijder je een product, dan verdwijnen de optiegroepen en opties ook. Dat staat ook zo in de database (`ON DELETE CASCADE`).
-- `StockAmount` is een *value object*: het zegt "dit product verbruikt 1 fles cola zero". Het heeft geen eigen identiteit in het domein, en via deze klasse ontstaat de veel-op-veel-relatie tussen product en voorraaditem (zie 6.3).
+- `StockAmount` is een *value object*: het zegt "dit product verbruikt 1 fles cola zero". Het heeft geen eigen identiteit in het domein, en via deze klasse ontstaat de veel-op-veel-relatie tussen product en voorraaditem (zie 6.3). Een `StockAmount` hoort bij één product of bij één optie, daarom staat aan beide kanten 0..1.
 - `OrderLine` kopieert naam, opties en prijs. Daardoor verandert een oude bestelling niet als het menu later wijzigt.
 
 ### 7.2 Sequentiediagram: bestelling plaatsen (UC-03)
 
-Alleen klassen en methoden uit het klassendiagram worden gebruikt. `MenuPage` staat voor de pagina in de browser samen met de Node-server die het formulier ontvangt en de API aanroept.
+Alleen klassen en methoden uit het klassendiagram worden gebruikt. `MenuPage` staat voor de pagina in de browser samen met de Node-server die het formulier ontvangt en de API aanroept. Een bericht met de naam van een `DbSet`, zoals `Orders`, is een query of wijziging op die tabel. Een `break`-kader beëindigt het hele verzoek: wat eronder staat, gebeurt dan niet meer.
 
 ![Sequentiediagram bestelling plaatsen](diagrams/sequence-place-order.png)
 
 Bron: [`diagrams/sequence-place-order.puml`](diagrams/sequence-place-order.puml)
 
-Een medewerker die namens een gast bestelt (UC-07), volgt hetzelfde pad. Het enige verschil is dat de medewerker een `guestId` meestuurt. `OrderEndpoints` zoekt die op tussen de gebruikers met de rol gast (`AppDbContext.Guests()`), en geeft 400 als de gast niet bestaat of geen gast is. De 18+-controle gebeurt op die gast. De limiet van 5 bestellingen per 10 seconden telt voor de medewerker.
+Een medewerker die namens een gast bestelt (UC-07), volgt hetzelfde pad. Het enige verschil is dat de medewerker een `guestId` meestuurt. `OrderEndpoints` zoekt die op tussen de gebruikers met de rol gast (`UserQueries.Guests()`), en geeft 400 als de gast niet bestaat of geen gast is. De 18+-controle gebeurt op die gast. De limiet van 5 bestellingen per 10 seconden telt voor de medewerker. Stuurt een gast zelf een `guestId` van iemand anders mee, dan volgt 403.
 
 ### 7.3 Deploymentdiagram
 

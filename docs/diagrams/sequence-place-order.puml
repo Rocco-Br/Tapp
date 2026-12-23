@@ -1,71 +1,111 @@
 @startuml
 title UC-03 Bestelling plaatsen (POST /api/orders)
 autonumber
-skinparam maxMessageSize 170
-skinparam wrapWidth 200
+skinparam maxMessageSize 190
+skinparam wrapWidth 220
 
 actor Gast
 participant MenuPage
+participant Cart
 participant OrderEndpoints
-participant PartitionedRateLimiter
+participant "PartitionedRateLimiter\n<string>" as RateLimiter
+participant UserQueries
+participant EventQueries
 participant AppDbContext
+participant "IDbContext\nTransaction" as Transaction
+participant Product
+participant Order
 
 Gast -> MenuPage : tikt op "Bestellen"
-MenuPage -> OrderEndpoints : Place(PlaceOrderRequest met Key)
+MenuPage -> Cart : priced(menu)
+Cart --> MenuPage : PricedLine[]
+MenuPage -> OrderEndpoints : Place(PlaceOrderRequest), met orderKey uit Cart als Key
 
 OrderEndpoints -> AppDbContext : Orders (zelfde PlacedById en Key)
 AppDbContext --> OrderEndpoints : eerdere bestelling of niets
-opt bestelling was al opgeslagen
+break bestelling was al opgeslagen
   OrderEndpoints --> MenuPage : 201 Created + eerste PlacedOrderDto
+  MenuPage -> Cart : clear()
   MenuPage --> Gast : bevestiging met nummer
 end
 
-OrderEndpoints -> PartitionedRateLimiter : AttemptAcquire(userId)
-PartitionedRateLimiter --> OrderEndpoints : RateLimitLease
-opt meer dan 5 bestellingen in 10 seconden
+OrderEndpoints -> RateLimiter : AttemptAcquire(userId)
+RateLimiter --> OrderEndpoints : RateLimitLease
+break meer dan 5 bestellingen in 10 seconden
   OrderEndpoints --> MenuPage : 429 Too Many Requests
   MenuPage --> Gast : "Even rustig aan, probeer het zo opnieuw."
 end
 
-OrderEndpoints -> AppDbContext : Guests()
-AppDbContext --> OrderEndpoints : AppUser (gast)
-
-OrderEndpoints -> AppDbContext : Events (lopend event)
-AppDbContext --> OrderEndpoints : Event
-opt geen lopend event
-  OrderEndpoints --> MenuPage : 409 Conflict
-  MenuPage --> Gast : "Er loopt nu geen event"
-end
-
-OrderEndpoints -> OrderEndpoints : aantal controleren (1 t/m 10)
-OrderEndpoints -> AppDbContext : Products (zichtbaar, met OptionGroups, Options, StockAmounts)
-AppDbContext --> OrderEndpoints : producten
-opt aantal klopt niet of product niet beschikbaar
+OrderEndpoints -> UserQueries : Guests(AppDbContext)
+UserQueries --> OrderEndpoints : AppUser (gast) of niets
+break geen gast met dit id
   OrderEndpoints --> MenuPage : 400 Bad Request
   MenuPage --> Gast : melding in de winkelwagen
 end
 
-opt gast niet 18+ en 18+-product in bestelling
+OrderEndpoints -> EventQueries : Running(Events)
+EventQueries --> OrderEndpoints : Event of niets
+break geen lopend event
+  OrderEndpoints --> MenuPage : 409 Conflict
+  MenuPage --> Gast : "Er loopt nu geen event"
+end
+
+break aantal is niet 1 t/m MaxItems (10)
+  OrderEndpoints --> MenuPage : 400 Bad Request
+  MenuPage --> Gast : "Maximaal 10 stuks per bestelling."
+end
+
+OrderEndpoints -> AppDbContext : Products (zichtbaar, met OptionGroups, Options, StockAmounts)
+AppDbContext --> OrderEndpoints : producten
+break product verborgen of verwijderd
+  OrderEndpoints --> MenuPage : 400 Bad Request
+  MenuPage --> Gast : "Een product is niet meer beschikbaar. Pas je wagen aan."
+end
+
+break 18+-product en gast is niet Is18Plus
   OrderEndpoints --> MenuPage : 403 Forbidden
   MenuPage --> Gast : "Deze bestelling bevat 18+-producten."
 end
 
+create Order
+OrderEndpoints -> Order : «create» (Status = New)
 loop per bestelregel
-  OrderEndpoints -> OrderEndpoints : opties controleren,\nOrderLine aanmaken,\nverbruik optellen
-  opt optie ontbreekt of hoort niet bij het product
+  OrderEndpoints -> Product : ChooseOptions(optionIds)
+  Product --> OrderEndpoints : gekozen Options of niets
+  break niet precies één optie per groep
     OrderEndpoints --> MenuPage : 400 Bad Request
-    MenuPage --> Gast : melding in de winkelwagen
+    MenuPage --> Gast : "Een product is niet meer beschikbaar. Pas je wagen aan."
   end
+  note over OrderEndpoints : verbruik per StockItem optellen
+  OrderEndpoints -> Order : AddLine(Product, Options, quantity)
 end
 
-OrderEndpoints -> AppDbContext : BeginTransactionAsync()
-OrderEndpoints -> AppDbContext : Events (loopt het event nog?)
+OrderEndpoints -> AppDbContext : Database.BeginTransactionAsync()
+create Transaction
+AppDbContext -> Transaction : «create»
+OrderEndpoints -> AppDbContext : Events (loopt het event nog? rij vergrendelen)
+AppDbContext --> OrderEndpoints : ja of nee
+break event is net gestopt
+  OrderEndpoints --> MenuPage : 409 Conflict
+  MenuPage --> Gast : "Er loopt nu geen event"
+end
 loop per gebruikt StockItem
   OrderEndpoints -> AppDbContext : StockItems (Quantity verlagen, minimaal 0)
 end
 OrderEndpoints -> AppDbContext : Orders (Order toevoegen)
 OrderEndpoints -> AppDbContext : SaveChangesAsync()
-note over OrderEndpoints, AppDbContext : transactie wordt gecommit: voorraad en bestelling samen of niets
+break zelfde Key is tegelijk opgeslagen (OrderKeyIndex)
+  OrderEndpoints -> Transaction : RollbackAsync()
+  OrderEndpoints -> AppDbContext : Orders (eerste bestelling)
+  OrderEndpoints --> MenuPage : 201 Created + eerste PlacedOrderDto
+  MenuPage -> Cart : clear()
+  MenuPage --> Gast : bevestiging met nummer
+end
+OrderEndpoints -> Transaction : CommitAsync()
+note over OrderEndpoints, Transaction : voorraad en bestelling samen opgeslagen, of niets
+OrderEndpoints -> Order : TotalCents
+Order --> OrderEndpoints : totaalbedrag
 OrderEndpoints --> MenuPage : 201 Created + PlacedOrderDto
+MenuPage -> Cart : clear()
 MenuPage --> Gast : bevestiging met nummer
 @enduml
