@@ -12,7 +12,7 @@
 		children,
 		...rest
 	}: HTMLButtonAttributes & {
-		variant?: 'primary' | 'secondary' | 'danger';
+		variant?: 'primary' | 'amber' | 'secondary' | 'danger';
 		icon?: IconName;
 		loading?: boolean;
 		href?: string;
@@ -26,7 +26,7 @@
 </script>
 
 {#snippet content()}
-	{#if icon}<Icon name={icon} size={18} />{/if}
+	{#if icon}<Icon name={icon} size={22} />{/if}
 	{@render children()}
 {/snippet}
 
@@ -51,36 +51,50 @@
 		justify-content: center;
 		gap: 0.5rem;
 		width: 100%;
-		min-height: 3rem;
-		padding: 0 1rem;
-		border-radius: var(--radius);
-		font-size: var(--size-button);
-		font-weight: 600;
+		min-height: 3.375rem;
+		padding: 0.25rem 1.25rem;
+		border: 0;
+		border-radius: var(--radius-button);
+		font-size: var(--size-large);
+		font-weight: 800;
+		line-height: 1.2;
+		text-align: center;
 		text-decoration: none;
 		cursor: pointer;
 	}
 
-	.button:disabled,
+	.button :global(svg) {
+		flex: none;
+	}
+
+	.primary {
+		background: var(--color-primary);
+		color: var(--color-on-primary);
+	}
+
+	.amber {
+		background: var(--color-amber);
+		color: var(--color-text);
+	}
+
+	.secondary {
+		background: var(--color-secondary);
+		color: var(--color-text);
+	}
+
+	.danger {
+		background: var(--color-danger-bg);
+		color: var(--color-danger);
+	}
+
 	.button[aria-disabled='true'] {
 		cursor: default;
 		opacity: 0.6;
 	}
 
-	.primary {
-		border: 0;
-		background: var(--color-primary);
-		color: var(--color-on-primary);
-	}
-
-	.secondary {
-		border: 1px solid var(--color-border);
-		background: var(--color-surface);
-		color: var(--color-text);
-	}
-
-	.danger {
-		border: 1px solid var(--color-danger);
-		background: var(--color-surface);
-		color: var(--color-danger);
+	.button:disabled {
+		background: var(--color-sunken);
+		color: var(--color-muted);
+		cursor: default;
 	}
 </style>

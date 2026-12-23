@@ -9,19 +9,21 @@
 </script>
 
 <p class="alert {variant}" role={variant === 'danger' ? 'alert' : 'status'}>
-	<Icon name={variant === 'ok' ? 'check' : 'alert'} size={20} />
+	<Icon name={variant === 'ok' ? 'check' : 'alert'} size={22} />
 	<span>{@render children()}</span>
 </p>
 
 <style>
 	.alert {
 		display: flex;
-		gap: 0.75rem;
+		align-items: center;
+		gap: 0.625rem;
 		margin: 0;
-		padding: 0.875rem 1rem;
+		padding: 0.75rem 0.875rem;
 		border-radius: var(--radius);
 		font-size: var(--size-small);
-		font-weight: 600;
+		font-weight: 800;
+		line-height: 1.35;
 	}
 
 	.danger {
@@ -35,10 +37,7 @@
 	}
 
 	.ok {
-		background: var(--color-sunken);
-	}
-
-	.ok :global(svg) {
+		background: var(--color-ok-bg);
 		color: var(--color-ok);
 	}
 

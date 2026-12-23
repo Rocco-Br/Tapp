@@ -12,7 +12,7 @@
 			href={item.href}
 			aria-current={isItemActive(page.url.pathname, item) ? 'page' : undefined}
 		>
-			<span class="icon"><Icon name={item.icon} /></span>
+			<Icon name={item.icon} size={22} stroke={2} />
 			{item.label}
 		</a>
 	{/each}
@@ -25,7 +25,7 @@
 		display: flex;
 		height: var(--tabbar-height);
 		padding-bottom: env(safe-area-inset-bottom);
-		border-top: 1px solid var(--color-border);
+		border-top: 2px solid var(--color-border);
 		background: var(--color-surface);
 	}
 
@@ -35,28 +35,21 @@
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 0.125rem;
+		gap: 0.1875rem;
 		color: var(--color-muted);
 		font-size: var(--size-tab);
-		font-weight: 500;
+		font-weight: 700;
 		text-decoration: none;
 	}
 
-	.icon {
-		display: grid;
-		place-items: center;
-		width: 3.5rem;
-		height: 1.75rem;
-		border-radius: 999px;
+	a:focus-visible {
+		border-radius: var(--radius);
+		outline-offset: -3px;
 	}
 
 	a[aria-current='page'] {
 		color: var(--color-text);
-		font-weight: 600;
-	}
-
-	a[aria-current='page'] .icon {
-		background: var(--color-accent-bg);
+		font-weight: 900;
 	}
 
 	@media (min-width: 64rem) {

@@ -34,42 +34,34 @@
 		margin: auto 0 0;
 		padding: 0;
 		border: 0;
-		border-radius: 1.25rem 1.25rem 0 0;
+		border-radius: var(--radius-panel) var(--radius-panel) 0 0;
 		background: var(--color-surface);
 		color: var(--color-text);
 	}
 
+	dialog[open] {
+		animation: rise 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+	}
+
+	@keyframes rise {
+		from {
+			translate: 0 2.5rem;
+		}
+	}
+
 	dialog::backdrop {
-		background: rgb(0 0 0 / 0.4);
+		background: var(--color-scrim);
 	}
 
 	.content {
-		padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
-	}
-
-	.content::before {
-		content: '';
-		display: block;
-		width: 2.5rem;
-		height: 0.25rem;
-		margin: -0.75rem auto 1rem;
-		border-radius: 999px;
-		background: var(--color-border);
+		padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
 	}
 
 	@media (min-width: 64rem) {
 		dialog {
-			width: 32.5rem;
+			width: 28.75rem;
 			margin: auto;
-			border-radius: 1.25rem;
-		}
-
-		.content {
-			padding: 2rem;
-		}
-
-		.content::before {
-			display: none;
+			border-radius: var(--radius-panel);
 		}
 	}
 </style>

@@ -1,40 +1,75 @@
+@font-face {
+	font-family: Nunito;
+	font-weight: 600 900;
+	font-display: swap;
+	src: url('./lib/fonts/nunito-latin.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
 	--color-bg: #ffffff;
 	--color-surface: #ffffff;
-	--color-sunken: #f5f5f5;
+	--color-panel: #f6f6f6;
+	--color-sunken: #f2f2f2;
 	--color-text: #111111;
-	--color-muted: #666666;
-	--color-border: #e5e5e5;
+	--color-muted: #5a5a5a;
+	--color-muted-strong: #3d3d3d;
+	--color-border: #eeeeee;
+	--color-control: #8a8a8a;
+	--color-focus: #1d4ed8;
+	--color-scrim: rgb(17 17 17 / 0.5);
+
 	--color-primary: #111111;
 	--color-on-primary: #ffffff;
-	--color-accent-bg: #f5f5f5;
-	--color-new-bg: #e8f0fe;
-	--color-new-text: #1d4ed8;
-	--color-warn-bg: #fdf1d8;
-	--color-warn-text: #8a4b08;
-	--color-danger-bg: #fdecea;
-	--color-danger: #b42318;
-	--color-ok: #15803d;
-	--color-neutral-bg: #f0f0f0;
-	--color-neutral-text: #525252;
+	--color-amber: #ef9f27;
+	--color-secondary: #eeeeee;
+	--color-accent-bg: #ffe7bf;
 
-	--size-h1: 1.75rem;
-	--size-h2: 1.375rem;
-	--size-h3: 1.125rem;
+	--color-warn-bg: #ffe7bf;
+	--color-warn-text: #111111;
+	--color-danger-bg: #fde3df;
+	--color-danger: #8f1b12;
+	--color-error: #b42318;
+	--color-ok-bg: #e4efd0;
+	--color-ok: #1f4d12;
+
+	--color-tint-beer: #ffe7bf;
+	--color-tint-wine: #fadce4;
+	--color-tint-soda: #d5eef7;
+	--color-tint-snack: #e4efd0;
+	--color-tint-coffee: #ead9cb;
+	--color-tint-other: #eeeeee;
+
+	--color-status-new: #d5eef7;
+	--color-status-preparing: #ffe7bf;
+	--color-status-served: #eeeeee;
+	--color-status-cancelled: #fde3df;
+
+	--size-h1: 2rem;
+	--size-h2: 1.6875rem;
+	--size-h3: 1.3125rem;
+	--size-h4: 1.1875rem;
+	--size-large: 1.0625rem;
 	--size-body: 1rem;
-	--size-button: 0.9375rem;
-	--size-small: 0.875rem;
-	--size-label: 0.8125rem;
-	--size-caption: 0.75rem;
-	--size-tab: 0.6875rem;
+	--size-small: 0.9375rem;
+	--size-label: 0.875rem;
+	--size-caption: 0.8125rem;
+	--size-tab: 0.75rem;
 
-	--radius: 0.75rem;
-	--tabbar-height: 4rem;
+	--radius: 1rem;
+	--radius-button: 1.125rem;
+	--radius-row: 1.375rem;
+	--radius-panel: 1.75rem;
+	--radius-pill: 999px;
+
+	--tabbar-height: 4.25rem;
 }
 
 @media (min-width: 64rem) {
 	:root {
-		--size-h1: 2rem;
+		--size-h1: 2.25rem;
 	}
 }
 
@@ -49,25 +84,33 @@ body {
 	background: var(--color-bg);
 	color: var(--color-text);
 	font-family:
-		Inter,
+		Nunito,
 		system-ui,
 		-apple-system,
 		'Segoe UI',
 		Roboto,
 		sans-serif;
 	font-size: var(--size-body);
-	line-height: 1.5;
+	font-weight: 600;
+	line-height: 1.4;
 }
 
 .app {
 	display: contents;
 }
 
-h1 {
-	margin: 0 0 1.5rem;
-	font-size: var(--size-h1);
-	font-weight: 700;
+h1,
+h2,
+h3 {
+	font-weight: 900;
 	line-height: 1.2;
+}
+
+h1 {
+	margin: 0 0 1rem;
+	font-size: var(--size-h1);
+	line-height: 1.1;
+	letter-spacing: -0.02em;
 }
 
 a {
@@ -82,34 +125,42 @@ textarea {
 	color: inherit;
 }
 
+:focus-visible {
+	outline: 3px solid var(--color-focus);
+	outline-offset: 2px;
+}
+
 .muted {
 	color: var(--color-muted);
 }
 
+.on-tint {
+	--color-muted: var(--color-muted-strong);
+	--color-secondary: var(--color-surface);
+	--badge-bg: var(--color-surface);
+}
+
 .card {
 	background: var(--color-surface);
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius);
+	border: 2px solid var(--color-border);
+	border-radius: var(--radius-panel);
 }
 
 .section-label {
 	margin: 1.5rem 0 0.5rem;
-	color: var(--color-muted);
-	font-size: var(--size-label);
-	font-weight: 700;
+	font-size: var(--size-h3);
 }
 
 .avatar {
 	display: inline-grid;
 	place-items: center;
 	flex: none;
-	width: 2rem;
-	height: 2rem;
+	width: 2.75rem;
+	height: 2.75rem;
 	border-radius: 50%;
-	background: var(--color-sunken);
-	font-size: var(--size-small);
-	font-weight: 600;
-	text-transform: uppercase;
+	background: var(--color-accent-bg);
+	font-size: 1.125rem;
+	font-weight: 900;
 }
 
 .sr-only {
@@ -119,4 +170,13 @@ textarea {
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+	}
 }

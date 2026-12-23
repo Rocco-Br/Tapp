@@ -66,19 +66,20 @@
 
 	label {
 		font-size: var(--size-label);
-		font-weight: 600;
+		font-weight: 800;
 	}
 
 	.control {
 		display: flex;
 		align-items: center;
-		border: 1px solid var(--color-border);
+		border: 2px solid var(--color-control);
 		border-radius: var(--radius);
 		background: var(--color-surface);
 	}
 
-	.control:focus-within {
-		border-color: var(--color-text);
+	.control:has(input:focus-visible, textarea:focus-visible) {
+		outline: 3px solid var(--color-focus);
+		outline-offset: 2px;
 	}
 
 	.control:has(input:read-only) {
@@ -87,7 +88,7 @@
 	}
 
 	.control.invalid {
-		border-color: var(--color-danger);
+		border-color: var(--color-error);
 	}
 
 	input,
@@ -100,7 +101,7 @@
 		border: 0;
 		border-radius: var(--radius);
 		background: transparent;
-		font-size: var(--size-body);
+		font-size: var(--size-large);
 		outline: none;
 	}
 
@@ -115,6 +116,7 @@
 		width: 2.75rem;
 		height: 2.75rem;
 		border: 0;
+		border-radius: var(--radius);
 		background: none;
 		color: var(--color-muted);
 		cursor: pointer;
@@ -125,8 +127,9 @@
 		align-items: center;
 		gap: 0.375rem;
 		margin: 0;
-		color: var(--color-danger);
-		font-size: var(--size-small);
+		color: var(--color-error);
+		font-size: var(--size-label);
+		font-weight: 700;
 	}
 
 	.error :global(svg) {
