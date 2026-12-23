@@ -208,10 +208,10 @@ public class EventTests(ApiFactory api) : IClassFixture<ApiFactory>
         var running = await RunEvent("Nu bezig");
         var client = await api.LoginAsAdmin();
 
-        var events = await client.GetFromJsonAsync<List<EventDto>>("/api/events");
+        var events = (await client.GetFromJsonAsync<List<EventDto>>("/api/events"))!;
 
-        Assert.All(events!, e => Assert.NotNull(e.EndedAt));
-        Assert.Equal(events!.OrderByDescending(e => e.StartedAt), events);
+        Assert.All(events, e => Assert.NotNull(e.EndedAt));
+        Assert.Equal(events.OrderByDescending(e => e.StartedAt), events);
         Assert.DoesNotContain(events, e => e.Id == running.Id);
         Assert.True(events.FindIndex(e => e.Id == newer.Id) < events.FindIndex(e => e.Id == older.Id));
     }

@@ -24,9 +24,9 @@ public class StockTests(ApiFactory api) : IClassFixture<ApiFactory>
         await api.CreateUser("stock-employee", Roles.Employee);
         var client = await api.LoginAs("stock-employee", "secret");
 
-        var items = await client.GetFromJsonAsync<List<StockItemDto>>("/api/stock");
+        var items = (await client.GetFromJsonAsync<List<StockItemDto>>("/api/stock"))!;
 
-        var names = items!.Select(i => i.Name).ToList();
+        var names = items.Select(i => i.Name).ToList();
         Assert.Equal(names.OrderBy(n => n, StringComparer.OrdinalIgnoreCase), names);
         Assert.Contains(new StockItemDto(tripel.Id, "Tripel", "fles", 4, 5), items);
         Assert.Contains(new StockItemDto(bier.Id, "bier", "fles", 24, 5), items);
@@ -61,7 +61,7 @@ public class StockTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var created = await response.Content.ReadFromJsonAsync<StockItemDto>();
         Assert.Equal(new StockItemDto(created!.Id, "Rum", "fles", 0, 2), created);
-        Assert.Contains(created, await client.GetFromJsonAsync<List<StockItemDto>>("/api/stock"));
+        Assert.Contains(created, (await client.GetFromJsonAsync<List<StockItemDto>>("/api/stock"))!);
     }
 
     [Theory]
@@ -169,7 +169,7 @@ public class StockTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, again.StatusCode);
-        Assert.DoesNotContain(await client.GetFromJsonAsync<List<StockItemDto>>("/api/stock"), i => i.Id == item.Id);
+        Assert.DoesNotContain((await client.GetFromJsonAsync<List<StockItemDto>>("/api/stock"))!, i => i.Id == item.Id);
     }
 
     private Task<List<StockLogEntry>> LogOf(int itemId) =>
@@ -261,11 +261,11 @@ public class StockTests(ApiFactory api) : IClassFixture<ApiFactory>
         await client.PostAsJsonAsync($"/api/stock/{item.Id}/corrections", new StockCorrectionRequest(12, "Startvoorraad"));
         await client.PostAsJsonAsync($"/api/stock/{item.Id}/corrections", new StockCorrectionRequest(-2, "Kapot"));
 
-        var log = await client.GetFromJsonAsync<List<StockLogEntryDto>>($"/api/stock/{item.Id}/log");
+        var log = (await client.GetFromJsonAsync<List<StockLogEntryDto>>($"/api/stock/{item.Id}/log"))!;
 
         Assert.Equal(
             [(-2, "Kapot", ApiFactory.AdminUsername), (12, "Startvoorraad", ApiFactory.AdminUsername)],
-            log!.Select(e => (e.Delta, e.Reason, e.User)));
+            log.Select(e => (e.Delta, e.Reason, e.User)));
         Assert.True(log[0].At >= log[1].At);
     }
 
