@@ -110,8 +110,10 @@
 			<option value={category}></option>
 		{/each}
 	</datalist>
-	<Switch label="Alleen 18+" name="is18Plus" checked={values?.is18Plus ?? false} />
-	<Switch label="Verborgen op het menu" name="isHidden" checked={values?.isHidden ?? false} />
+	<div class="switches">
+		<Switch label="Alleen 18+" name="is18Plus" checked={values?.is18Plus ?? false} />
+		<Switch label="Verborgen op het menu" name="isHidden" checked={values?.isHidden ?? false} />
+	</div>
 	<StockUsage
 		legend="Voorraadverbruik"
 		bind:rows={stockAmounts}
@@ -127,13 +129,18 @@
 <style>
 	form {
 		display: grid;
-		gap: 1.25rem;
+		gap: 1rem;
 	}
 
 	.pair {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 		align-items: start;
-		gap: 1rem;
+		gap: 0.75rem;
+	}
+
+	.switches {
+		display: grid;
+		gap: 0.25rem;
 	}
 </style>

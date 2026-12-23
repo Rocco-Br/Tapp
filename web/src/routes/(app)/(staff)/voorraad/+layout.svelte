@@ -47,50 +47,45 @@
 		<form role="search">
 			<SearchField label="Zoek voorraaditem" name="q" bind:value={query} />
 		</form>
-		<div class="card">
-			{#if items.length}
-				<div class="row head" aria-hidden="true">
-					<span class="name">Naam</span>
-					<span class="unit">Eenheid</span>
-					<span class="quantity">Hoeveelheid</span>
-				</div>
-				<ul>
-					{#each items as item (item.id)}
-						{@const label = stockLabel(item)}
-						{#snippet cells()}
-							<span class="name">{item.name}</span>
-							<span class="unit">{item.unit}</span>
-							<span class="quantity">{item.quantity.toLocaleString('nl-NL')}</span>
-							<span class="badge">
-								{#if label}<Badge tone="danger">{label}</Badge>{/if}
-							</span>
-						{/snippet}
-						<li class:low={label}>
-							{#if admin}
-								<a
-									class="row"
-									href="/voorraad/{item.id}"
-									aria-current={String(item.id) === page.params.id
-										? 'page'
-										: undefined}
-								>
-									{@render cells()}
-									<Icon name="chevron-right" />
-								</a>
-							{:else}
-								<div class="row">{@render cells()}</div>
-							{/if}
-						</li>
-					{/each}
-				</ul>
-			{:else}
-				<p class="empty muted">
-					{query.trim()
-						? `Geen resultaten voor '${query.trim()}'`
-						: 'Nog geen voorraaditems.'}
-				</p>
-			{/if}
-		</div>
+		{#if items.length}
+			<ul>
+				{#each items as item (item.id)}
+					{@const label = stockLabel(item)}
+					{@const current = String(item.id) === page.params.id}
+					{#snippet cells()}
+						<span class="name">
+							<strong>{item.name}</strong>
+							<span class="unit muted">{item.unit}</span>
+						</span>
+						{#if label}<Badge tone="danger">{label}</Badge>{/if}
+						<span class="quantity" class:low={label}>
+							{item.quantity.toLocaleString('nl-NL')}
+						</span>
+					{/snippet}
+					<li>
+						{#if admin}
+							<a
+								class="row"
+								class:on-tint={current}
+								href="/voorraad/{item.id}"
+								aria-current={current ? 'page' : undefined}
+							>
+								{@render cells()}
+								<Icon name="chevron-right" size={20} />
+							</a>
+						{:else}
+							<div class="row">{@render cells()}</div>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<p class="empty muted">
+				{query.trim()
+					? `Geen resultaten voor '${query.trim()}'`
+					: 'Nog geen voorraaditems.'}
+			</p>
+		{/if}
 	</section>
 
 	{#if admin}
@@ -105,9 +100,10 @@
 <style>
 	header {
 		display: flex;
-		align-items: flex-start;
+		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: 0.75rem;
+		margin-bottom: 0.875rem;
 	}
 
 	h1 {
@@ -115,86 +111,80 @@
 	}
 
 	header p {
-		margin: 0 0 1.5rem;
+		margin: 0.1875rem 0 0;
+		font-size: var(--size-small);
+	}
+
+	.new {
+		flex: none;
+	}
+
+	.new :global(.button) {
+		min-height: 3.125rem;
+		padding: 0.25rem 1.125rem 0.25rem 0.875rem;
+		font-size: var(--size-body);
+	}
+
+	.long {
+		display: none;
 	}
 
 	.list {
 		display: grid;
-		gap: 1rem;
+		gap: 0.875rem;
 	}
 
 	ul {
+		display: grid;
+		gap: 0.125rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.row {
-		display: grid;
-		grid-template-columns: 1fr auto auto auto;
-		grid-template-areas: 'name badge quantity chevron' 'unit badge quantity chevron';
+		display: flex;
 		align-items: center;
-		column-gap: 0.75rem;
-		padding: 0.75rem 1rem;
-		color: inherit;
+		gap: 0.75rem;
+		min-height: 3.75rem;
+		padding: 0.5rem 0.875rem;
+		border-radius: var(--radius-row);
 		text-decoration: none;
-	}
-
-	li + li {
-		border-top: 1px solid var(--color-border);
-	}
-
-	.head {
-		display: none;
-	}
-
-	.name {
-		grid-area: name;
-		font-weight: 600;
-		overflow-wrap: anywhere;
-	}
-
-	.unit {
-		grid-area: unit;
-		color: var(--color-muted);
-		font-size: var(--size-small);
-	}
-
-	.quantity {
-		grid-area: quantity;
-		font-size: var(--size-h3);
-		font-weight: 700;
-		font-variant-numeric: tabular-nums;
-		text-align: right;
-	}
-
-	.low .quantity {
-		color: var(--color-danger);
-	}
-
-	.badge {
-		grid-area: badge;
-	}
-
-	.row > :global(svg) {
-		grid-area: chevron;
-		color: var(--color-muted);
 	}
 
 	.row[aria-current='page'] {
 		background: var(--color-accent-bg);
-		box-shadow: inset 3px 0 var(--color-primary);
 	}
 
-	.new {
-		position: fixed;
-		right: 1rem;
-		bottom: calc(var(--tabbar-height) + 1rem);
-		z-index: 1;
+	.row > :global(svg) {
+		flex: none;
 	}
 
-	.long {
-		display: none;
+	.name {
+		flex: 1;
+		min-width: 0;
+		font-size: var(--size-large);
+		overflow-wrap: anywhere;
+	}
+
+	strong {
+		font-weight: 800;
+	}
+
+	.unit {
+		font-size: var(--size-small);
+	}
+
+	.quantity {
+		min-width: 1.875rem;
+		font-size: var(--size-h4);
+		font-weight: 900;
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+	}
+
+	.low {
+		color: var(--color-danger);
 	}
 
 	.empty {
@@ -204,10 +194,6 @@
 	}
 
 	@media (max-width: 63.999rem) {
-		.admin .list {
-			padding-bottom: 4.5rem;
-		}
-
 		.stock:not(.detail) .panel,
 		.detail header,
 		.detail .list {
@@ -218,17 +204,18 @@
 	@media (min-width: 64rem) {
 		.admin {
 			display: grid;
-			grid-template-columns: minmax(0, 17fr) minmax(0, 11fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: start;
 			gap: 0 2rem;
 		}
 
 		header {
 			grid-column: 1 / -1;
+			margin-bottom: 1.125rem;
 		}
 
-		.new {
-			position: static;
+		.new :global(.button) {
+			padding: 0.25rem 1.25rem;
 		}
 
 		.short {
@@ -239,51 +226,8 @@
 			display: inline;
 		}
 
-		.row > :global(svg) {
-			display: none;
-		}
-
-		.row {
-			grid-template-columns: 7fr 5fr 3fr 3fr;
-			grid-template-areas: 'name unit quantity badge';
-			min-height: 3.25rem;
-			padding: 0 1rem;
-		}
-
-		.head {
-			display: grid;
-			min-height: 2.75rem;
-			border-bottom: 1px solid var(--color-border);
-			color: var(--color-muted);
-			font-size: var(--size-caption);
-		}
-
-		.head .name,
-		.head .quantity {
-			font-size: inherit;
-			font-weight: 500;
-		}
-
-		.head .unit {
-			color: inherit;
-			font-size: inherit;
-		}
-
-		.unit {
-			font-size: var(--size-body);
-		}
-
-		.quantity {
-			font-size: var(--size-body);
-			font-weight: 600;
-		}
-
-		.low .quantity {
-			color: inherit;
-		}
-
-		.badge {
-			justify-self: end;
+		.stock:not(.admin) .list {
+			max-width: 45rem;
 		}
 	}
 </style>

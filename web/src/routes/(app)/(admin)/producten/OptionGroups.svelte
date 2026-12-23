@@ -20,18 +20,10 @@
 </script>
 
 <section aria-labelledby="{id}-title" aria-describedby={error ? `${id}-error` : undefined}>
-	<div class="head">
+	<div>
 		<h3 id="{id}-title">Optiegroepen</h3>
-		<button
-			type="button"
-			class="add"
-			aria-label="Groep toevoegen"
-			onclick={() => groups.push({ id: null, name: '', options: [newOption()] })}
-		>
-			<Icon name="plus" size={18} />Groep
-		</button>
+		<p class="muted hint">De gast kiest één optie per groep.</p>
 	</div>
-	<p class="muted hint">De gast kiest één optie per groep.</p>
 	{#if error}
 		<p class="error" id="{id}-error"><Icon name="alert" size={16} />{error}</p>
 	{/if}
@@ -52,7 +44,7 @@
 					aria-label="Optiegroep {group.name || g + 1} verwijderen"
 					onclick={() => groups.splice(g, 1)}
 				>
-					<Icon name="trash" size={20} />
+					<Icon name="trash" size={22} stroke={2.8} />
 				</button>
 			</div>
 			{#each group.options as option, o (option)}
@@ -71,13 +63,14 @@
 							aria-label="Optie {option.name || o + 1} verwijderen"
 							onclick={() => group.options.splice(o, 1)}
 						>
-							<Icon name="trash" size={20} />
+							<Icon name="trash" size={22} stroke={2.8} />
 						</button>
 					</div>
 					<StockUsage
 						legend="Voorraadverbruik {option.name || `optie ${o + 1}`}"
 						bind:rows={option.stockAmounts}
 						{stockItems}
+						nested
 					/>
 				</div>
 			{/each}
@@ -87,57 +80,59 @@
 				aria-label="Optie toevoegen"
 				onclick={() => group.options.push(newOption())}
 			>
-				<Icon name="plus" size={18} />Optie
+				<Icon name="plus" size={20} stroke={2.8} />Optie
 			</button>
 		</fieldset>
 	{/each}
+	<button
+		type="button"
+		class="add"
+		aria-label="Groep toevoegen"
+		onclick={() => groups.push({ id: null, name: '', options: [newOption()] })}
+	>
+		<Icon name="plus" size={20} stroke={2.8} />Groep
+	</button>
 </section>
 
 <style>
 	section {
 		display: grid;
-		gap: 0.75rem;
-	}
-
-	.head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
+		gap: 0.875rem;
 	}
 
 	h3 {
 		margin: 0;
-		font-size: var(--size-body);
+		font-size: var(--size-h4);
 	}
 
 	.hint {
-		margin: -0.75rem 0 0;
-		font-size: var(--size-small);
+		margin: -1rem 0 0;
+		font-size: var(--size-label);
 	}
 
 	.group {
 		display: grid;
-		gap: 1rem;
+		gap: 0.875rem;
 		min-width: 0;
 		margin: 0;
 		padding: 1rem;
 		border: 0;
-		border-radius: var(--radius);
-		background: var(--color-sunken);
+		border-radius: 1.5rem;
+		background: var(--color-panel);
 	}
 
 	.option {
 		display: grid;
 		gap: 0.5rem;
-		padding-top: 1rem;
-		border-top: 1px solid var(--color-border);
+		padding-top: 0.75rem;
+		border-top: 2px solid color-mix(in srgb, var(--color-text) 8%, var(--color-panel));
 	}
 
 	.line {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: end;
-		gap: 0.5rem;
+		gap: 0.375rem;
 	}
 
 	.icon,
@@ -145,23 +140,28 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.25rem;
 		min-width: 2.75rem;
 		min-height: 2.75rem;
 		border: 0;
-		background: none;
+		border-radius: var(--radius-pill);
 		cursor: pointer;
 	}
 
 	.icon {
-		color: var(--color-muted);
+		width: 3.25rem;
+		height: 3.25rem;
+		padding: 0;
+		background: none;
+		color: var(--color-danger);
 	}
 
 	.add {
+		gap: 0.375rem;
 		justify-self: start;
-		padding: 0 0.25rem;
+		padding: 0 1rem 0 0.625rem;
+		background: var(--color-secondary);
 		font-size: var(--size-small);
-		font-weight: 600;
+		font-weight: 800;
 	}
 
 	.error {
@@ -169,7 +169,12 @@
 		align-items: center;
 		gap: 0.375rem;
 		margin: 0;
-		color: var(--color-danger);
-		font-size: var(--size-small);
+		color: var(--color-error);
+		font-size: var(--size-label);
+		font-weight: 700;
+	}
+
+	.error :global(svg) {
+		flex: none;
 	}
 </style>

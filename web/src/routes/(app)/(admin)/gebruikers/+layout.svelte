@@ -37,46 +37,39 @@
 		<form role="search">
 			<SearchField label="Zoek gebruiker" name="q" bind:value={query} />
 		</form>
-		<div class="card">
-			{#if users.length}
-				<div class="row head" aria-hidden="true">
-					<span class="name">Gebruikersnaam</span>
-					<span class="role">Rol</span>
-					<span class="age">18+</span>
-				</div>
-				<ul>
-					{#each users as user (user.id)}
-						<li>
-							<a
-								class="row"
-								href="/gebruikers/{user.id}"
-								aria-current={user.id === page.params.id ? 'page' : undefined}
-							>
-								<span class="avatar" aria-hidden="true">{user.username[0]}</span>
+		{#if users.length}
+			<ul>
+				{#each users as user (user.id)}
+					{@const current = user.id === page.params.id}
+					<li>
+						<a
+							class="row"
+							class:on-tint={current}
+							href="/gebruikers/{user.id}"
+							aria-current={current ? 'page' : undefined}
+						>
+							<span class="avatar" aria-hidden="true">{user.username[0]}</span>
+							<span class="user">
 								<span class="name">
 									{user.username}{#if user.username === data.user.username}&nbsp;(jij){/if}
 								</span>
-								<span class="role">{roleLabels[user.role]}</span>
-								<span class="age">
-									{#if user.is18Plus}
-										<Badge>18+</Badge>
-									{:else}
-										<Badge tone="warn">Onder 18</Badge>
-									{/if}
-								</span>
-								<Icon name="chevron-right" />
-							</a>
-						</li>
-					{/each}
-				</ul>
-			{:else}
-				<p class="empty muted">
-					{query.trim()
-						? `Geen resultaten voor '${query.trim()}'`
-						: 'Nog geen gebruikers.'}
-				</p>
-			{/if}
-		</div>
+								<span class="role muted">{roleLabels[user.role]}</span>
+							</span>
+							{#if user.is18Plus}
+								<Badge>18+</Badge>
+							{:else}
+								<Badge tone="danger">Onder 18</Badge>
+							{/if}
+							<Icon name="chevron-right" size={20} />
+						</a>
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<p class="empty muted">
+				{query.trim() ? `Geen resultaten voor '${query.trim()}'` : 'Nog geen gebruikers.'}
+			</p>
+		{/if}
 	</section>
 
 	<section class="panel">
@@ -87,9 +80,10 @@
 <style>
 	header {
 		display: flex;
-		align-items: flex-start;
+		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: 0.75rem;
+		margin-bottom: 0.875rem;
 	}
 
 	h1 {
@@ -97,80 +91,77 @@
 	}
 
 	header p {
-		margin: 0 0 1.5rem;
+		margin: 0.1875rem 0 0;
+		font-size: var(--size-small);
+	}
+
+	.new {
+		flex: none;
+	}
+
+	.new :global(.button) {
+		min-height: 3.125rem;
+		padding: 0.25rem 1.125rem 0.25rem 0.875rem;
+		font-size: var(--size-body);
+	}
+
+	.long {
+		display: none;
 	}
 
 	.list {
 		display: grid;
-		gap: 1rem;
+		gap: 0.875rem;
 	}
 
 	ul {
+		display: grid;
+		gap: 0.125rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.row {
-		display: grid;
-		grid-template-columns: auto 1fr auto auto;
-		grid-template-areas: 'avatar name age chevron' 'avatar role age chevron';
+		display: flex;
 		align-items: center;
-		column-gap: 0.875rem;
-		padding: 0.75rem 1rem;
-		color: inherit;
+		gap: 0.875rem;
+		min-height: 4.125rem;
+		padding: 0.5rem 0.75rem;
+		border-radius: var(--radius-row);
 		text-decoration: none;
-	}
-
-	li + li {
-		border-top: 1px solid var(--color-border);
-	}
-
-	.head {
-		display: none;
-	}
-
-	.avatar {
-		grid-area: avatar;
-		width: 2.25rem;
-		height: 2.25rem;
-	}
-
-	.name {
-		grid-area: name;
-		font-weight: 600;
-		overflow-wrap: anywhere;
-	}
-
-	.role {
-		grid-area: role;
-		color: var(--color-muted);
-		font-size: var(--size-small);
-	}
-
-	.age {
-		grid-area: age;
-	}
-
-	.row > :global(svg) {
-		grid-area: chevron;
-		color: var(--color-muted);
 	}
 
 	.row[aria-current='page'] {
 		background: var(--color-accent-bg);
-		box-shadow: inset 3px 0 var(--color-primary);
 	}
 
-	.new {
-		position: fixed;
-		right: 1rem;
-		bottom: calc(var(--tabbar-height) + 1rem);
-		z-index: 1;
+	.row[aria-current='page'] .avatar {
+		background: var(--color-amber);
 	}
 
-	.long {
-		display: none;
+	.row > :global(svg) {
+		flex: none;
+	}
+
+	.user {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.name,
+	.role {
+		display: block;
+	}
+
+	.name {
+		font-size: var(--size-large);
+		font-weight: 800;
+		overflow-wrap: anywhere;
+	}
+
+	.role {
+		font-size: var(--size-small);
 	}
 
 	.empty {
@@ -180,10 +171,6 @@
 	}
 
 	@media (max-width: 63.999rem) {
-		.list {
-			padding-bottom: 4.5rem;
-		}
-
 		.users:not(.detail) .panel,
 		.detail header,
 		.detail .list {
@@ -194,17 +181,18 @@
 	@media (min-width: 64rem) {
 		.users {
 			display: grid;
-			grid-template-columns: minmax(0, 17fr) minmax(0, 11fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: start;
 			gap: 0 2rem;
 		}
 
 		header {
 			grid-column: 1 / -1;
+			margin-bottom: 1.125rem;
 		}
 
-		.new {
-			position: static;
+		.new :global(.button) {
+			padding: 0.25rem 1.25rem;
 		}
 
 		.short {
@@ -213,39 +201,6 @@
 
 		.long {
 			display: inline;
-		}
-
-		.row {
-			grid-template-columns: 7fr 5fr 5fr;
-			grid-template-areas: 'name role age';
-			min-height: 3.25rem;
-			padding: 0 1rem;
-		}
-
-		.head {
-			display: grid;
-			min-height: 2.75rem;
-			border-bottom: 1px solid var(--color-border);
-			color: var(--color-muted);
-			font-size: var(--size-caption);
-		}
-
-		.head .name {
-			font-weight: 500;
-		}
-
-		.head .role {
-			color: inherit;
-			font-size: inherit;
-		}
-
-		.avatar,
-		.row > :global(svg) {
-			display: none;
-		}
-
-		.role {
-			font-size: var(--size-body);
 		}
 	}
 </style>

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import StatusGlass from '#lib/components/StatusGlass.svelte';
+
 	type Event = { id: number; name: string; startedAt: string; endedAt: string | null };
 
 	let { events }: { events: Event[] } = $props();
@@ -25,115 +27,67 @@
 
 <section aria-labelledby="previous-events">
 	<h2 id="previous-events">Eerdere events</h2>
-	<div class="card">
-		{#if events.length}
-			<div class="row head" aria-hidden="true">
-				<span>Naam</span><span>Datum</span><span>Duur</span>
-			</div>
-			<ul>
-				{#each events as event (event.id)}
-					<li class="row">
+	{#if events.length}
+		<ul>
+			{#each events as event (event.id)}
+				<li>
+					<StatusGlass level="full" height={34} />
+					<span class="event">
 						<span class="name">{event.name}</span>
-						<time class="date" datetime={event.startedAt}>
+						<time class="muted" datetime={event.startedAt}>
 							{date.format(new Date(event.startedAt))}
 						</time>
-						<span class="duration">{duration(event)}</span>
-					</li>
-				{/each}
-			</ul>
-		{:else}
-			<p class="empty muted">Nog geen eerdere events.</p>
-		{/if}
-	</div>
+					</span>
+					<span class="duration">{duration(event)}</span>
+				</li>
+			{/each}
+		</ul>
+	{:else}
+		<p class="empty muted">Nog geen eerdere events.</p>
+	{/if}
 </section>
 
 <style>
 	h2 {
-		margin: 0 0 0.5rem;
-		color: var(--color-muted);
-		font-size: var(--size-label);
-		font-weight: 700;
+		margin: 0;
+		font-size: var(--size-h3);
 	}
 
 	ul {
-		margin: 0;
+		margin: 0.375rem 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.row {
-		display: grid;
-		grid-template-columns: 1fr auto;
-		grid-template-areas: 'name name' 'date duration';
-		column-gap: 0.75rem;
-		padding: 0.75rem 1rem;
-	}
-
-	li + li {
-		border-top: 1px solid var(--color-border);
-	}
-
-	.head {
-		display: none;
-	}
-
-	.name {
-		grid-area: name;
-		font-weight: 600;
-		overflow-wrap: anywhere;
-	}
-
-	.date,
-	.duration {
-		color: var(--color-muted);
+	li {
+		display: flex;
+		align-items: center;
+		gap: 0.875rem;
+		padding: 0.875rem 0.25rem;
+		border-bottom: 2px solid var(--color-border);
 		font-size: var(--size-small);
 	}
 
-	.date {
-		grid-area: date;
+	.event {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.name {
+		display: block;
+		font-size: var(--size-large);
+		font-weight: 800;
+		overflow-wrap: anywhere;
 	}
 
 	.duration {
-		grid-area: duration;
+		font-weight: 700;
+		white-space: nowrap;
 	}
 
 	.empty {
 		margin: 0;
 		padding: 2rem 1rem;
 		text-align: center;
-	}
-
-	@media (min-width: 64rem) {
-		h2 {
-			margin-bottom: 1rem;
-			color: var(--color-text);
-			font-size: var(--size-h3);
-		}
-
-		.row {
-			grid-template-columns: 9fr 7fr 4fr;
-			grid-template-areas: none;
-			align-items: center;
-			min-height: 3.25rem;
-			padding: 0 1rem;
-		}
-
-		.row > * {
-			grid-area: auto;
-		}
-
-		.head {
-			display: grid;
-			min-height: 2.75rem;
-			border-bottom: 1px solid var(--color-border);
-			color: var(--color-muted);
-			font-size: var(--size-caption);
-			font-weight: 500;
-		}
-
-		.date,
-		.duration {
-			font-size: var(--size-body);
-		}
 	}
 </style>

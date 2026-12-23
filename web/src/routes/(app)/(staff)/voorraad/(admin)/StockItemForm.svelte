@@ -42,32 +42,43 @@
 		value={values?.name ?? ''}
 		error={errors?.name}
 	/>
-	<TextField
-		label="Eenheid"
-		name="unit"
-		autocomplete="off"
-		placeholder="fles, stuk, ml"
-		required
-		maxlength={50}
-		value={values?.unit ?? ''}
-		error={errors?.unit}
-	/>
-	<TextField
-		label="Bijna op bij"
-		name="lowAt"
-		type="number"
-		inputmode="numeric"
-		min={0}
-		required
-		value={values?.lowAt ?? 5}
-		error={errors?.lowAt}
-	/>
-	<Button loading={submitting}>{submitting ? 'Bezig met opslaan…' : 'Opslaan'}</Button>
+	<div class="fields" class:pair={action}>
+		<TextField
+			label="Eenheid"
+			name="unit"
+			autocomplete="off"
+			placeholder="fles, stuk, ml"
+			required
+			maxlength={50}
+			value={values?.unit ?? ''}
+			error={errors?.unit}
+		/>
+		<TextField
+			label="Bijna op bij"
+			name="lowAt"
+			type="number"
+			inputmode="numeric"
+			min={0}
+			required
+			value={values?.lowAt ?? 5}
+			error={errors?.lowAt}
+		/>
+	</div>
+	<Button variant={action ? 'secondary' : 'primary'} loading={submitting}>
+		{submitting ? 'Bezig met opslaan…' : 'Opslaan'}
+	</Button>
 </form>
 
 <style>
-	form {
+	form,
+	.fields {
 		display: grid;
-		gap: 1.25rem;
+		gap: 1rem;
+	}
+
+	.pair {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+		gap: 0.75rem;
 	}
 </style>
