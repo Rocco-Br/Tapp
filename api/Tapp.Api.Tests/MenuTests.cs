@@ -17,7 +17,10 @@ public class MenuTests(ApiFactory api) : IClassFixture<ApiFactory>
             var stock = new StockItem { Name = "Cola", Unit = "blik", Quantity = 1 };
             db.StockItems.Add(stock);
             await db.SaveChangesAsync();
-            var beer = new Product { Name = "Hertog Jan", Category = "Bier", PriceCents = 300, Is18Plus = true };
+            var picture = new ProductPicture { ContentType = "image/png", Bytes = [1] };
+            db.ProductPictures.Add(picture);
+            await db.SaveChangesAsync();
+            var beer = new Product { Name = "Hertog Jan", Category = "Bier", PriceCents = 300, Is18Plus = true, PictureId = picture.Id };
             var cola = new Product
             {
                 Name = "Frisdrank",
@@ -46,9 +49,9 @@ public class MenuTests(ApiFactory api) : IClassFixture<ApiFactory>
         var group = cola.OptionGroups[0];
         Assert.Equivalent(new List<MenuCategoryDto>
         {
-            new("Bier", [new(beer.Id, "Hertog Jan", "", 300, true, false, [])]),
+            new("Bier", [new(beer.Id, "Hertog Jan", "", 300, true, false, [], beer.PictureId)]),
             new("fris", [new(cola.Id, "Frisdrank", "Koud", 250, false, false, [new(group.Id, "Smaak",
-                [new(group.Options[0].Id, "Cola", false), new(group.Options[1].Id, "Fanta", false)])])]),
+                [new(group.Options[0].Id, "Cola", false), new(group.Options[1].Id, "Fanta", false)])], null)]),
         }, menu, strict: true);
         Assert.DoesNotContain("stockAmounts", await client.GetStringAsync("/api/menu"));
     }

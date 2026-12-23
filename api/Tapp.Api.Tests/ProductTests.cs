@@ -30,7 +30,7 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         var seeded = new[] { "Nacho's", "bitterballen", "Spa rood" };
         Assert.Equal(["Spa rood", "bitterballen", "Nacho's"], products!.Select(p => p.Name).Where(seeded.Contains));
-        Assert.Equivalent(new ProductDto(nachos.Id, "Nacho's", "", "Snacks", 600, false, true, [], []),
+        Assert.Equivalent(new ProductDto(nachos.Id, "Nacho's", "", "Snacks", 600, false, true, [], [], null),
             products.Single(p => p.Id == nachos.Id), strict: true);
     }
 
@@ -69,7 +69,7 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var created = await response.Content.ReadFromJsonAsync<ProductDto>();
-        Assert.Equivalent(new ProductDto(created!.Id, "Rum-cola", "Met ijs", "Mix", 650, true, false, [], []), created, strict: true);
+        Assert.Equivalent(new ProductDto(created!.Id, "Rum-cola", "Met ijs", "Mix", 650, true, false, [], [], null), created, strict: true);
         Assert.Contains((await client.GetFromJsonAsync<List<ProductDto>>("/api/products"))!, p => p.Id == created.Id);
     }
 
@@ -118,7 +118,7 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
             Request("Bier", "Bier", 300, "Van de tap", is18Plus: true, isHidden: true));
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equivalent(new ProductDto(product.Id, "Bier", "Van de tap", "Bier", 300, true, true, [], []),
+        Assert.Equivalent(new ProductDto(product.Id, "Bier", "Van de tap", "Bier", 300, true, true, [], [], null),
             await response.Content.ReadFromJsonAsync<ProductDto>(), strict: true);
     }
 

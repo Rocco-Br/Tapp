@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace Tapp.Api.Data;
 
@@ -21,7 +22,15 @@ public class Product
 
     public bool IsHidden { get; set; }
 
+    public Guid? PictureId { get; set; }
+
     public List<StockAmount> StockAmounts { get; set; } = [];
 
     public List<OptionGroup> OptionGroups { get; set; } = [];
+}
+
+public static class ProductQueries
+{
+    public static IQueryable<Product> LockProduct(this AppDbContext db, int id) =>
+        db.Products.FromSql($"SELECT * FROM \"Products\" WHERE \"Id\" = {id} FOR UPDATE");
 }
