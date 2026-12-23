@@ -1,4 +1,4 @@
-namespace Tapp.Api.Auth;
+namespace Tapp.Api.Data;
 
 public static class Roles
 {
@@ -7,10 +7,4 @@ public static class Roles
     public const string Guest = "Guest";
 
     public static readonly string[] All = [Admin, Employee, Guest];
-}
-
-public static class Policies
-{
-    public const string Admin = "Admin";
-    public const string Staff = "Staff";
 }

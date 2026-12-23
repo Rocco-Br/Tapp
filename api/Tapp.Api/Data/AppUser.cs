@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Identity;
-using Tapp.Api.Auth;
 
 namespace Tapp.Api.Data;
 
