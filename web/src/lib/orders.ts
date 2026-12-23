@@ -21,14 +21,6 @@ export const glassLevels = {
 
 export const isOpen = (order: Order) => order.status === 'New' || order.status === 'Preparing';
 
-export const itemsText = (order: Order) =>
-	order.lines
-		.map(
-			(line) =>
-				`${line.quantity}× ${line.productName}${line.optionsText ? ` (${line.optionsText})` : ''}`
-		)
-		.join(', ');
-
 export const minutesWaiting = (order: Order, now: number) =>
 	Math.floor((now - Date.parse(order.createdAt)) / 60_000);
 
