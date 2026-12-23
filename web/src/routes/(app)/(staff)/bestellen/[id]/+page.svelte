@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Icon from '#lib/components/Icon.svelte';
 	import OrderMenu from '#lib/components/OrderMenu.svelte';
 	import type { PageProps } from './$types';
 
@@ -18,7 +17,7 @@
 		guest={data.guest.username}
 	>
 		<div class="bar">
-			<Icon name="user" size={20} />
+			<span class="avatar" aria-hidden="true">{data.guest.username[0]}</span>
 			<h1>
 				Je bestelt namens {data.guest.username} ({data.guest.is18Plus ? '18+' : 'onder 18'})
 			</h1>
@@ -32,34 +31,53 @@
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
-		margin-bottom: 1rem;
-		padding: 0 1rem 0 0.75rem;
-		border-radius: var(--radius);
-		background: var(--color-sunken);
-		font-size: var(--size-small);
-		font-weight: 600;
+		margin-bottom: 0.375rem;
+		padding: 0.625rem 0.75rem;
+		border-radius: var(--radius-row);
+		background: var(--color-primary);
+		color: var(--color-on-primary);
 	}
 
-	.bar > :global(svg) {
-		flex: none;
+	.avatar {
+		width: 2.5rem;
+		height: 2.5rem;
+		background: var(--color-amber);
+		color: var(--color-text);
+		font-size: var(--size-large);
 	}
 
 	h1 {
 		flex: 1;
 		min-width: 0;
 		margin: 0;
-		padding: 0.5rem 0;
-		font-size: inherit;
-		font-weight: inherit;
-		line-height: inherit;
+		font-size: var(--size-large);
+		font-weight: 800;
+		line-height: 1.25;
+		letter-spacing: normal;
 		overflow-wrap: anywhere;
 	}
 
 	a {
 		display: flex;
+		flex: none;
 		align-items: center;
 		min-height: 2.75rem;
+		padding: 0 0.875rem;
+		border-radius: var(--radius-pill);
+		background: var(--color-surface);
+		color: var(--color-text);
+		font-size: var(--size-small);
+		font-weight: 800;
 		text-decoration: none;
-		white-space: nowrap;
+	}
+
+	a:focus-visible {
+		outline-offset: -4px;
+	}
+
+	@media (min-width: 64rem) {
+		a {
+			display: none;
+		}
 	}
 </style>

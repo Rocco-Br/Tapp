@@ -74,12 +74,13 @@
 					<SearchField label="Zoek gast" name="q" bind:value={query} />
 				</form>
 			{/if}
-			<div class="card">
+			<div>
 				{#if guests.length}
 					<ul>
 						{#each guests as guest (guest.id)}
 							<li>
 								<a
+									class:on-tint={guest.id === page.params.id}
 									href="/bestellen/{guest.id}"
 									aria-current={guest.id === page.params.id ? 'page' : undefined}
 								>
@@ -90,9 +91,9 @@
 									{#if guest.is18Plus}
 										<Badge>18+</Badge>
 									{:else}
-										<Badge tone="warn">Onder 18</Badge>
+										<Badge tone="danger">Onder 18</Badge>
 									{/if}
-									<Icon name="chevron-right" />
+									<Icon name="chevron-right" size={22} />
 								</a>
 							</li>
 						{/each}
@@ -132,79 +133,87 @@
 </Sheet>
 
 <style>
+	.guests {
+		display: grid;
+		gap: 0.875rem;
+	}
+
 	.title {
-		margin-bottom: 0.25rem;
-		font-size: var(--size-h1);
-		font-weight: 700;
-		line-height: 1.2;
+		margin: 0;
+		font-size: 2rem;
+		font-weight: 900;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
 	}
 
 	header p {
-		margin: 0;
+		margin: 0.1875rem 0 0;
 		font-size: var(--size-small);
 	}
 
-	.guests {
-		display: grid;
-		gap: 1rem;
-	}
-
 	ul {
+		display: grid;
+		gap: 0.125rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-
-	li + li {
-		border-top: 1px solid var(--color-border);
 	}
 
 	a {
 		display: flex;
 		align-items: center;
 		gap: 0.875rem;
-		min-height: 3.75rem;
-		padding: 0.5rem 1rem;
+		min-height: 4rem;
+		padding: 0.5rem 0.875rem;
+		border-radius: var(--radius-row);
+		font-size: 1.125rem;
+		font-weight: 800;
 		text-decoration: none;
 	}
 
 	a[aria-current='page'] {
 		background: var(--color-accent-bg);
-		box-shadow: inset 3px 0 var(--color-primary);
+	}
+
+	a[aria-current='page'] .avatar {
+		background: var(--color-amber);
 	}
 
 	.name {
 		flex: 1;
 		min-width: 0;
-		font-weight: 600;
 		overflow-wrap: anywhere;
 	}
 
 	a > :global(svg) {
 		flex: none;
-		color: var(--color-muted);
 	}
 
 	.empty {
 		margin: 0;
-		padding: 2rem 1rem;
+		padding: 2.5rem 1.25rem;
+		border-radius: var(--radius-panel);
+		background: var(--color-panel);
 		text-align: center;
+		overflow-wrap: anywhere;
 	}
 
 	h2 {
-		margin: 0 0 0.5rem;
-		font-size: var(--size-h3);
+		margin: 0.375rem 0 0.875rem;
+		font-size: var(--size-h2);
 	}
 
 	h2 + p {
-		margin: 0 0 1.5rem;
-		font-size: var(--size-small);
+		margin: 0 0 1.25rem;
+		color: var(--color-muted-strong);
+		font-size: var(--size-large);
+		overflow-wrap: anywhere;
 	}
 
 	.buttons {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 0.75rem;
+		gap: 0.625rem;
 	}
 
 	@media (max-width: 63.999rem) {
@@ -216,15 +225,18 @@
 
 	@media (min-width: 64rem) {
 		.behalf {
-			display: grid;
-			grid-template-columns: 21.25rem minmax(0, 1fr);
-			align-items: start;
+			display: flex;
+			align-items: flex-start;
 			gap: 2rem;
 		}
 
-		header p,
-		a > :global(svg) {
-			display: none;
+		.guests {
+			flex: 1 1 18.75rem;
+		}
+
+		.order {
+			flex: 3 1 30rem;
+			min-width: 0;
 		}
 	}
 </style>
