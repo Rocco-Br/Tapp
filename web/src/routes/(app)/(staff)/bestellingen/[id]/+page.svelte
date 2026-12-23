@@ -141,7 +141,7 @@
 		align-items: center;
 		gap: 0.25rem;
 		min-height: 2.75rem;
-		margin: -0.75rem 0 0.5rem -0.5rem;
+		margin: 0 0 0.5rem -0.5rem;
 		font-weight: 500;
 		text-decoration: none;
 	}

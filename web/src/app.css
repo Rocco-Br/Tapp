@@ -64,6 +64,7 @@
 	--radius-panel: 1.75rem;
 	--radius-pill: 999px;
 
+	--page-side: clamp(1.125rem, 2.5vw, 2rem);
 	--tabbar-height: 4.25rem;
 }
 

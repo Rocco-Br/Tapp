@@ -23,7 +23,7 @@
 		align-items: center;
 		gap: 0.25rem;
 		min-height: 2.75rem;
-		margin: -0.75rem 0 0.5rem -0.375rem;
+		margin: 0 0 0.5rem -0.375rem;
 		font-weight: 800;
 		text-decoration: none;
 	}
