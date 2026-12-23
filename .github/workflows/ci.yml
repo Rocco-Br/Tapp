@@ -43,6 +43,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker compose build
+        env:
+          ADMIN_PASSWORD: unused
 
   publish:
     if: github.event_name == 'push'
