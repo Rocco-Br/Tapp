@@ -27,11 +27,16 @@
 		display: grid;
 		grid-template-columns: 1fr auto;
 		align-items: center;
-		column-gap: 1rem;
+		column-gap: 0.875rem;
 	}
 
 	label {
-		font-weight: 500;
+		font-size: var(--size-large);
+		font-weight: 800;
+	}
+
+	label:has(+ input) {
+		grid-row: 1 / span 2;
 	}
 
 	p {
@@ -45,40 +50,36 @@
 		grid-row: 1 / span 2;
 		grid-column: 2;
 		position: relative;
-		width: 2.75rem;
-		height: 1.625rem;
+		width: 3.75rem;
+		height: 2.75rem;
 		margin: 0;
-		border-radius: 999px;
-		background: var(--color-border);
+		border: 0 solid transparent;
+		border-width: 0.3125rem 0;
+		border-radius: 1.0625rem / 1.375rem;
+		background: var(--color-control) padding-box;
 		appearance: none;
 		cursor: pointer;
-		transition: background 0.15s;
+		transition: background-color 0.15s;
 	}
 
 	input::before {
 		content: '';
 		position: absolute;
-		top: 0.1875rem;
-		left: 0.1875rem;
-		width: 1.25rem;
-		height: 1.25rem;
+		top: 0.25rem;
+		left: 0.25rem;
+		width: 1.625rem;
+		height: 1.625rem;
 		border-radius: 50%;
 		background: var(--color-surface);
-		box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
 		transition: translate 0.15s;
 	}
 
 	input:checked {
-		background: var(--color-primary);
+		background-color: var(--color-primary);
 	}
 
 	input:checked::before {
-		translate: 1.125rem 0;
-	}
-
-	input:focus-visible {
-		outline: 2px solid var(--color-text);
-		outline-offset: 2px;
+		translate: 1.625rem 0;
 	}
 
 	input:disabled {

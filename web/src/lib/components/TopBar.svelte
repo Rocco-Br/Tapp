@@ -33,100 +33,95 @@
 		z-index: 1;
 		display: flex;
 		align-items: center;
-		gap: 2rem;
+		gap: 1.25rem;
 		height: 3.5rem;
-		padding: 0 1rem;
-		border-bottom: 1px solid var(--color-border);
+		padding: 0 var(--page-side);
 		background: var(--color-surface);
 	}
 
 	.brand {
+		flex: none;
 		text-decoration: none;
 	}
 
 	nav,
-	.event {
+	.avatar,
+	.event,
+	.running + .account {
 		display: none;
+	}
+
+	.event,
+	.username {
+		overflow: hidden;
+		font-size: var(--size-small);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.running {
+		display: block;
+		margin-left: auto;
+		font-weight: 800;
 	}
 
 	.account {
 		display: flex;
 		align-items: center;
 		gap: 0.625rem;
+		min-width: 0;
+		min-height: 2.75rem;
 		margin-left: auto;
-		font-size: var(--size-small);
-		font-weight: 600;
+		font-weight: 800;
 		text-decoration: none;
-	}
-
-	.username {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
 	}
 
 	@media (min-width: 64rem) {
 		.topbar {
 			height: 4rem;
-			padding: 0 2rem;
 		}
 
 		nav {
 			display: flex;
-			gap: 0.5rem;
+			flex: none;
+			gap: 0.125rem;
+			margin-left: 0.75rem;
 		}
 
 		nav a {
-			padding: 0.5rem 0.75rem;
-			border-radius: 0.5rem;
-			color: var(--color-muted);
-			font-weight: 500;
+			display: flex;
+			align-items: center;
+			min-height: 2.75rem;
+			padding: 0 0.875rem;
+			border-radius: var(--radius-pill);
+			font-weight: 800;
 			text-decoration: none;
 		}
 
 		nav a[aria-current='page'] {
-			background: var(--color-accent-bg);
-			color: var(--color-text);
-			font-weight: 600;
+			background: var(--color-primary);
+			color: var(--color-on-primary);
 		}
 
 		.event {
 			display: block;
 			margin-left: auto;
-			padding: 0.25rem 0.75rem;
-			border-radius: 999px;
-			background: var(--color-sunken);
-			color: var(--color-muted);
-			font-size: var(--size-label);
+			font-weight: 700;
 		}
 
-		.running {
+		.account,
+		.running + .account {
 			display: flex;
-			align-items: center;
-			gap: 0.5rem;
-			color: var(--color-text);
-			font-weight: 600;
-		}
-
-		.running::before {
-			content: '';
-			width: 0.5rem;
-			height: 0.5rem;
-			border-radius: 50%;
-			background: var(--color-ok);
-		}
-
-		.account {
 			margin-left: 0;
 		}
 
 		.username {
-			position: static;
-			width: auto;
-			height: auto;
-			clip-path: none;
+			font-size: var(--size-body);
+		}
+
+		.avatar {
+			display: inline-grid;
+			background: var(--color-amber);
 		}
 	}
 </style>

@@ -1,121 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
 <title>Producten met formulier, desktop (beheerder)</title>
 <rect width="1280" height="800" fill="#ffffff"/>
-<rect x="0.0" y="0.0" width="1280.0" height="64.0" rx="0" fill="#ffffff"/>
-<line x1="0.0" y1="64.0" x2="1280.0" y2="64.0" stroke="#e5e5e5" stroke-width="1"/>
-<rect x="32.0" y="18.0" width="28.0" height="28.0" rx="8" fill="#111111"/>
-<text x="46.0" y="38.0" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">t</text>
-<text x="68.0" y="39.0" font-size="20" font-weight="700" fill="#111111" text-anchor="start">tapp</text>
-<text x="150.0" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Bestellingen</text>
-<text x="283.2" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Bestellen</text>
-<text x="392.1" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Voorraad</text>
-<rect x="478.9" y="16.0" width="100.9" height="32.0" rx="16" fill="#f5f5f5"/>
-<text x="492.9" y="37.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Producten</text>
-<text x="601.8" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Events</text>
-<text x="686.4" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Gebruikers</text>
-<circle cx="1232.0" cy="32.0" r="16" fill="#f5f5f5"/>
-<text x="1232.0" y="37.1" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">R</text>
-<text x="1206.0" y="37.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">rocco</text>
-<rect x="999.1" y="18.0" width="142.3" height="28.0" rx="14" fill="#f5f5f5"/>
-<circle cx="1013.1" cy="32.0" r="4" fill="#15803d"/>
-<text x="1023.1" y="37.0" font-size="13" font-weight="500" fill="#666666" text-anchor="start">Verjaardag Sanne</text>
-<text x="64.0" y="124.0" font-size="32" font-weight="700" fill="#111111" text-anchor="start">Producten</text>
-<text x="64.0" y="148.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">8 producten · 2 verborgen</text>
-<rect x="524.0" y="98.0" width="220.0" height="44.0" rx="12" fill="#111111"/>
-<g transform="translate(564.5 111.0) scale(0.750)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
-<text x="590.5" y="125.2" font-size="15" font-weight="600" fill="#ffffff" text-anchor="start">Nieuw product</text>
-<rect x="64.0" y="176.0" width="680.0" height="460.0" rx="14" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="80.0" y="203.0" font-size="12" font-weight="600" fill="#666666" text-anchor="start">Naam</text>
-<text x="300.0" y="203.0" font-size="12" font-weight="600" fill="#666666" text-anchor="start">Categorie</text>
-<text x="498.0" y="203.0" font-size="12" font-weight="600" fill="#666666" text-anchor="end">Prijs</text>
-<text x="530.0" y="203.0" font-size="12" font-weight="600" fill="#666666" text-anchor="start">18+</text>
-<text x="610.0" y="203.0" font-size="12" font-weight="600" fill="#666666" text-anchor="start">Menu</text>
-<line x1="64.0" y1="220.0" x2="744.0" y2="220.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="80.0" y="251.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Hertog Jan</text>
-<text x="300.0" y="251.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Bier</text>
-<text x="498.0" y="251.0" font-size="14" font-weight="400" fill="#666666" text-anchor="end">€ 3,00</text>
-<rect x="530.0" y="235.0" width="38.9" height="22.0" rx="11" fill="#f0f0f0"/>
-<text x="549.4" y="250.5" font-size="12" font-weight="600" fill="#525252" text-anchor="middle">18+</text>
-<text x="610.0" y="251.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Zichtbaar</text>
-<line x1="64.0" y1="272.0" x2="744.0" y2="272.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="80.0" y="303.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Speciaalbier</text>
-<text x="300.0" y="303.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Bier</text>
-<text x="498.0" y="303.0" font-size="14" font-weight="400" fill="#666666" text-anchor="end">€ 4,50</text>
-<rect x="530.0" y="287.0" width="38.9" height="22.0" rx="11" fill="#f0f0f0"/>
-<text x="549.4" y="302.5" font-size="12" font-weight="600" fill="#525252" text-anchor="middle">18+</text>
-<text x="610.0" y="303.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Zichtbaar</text>
-<line x1="64.0" y1="324.0" x2="744.0" y2="324.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="80.0" y="355.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Huiswijn</text>
-<text x="300.0" y="355.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Wijn</text>
-<text x="498.0" y="355.0" font-size="14" font-weight="400" fill="#666666" text-anchor="end">€ 4,00</text>
-<rect x="530.0" y="339.0" width="38.9" height="22.0" rx="11" fill="#f0f0f0"/>
-<text x="549.4" y="354.5" font-size="12" font-weight="600" fill="#525252" text-anchor="middle">18+</text>
-<text x="610.0" y="355.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Zichtbaar</text>
-<rect x="65.0" y="376.0" width="678.0" height="52.0" rx="0" fill="#f5f5f5"/>
-<rect x="65.0" y="376.0" width="3.0" height="52.0" rx="0" fill="#111111"/>
-<line x1="64.0" y1="376.0" x2="744.0" y2="376.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="80.0" y="407.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Frisdrank</text>
-<text x="300.0" y="407.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Fris</text>
-<text x="498.0" y="407.0" font-size="14" font-weight="400" fill="#666666" text-anchor="end">€ 2,50</text>
-<text x="610.0" y="407.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Zichtbaar</text>
-<line x1="64.0" y1="428.0" x2="744.0" y2="428.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="80.0" y="459.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Spa rood</text>
-<text x="300.0" y="459.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Fris</text>
-<text x="498.0" y="459.0" font-size="14" font-weight="400" fill="#666666" text-anchor="end">€ 2,00</text>
-<text x="610.0" y="459.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Zichtbaar</text>
-<line x1="64.0" y1="480.0" x2="744.0" y2="480.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="80.0" y="511.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Bitterballen</text>
-<text x="300.0" y="511.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Snacks</text>
-<text x="498.0" y="511.0" font-size="14" font-weight="400" fill="#666666" text-anchor="end">€ 5,50</text>
-<text x="610.0" y="511.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Zichtbaar</text>
-<line x1="64.0" y1="532.0" x2="744.0" y2="532.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="80.0" y="563.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Nacho's</text>
-<text x="300.0" y="563.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Snacks</text>
-<text x="498.0" y="563.0" font-size="14" font-weight="400" fill="#666666" text-anchor="end">€ 6,00</text>
-<rect x="610.0" y="547.0" width="80.6" height="22.0" rx="11" fill="#f0f0f0"/>
-<text x="650.3" y="562.5" font-size="12" font-weight="600" fill="#525252" text-anchor="middle">Verborgen</text>
-<line x1="64.0" y1="584.0" x2="744.0" y2="584.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="80.0" y="615.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Glühwein</text>
-<text x="300.0" y="615.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Wijn</text>
-<text x="498.0" y="615.0" font-size="14" font-weight="400" fill="#666666" text-anchor="end">€ 3,50</text>
-<rect x="530.0" y="599.0" width="38.9" height="22.0" rx="11" fill="#f0f0f0"/>
-<text x="549.4" y="614.5" font-size="12" font-weight="600" fill="#525252" text-anchor="middle">18+</text>
-<rect x="610.0" y="599.0" width="80.6" height="22.0" rx="11" fill="#f0f0f0"/>
-<text x="650.3" y="614.5" font-size="12" font-weight="600" fill="#525252" text-anchor="middle">Verborgen</text>
-<rect x="776.0" y="104.0" width="440.0" height="680.0" rx="16" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="800.0" y="142.0" font-size="18" font-weight="700" fill="#111111" text-anchor="start">Product wijzigen</text>
-<g transform="translate(1170.0 124.0) scale(0.917)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 11v6M14 11v6M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5h6V7"/></g>
-<rect x="800.0" y="160.0" width="120.0" height="96.0" rx="10" fill="#f0f0f0"/>
-<g transform="translate(839.8 187.8) scale(1.680)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8z"/><path d="M6.5 9h11"/></g>
-<rect x="936.0" y="186.0" width="160.0" height="44.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<g transform="translate(950.2 199.0) scale(0.750)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></g>
-<text x="976.2" y="212.9" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Foto wijzigen</text>
-<text x="800.0" y="286.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Naam</text>
-<rect x="800.0" y="294.0" width="392.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="814.0" y="321.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">Frisdrank</text>
-<text x="800.0" y="370.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Categorie</text>
-<rect x="800.0" y="378.0" width="188.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="814.0" y="405.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">Fris</text>
-<text x="1004.0" y="370.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Prijs (€)</text>
-<rect x="1004.0" y="378.0" width="188.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="1018.0" y="405.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">2,50</text>
-<text x="800.0" y="464.0" font-size="15" font-weight="500" fill="#111111" text-anchor="start">Alleen 18+</text>
-<rect x="1148.0" y="446.0" width="44.0" height="26.0" rx="13" fill="#e5e5e5"/>
-<circle cx="1161.0" cy="459.0" r="10" fill="#ffffff"/>
-<text x="800.0" y="504.0" font-size="15" font-weight="500" fill="#111111" text-anchor="start">Verborgen op het menu</text>
-<rect x="1148.0" y="486.0" width="44.0" height="26.0" rx="13" fill="#e5e5e5"/>
-<circle cx="1161.0" cy="499.0" r="10" fill="#ffffff"/>
-<text x="800.0" y="548.0" font-size="15" font-weight="700" fill="#111111" text-anchor="start">Optiegroepen</text>
-<text x="1192.0" y="548.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">+ Groep</text>
-<rect x="800.0" y="562.0" width="392.0" height="44.0" rx="10" fill="#f5f5f5"/>
-<text x="816.0" y="589.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Smaak</text>
-<text x="880.0" y="589.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Cola, Fanta, Sprite</text>
-<g transform="translate(1160.0 572.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<rect x="800.0" y="614.0" width="392.0" height="44.0" rx="10" fill="#f5f5f5"/>
-<text x="816.0" y="641.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">IJs</text>
-<text x="880.0" y="641.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Met ijs, Zonder ijs</text>
-<g transform="translate(1160.0 624.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<text x="800.0" y="692.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Voorraadverbruik: per optie (1 blik)</text>
-<rect x="800.0" y="716.0" width="392.0" height="48.0" rx="12" fill="#111111"/>
-<text x="996.0" y="745.2" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Opslaan</text>
+<svg x="32.0" y="18.0" width="93.4" height="29" viewBox="0 0 161 50"><svg width="48" height="48" viewBox="0 0 32 32"><rect width="32" height="32" rx="7.5" fill="#111111"/><g transform="translate(16 16) scale(1.12) translate(-16 -16.5)"><path fill="#ef9f27" d="M9.5 13H22.5L21 25Q20.85 26.5 19.4 26.5H12.6Q11.15 26.5 11 25Z"/><g fill="#fac775"><circle cx="14" cy="21" r="0.9"/><circle cx="17.6" cy="23.4" r="0.7"/><circle cx="17" cy="18.4" r="0.6"/></g><g fill="#ffffff"><circle cx="11.6" cy="12.4" r="3"/><circle cx="16" cy="10.6" r="3.8"/><circle cx="20.4" cy="12.4" r="3"/><rect x="9.4" y="12" width="13.2" height="2.6" rx="1.2"/><rect x="10.2" y="13" width="2.2" height="4.6" rx="1.1"/></g></g></svg><svg x="62" y="8.5" width="99" height="41" viewBox="-3 0 99 41"><g fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3V22Q5 28 11 28M0 11H11M36 10V28M45 10V38M72 10V38"/><circle cx="27" cy="19" r="9"/><circle cx="54" cy="19" r="9"/><circle cx="81" cy="19" r="9"/></g></svg></svg>
+<text x="219.0" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Bestellingen</text>
+<text x="333.0" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Bestellen</text>
+<text x="434.0" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Voorraad</text>
+<rect x="484.0" y="10.0" width="107.0" height="44.0" rx="22" fill="#111111"/>
+<text x="537.5" y="37.0" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">Producten</text>
+<text x="631.0" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Events</text>
+<text x="726.5" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Gebruikers</text>
+<circle cx="1226.0" cy="32.0" r="22" fill="#ef9f27"/>
+<text x="1226.0" y="38.2" font-size="18" font-weight="900" fill="#111111" text-anchor="middle">r</text>
+<text x="1194.0" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="end">rocco</text>
+<text x="1130.0" y="37.0" font-size="15" font-weight="600" fill="#111111" text-anchor="end">Verjaardag Sanne</text>
+<text x="32.0" y="110.0" font-size="36" font-weight="900" fill="#111111" text-anchor="start">Producten</text>
+<text x="32.0" y="135.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">8 producten · 1 verborgen</text>
+<rect x="1066.0" y="85.0" width="182.0" height="50.0" rx="18" fill="#111111"/>
+<path transform="translate(1082.7 99.0) scale(0.917)" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+<text x="1112.7" y="115.6" font-size="16" font-weight="800" fill="#ffffff" text-anchor="start">Nieuw product</text>
+<rect x="33.0" y="161.0" width="590.0" height="50.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<path transform="translate(48.0 175.0) scale(0.917)" fill="none" stroke="#5a5a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M20 20l-4-4"/>
+<text x="82.0" y="192.0" font-size="17" font-weight="600" fill="#5a5a5a" text-anchor="start">Zoek product</text>
+<rect x="32.0" y="230.0" width="64.5" height="30.0" rx="15" fill="#ffe7bf"/>
+<text x="64.2" y="250.5" font-size="16" font-weight="800" fill="#111111" text-anchor="middle">Bier</text>
+<rect x="40.0" y="273.0" width="52.0" height="52.0" rx="14" fill="#ffe7bf"/>
+<svg x="51.2" y="280.5" width="29.6" height="37" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c1"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c1)"><rect y="24" width="80" height="80" fill="#ef9f27"/><g fill="#fac775"><circle cx="32" cy="62" r="3"/><circle cx="46" cy="76" r="2.5"/><circle cx="44" cy="50" r="2"/></g></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffffff" transform="translate(40 22) scale(1.12)"><circle cx="-14" r="9"/><circle cy="-5" r="11"/><circle cx="14" r="9"/><rect x="-23" width="46" height="9" rx="4"/><rect x="-20" y="2" width="7" height="20" rx="3.5"/></g></svg>
+<text x="106.0" y="295.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Hertog Jan</text>
+<text x="106.0" y="317.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">€ 3,00</text>
+<rect x="536.8" y="288.0" width="41.2" height="22.0" rx="11.0" fill="#f2f2f2"/>
+<text x="557.4" y="303.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">18+</text>
+<path transform="translate(591.0 288.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>
+<rect x="40.0" y="343.0" width="52.0" height="52.0" rx="14" fill="#ffe7bf"/>
+<svg x="51.2" y="350.5" width="29.6" height="37" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c2"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c2)"><rect y="24" width="80" height="80" fill="#ef9f27"/><g fill="#fac775"><circle cx="32" cy="62" r="3"/><circle cx="46" cy="76" r="2.5"/><circle cx="44" cy="50" r="2"/></g></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffffff" transform="translate(40 22) scale(1.12)"><circle cx="-14" r="9"/><circle cy="-5" r="11"/><circle cx="14" r="9"/><rect x="-23" width="46" height="9" rx="4"/><rect x="-20" y="2" width="7" height="20" rx="3.5"/></g></svg>
+<text x="106.0" y="365.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Speciaalbier</text>
+<text x="106.0" y="387.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">€ 4,50</text>
+<rect x="536.8" y="358.0" width="41.2" height="22.0" rx="11.0" fill="#f2f2f2"/>
+<text x="557.4" y="373.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">18+</text>
+<path transform="translate(591.0 358.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>
+<rect x="32.0" y="426.0" width="64.5" height="30.0" rx="15" fill="#d5eef7"/>
+<text x="64.2" y="446.5" font-size="16" font-weight="800" fill="#111111" text-anchor="middle">Fris</text>
+<rect x="32.0" y="462.0" width="592.0" height="66.0" rx="22" fill="#d5eef7"/>
+<rect x="40.0" y="469.0" width="52.0" height="52.0" rx="14" fill="#d5eef7"/>
+<svg x="51.2" y="476.5" width="29.6" height="37" viewBox="0 0 80 100" overflow="visible"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="#ffffff"/><clipPath id="c3"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z"/></clipPath><g clip-path="url(#c3)"><rect y="28" width="80" height="80" fill="#54260f"/><g fill="#c98f6b"><rect x="28" y="32" width="14" height="14" rx="3" transform="rotate(-12 35 39)"/><rect x="42" y="44" width="13" height="13" rx="3" transform="rotate(14 48 50)"/></g></g><path d="M46 34L56 2M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="106.0" y="491.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Frisdrank</text>
+<text x="106.0" y="513.0" font-size="15" font-weight="600" fill="#3d3d3d" text-anchor="start">€ 2,50</text>
+<path transform="translate(591.0 484.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>
+<rect x="40.0" y="539.0" width="52.0" height="52.0" rx="14" fill="#d5eef7"/>
+<svg x="51.2" y="546.5" width="29.6" height="37" viewBox="0 0 80 100" overflow="visible"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="#ffffff"/><clipPath id="c4"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z"/></clipPath><g clip-path="url(#c4)"><rect y="28" width="80" height="80" fill="#54260f"/><g fill="#c98f6b"><rect x="28" y="32" width="14" height="14" rx="3" transform="rotate(-12 35 39)"/><rect x="42" y="44" width="13" height="13" rx="3" transform="rotate(14 48 50)"/></g></g><path d="M46 34L56 2M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="106.0" y="561.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Spa rood</text>
+<text x="106.0" y="583.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">€ 2,00</text>
+<path transform="translate(591.0 554.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>
+<rect x="32.0" y="622.0" width="82.7" height="30.0" rx="15" fill="#e4efd0"/>
+<text x="73.4" y="642.5" font-size="16" font-weight="800" fill="#111111" text-anchor="middle">Snacks</text>
+<rect x="40.0" y="665.0" width="52.0" height="52.0" rx="14" fill="#e4efd0"/>
+<svg x="51.2" y="672.5" width="29.6" height="37" viewBox="0 0 80 100" overflow="visible"><g fill="#b4541a" stroke="#111111" stroke-width="3"><circle cx="23" cy="50" r="12"/><circle cx="57" cy="50" r="12"/><circle cx="40" cy="44" r="14"/></g><path d="M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="#ffffff"/><path d="M44 34L54 8M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="106.0" y="687.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Bitterballen</text>
+<text x="106.0" y="709.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">€ 5,50</text>
+<path transform="translate(591.0 680.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>
+<rect x="40.0" y="735.0" width="52.0" height="52.0" rx="14" fill="#e4efd0"/>
+<svg x="51.2" y="742.5" width="29.6" height="37" viewBox="0 0 80 100" overflow="visible"><g fill="#b4541a" stroke="#111111" stroke-width="3"><circle cx="23" cy="50" r="12"/><circle cx="57" cy="50" r="12"/><circle cx="40" cy="44" r="14"/></g><path d="M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="#ffffff"/><path d="M44 34L54 8M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="106.0" y="757.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Nacho's</text>
+<text x="106.0" y="779.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">€ 6,00</text>
+<path transform="translate(591.0 750.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9.5 6 6 6-6 6"/>
+<text x="656.0" y="185.0" font-size="27" font-weight="900" fill="#111111" text-anchor="start">Frisdrank</text>
+<text x="656.0" y="224.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Foto</text>
+<rect x="656.0" y="235.0" width="592.0" height="140.0" rx="22" fill="#f2f2f2"/>
+<svg x="677.2" y="259.0" width="73.6" height="92" viewBox="0 0 80 100" overflow="visible"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="#ffffff"/><clipPath id="c5"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z"/></clipPath><g clip-path="url(#c5)"><rect y="28" width="80" height="80" fill="#54260f"/><g fill="#c98f6b"><rect x="28" y="32" width="14" height="14" rx="3" transform="rotate(-12 35 39)"/><rect x="42" y="44" width="13" height="13" rx="3" transform="rotate(14 48 50)"/></g></g><path d="M46 34L56 2M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="768.0" y="270.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Nog geen foto. Gasten</text>
+<text x="768.0" y="291.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">zien dan deze tekening.</text>
+<rect x="768.0" y="307.0" width="166.0" height="48.0" rx="18" fill="#111111"/>
+<path transform="translate(776.7 320.0) scale(0.917)" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3.5L9 5.5h6L16.5 8H20v11.5H4zM8.5 13.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0"/>
+<text x="806.7" y="336.6" font-size="16" font-weight="800" fill="#ffffff" text-anchor="start">Kies een foto</text>
+<text x="656.0" y="398.0" font-size="14" font-weight="600" fill="#5a5a5a" text-anchor="start">Jpg, png of webp, hooguit 2 MB.</text>
+<text x="656.0" y="435.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Naam</text>
+<rect x="657.0" y="447.0" width="590.0" height="50.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="674.0" y="478.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">Frisdrank</text>
+<text x="656.0" y="528.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Beschrijving</text>
+<rect x="657.0" y="540.0" width="590.0" height="98.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="674.0" y="571.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">Koud uit de koelkast</text>
+<text x="656.0" y="669.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Categorie</text>
+<rect x="657.0" y="681.0" width="329.5" height="50.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="674.0" y="712.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">Fris</text>
+<text x="999.5" y="669.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Prijs (€)</text>
+<rect x="1000.5" y="681.0" width="246.5" height="50.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1017.5" y="712.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">2,50</text>
+<text x="656.0" y="776.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Alleen 18+</text>
+<rect x="1188.0" y="753.0" width="60.0" height="34.0" rx="17" fill="#8a8a8a"/>
+<circle cx="1205.0" cy="770.0" r="13" fill="#ffffff"/>
+<text x="656.0" y="824.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Verborgen op het menu</text>
+<rect x="1188.0" y="801.0" width="60.0" height="34.0" rx="17" fill="#8a8a8a"/>
+<circle cx="1205.0" cy="818.0" r="13" fill="#ffffff"/>
 </svg>

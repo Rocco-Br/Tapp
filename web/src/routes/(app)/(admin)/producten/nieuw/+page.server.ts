@@ -1,8 +1,9 @@
-import { loadStockItems, saveProduct } from '#lib/server/products.js';
+import { loadStockItems } from '#lib/server/products.js';
+import { saveWithPicture } from '../saveWithPicture.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => ({ stockItems: await loadStockItems(event) });
 
 export const actions: Actions = {
-	default: (event) => saveProduct(event, 'POST', '/api/products')
+	default: (event) => saveWithPicture(event, 'POST', '/api/products')
 };

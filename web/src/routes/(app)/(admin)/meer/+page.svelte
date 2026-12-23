@@ -12,77 +12,100 @@
 
 <h1>Meer</h1>
 
-<h2 class="section-label">Beheer</h2>
-<ul class="card">
+<h2>Beheer</h2>
+<ul>
 	{#each adminItems as item (item.href)}
 		<li>
 			<a href={item.href}>
-				<Icon name={item.icon} />
+				<span class="icon"><Icon name={item.icon} stroke={2.2} /></span>
 				<span class="label">{item.label}</span>
-				<Icon name="chevron-right" />
+				<Icon name="chevron-right" size={20} />
 			</a>
 		</li>
 	{/each}
 </ul>
 
-<h2 class="section-label">Account</h2>
-<ul class="card">
+<h2>Account</h2>
+<ul>
 	<li>
 		<a href="/account">
-			<Icon name="user" />
+			<span class="icon"><Icon name="user" stroke={2.2} /></span>
 			<span class="label">Account</span>
-			<span class="muted">{data.user.username}</span>
-			<Icon name="chevron-right" />
+			<span class="username">{data.user.username}</span>
+			<Icon name="chevron-right" size={20} />
 		</a>
 	</li>
 	<li>
 		<form method="POST" action="/uitloggen">
-			<button class="logout">
-				<Icon name="logout" /><span class="label">Uitloggen</span>
+			<button>
+				<span class="icon"><Icon name="logout" stroke={2.2} /></span>
+				<span class="label">Uitloggen</span>
+				<Icon name="chevron-right" size={20} />
 			</button>
 		</form>
 	</li>
 </ul>
 
 <style>
+	h2 {
+		margin: 0.875rem 0;
+		font-size: var(--size-h3);
+	}
+
 	ul {
+		display: grid;
+		gap: 0.625rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-
-	li + li {
-		border-top: 1px solid var(--color-border);
 	}
 
 	a,
 	button {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
+		gap: 0.875rem;
 		width: 100%;
-		min-height: 3.5rem;
-		padding: 0 1rem;
+		min-height: 4.75rem;
+		padding: 0.5rem 1rem 0.5rem 0.875rem;
 		border: 0;
-		background: none;
-		color: var(--color-muted);
+		border-radius: var(--radius-row);
+		background: var(--color-sunken);
 		text-align: left;
 		text-decoration: none;
 		cursor: pointer;
 	}
 
+	button {
+		background: var(--color-danger-bg);
+		color: var(--color-danger);
+	}
+
+	a > :global(svg),
+	button > :global(svg) {
+		flex: none;
+	}
+
+	.icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: var(--radius);
+		background: var(--color-surface);
+	}
+
 	.label {
 		flex: 1;
-		color: var(--color-text);
-		font-weight: 600;
+		font-size: 1.125rem;
+		font-weight: 800;
 	}
 
-	.muted {
+	.username {
+		min-width: 0;
 		font-size: var(--size-small);
-	}
-
-	.logout,
-	.logout .label {
-		color: var(--color-danger);
+		font-weight: 700;
+		overflow-wrap: anywhere;
 	}
 </style>

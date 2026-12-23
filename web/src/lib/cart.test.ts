@@ -12,7 +12,8 @@ const beer: MenuProduct = {
 	priceCents: 250,
 	is18Plus: true,
 	isSoldOut: false,
-	optionGroups: []
+	optionGroups: [],
+	pictureId: null
 };
 const cola: MenuProduct = {
 	...beer,

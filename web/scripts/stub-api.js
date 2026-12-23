@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 /** @typedef {import('../src/lib/api/schema.js').components['schemas']} Schemas */
 
 const now = new Date().toISOString();
+const pictureId = '0b0f5c1e-6a57-4c0e-9d1c-3f1f0a6f2d11';
 
 /** @type {Schemas['EventDto']} */
 const event = { id: 2, name: 'Oud & Nieuw', startedAt: now, endedAt: null };
@@ -28,8 +29,22 @@ const orders = Array.from({ length: 12 }, (_, i) => {
 		guestName: 'Guest',
 		placedByName: i % 2 ? 'Employee' : 'Guest',
 		lines: [
-			{ productName: 'Cola', optionsText: 'Zero', quantity: 2, unitPriceCents: 250 },
-			{ productName: 'Chips', optionsText: '', quantity: 1, unitPriceCents: 150 }
+			{
+				productName: 'Cola',
+				optionsText: 'Zero',
+				quantity: 2,
+				unitPriceCents: 250,
+				pictureId,
+				category: 'Fris'
+			},
+			{
+				productName: 'Chips',
+				optionsText: '',
+				quantity: 1,
+				unitPriceCents: 150,
+				pictureId: null,
+				category: null
+			}
 		],
 		totalCents: 650
 	};
@@ -69,7 +84,8 @@ const products = [
 					{ id: 2, name: 'Normaal', stockAmounts: [] }
 				]
 			}
-		]
+		],
+		pictureId
 	},
 	{
 		id: 2,
@@ -80,7 +96,8 @@ const products = [
 		is18Plus: true,
 		isHidden: true,
 		stockAmounts: [{ stockItemId: 2, amount: 1 }],
-		optionGroups: []
+		optionGroups: [],
+		pictureId: null
 	}
 ];
 

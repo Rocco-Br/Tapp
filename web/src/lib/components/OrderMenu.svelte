@@ -3,6 +3,7 @@
 	import { enhance, type SubmitFunction } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
 	import { Cart, totalCents } from '#lib/cart.svelte.js';
+	import Alert from './Alert.svelte';
 	import Button from './Button.svelte';
 	import CartBar from './CartBar.svelte';
 	import CartPanel from './CartPanel.svelte';
@@ -10,7 +11,7 @@
 	import OptionsDialog from './OptionsDialog.svelte';
 	import Sheet from './Sheet.svelte';
 	import Stepper from './Stepper.svelte';
-	import { categoryIcon, type MenuCategory, type MenuProduct } from '#lib/menu.js';
+	import type { MenuCategory, MenuProduct } from '#lib/menu.js';
 	import { euro } from '#lib/products.js';
 
 	let {
@@ -73,20 +74,20 @@
 			)}
 		/>
 		<input type="hidden" name="key" value={cart.orderKey} />
-		<Button loading={sending} disabled={lines.some((line) => !line.product)}>
-			Bestellen · {euro(total)}
-		</Button>
 		{#if offline && cartUnchanged}
-			<p class="offline" role="alert">
+			<Alert>
 				Geen verbinding. De bestelling is misschien al binnen. Opnieuw proberen is veilig.
-				<button>Opnieuw</button>
-			</p>
+			</Alert>
 		{:else if offline}
-			<p class="offline" role="alert">
+			<Alert>
 				Geen verbinding. De vorige bestelling is misschien al binnen. Kijk eerst bij de
 				bestellingen.
-			</p>
-		{:else}
+			</Alert>
+		{/if}
+		<Button variant="amber" loading={sending} disabled={lines.some((line) => !line.product)}>
+			{offline && cartUnchanged ? 'Opnieuw' : `Bestellen · ${euro(total)}`}
+		</Button>
+		{#if !offline}
 			<p class="muted note">
 				{guest ? 'De' : 'Je'} bestelling gaat direct naar de bar.
 			</p>
@@ -114,7 +115,7 @@
 
 	{#if !guest}
 		<aside class="card">
-			<CartPanel {cart} {lines} error={cartUnchanged ? error : undefined}>
+			<CartPanel {menu} {cart} {lines} error={cartUnchanged ? error : undefined}>
 				{@render orderButton()}
 			</CartPanel>
 		</aside>
@@ -128,7 +129,7 @@
 	{@const category = menu.find(({ products }) => products.some(({ id }) => id === product.id))}
 	<OptionsDialog
 		{product}
-		icon={categoryIcon(category?.name ?? '')}
+		category={category?.name ?? null}
 		room={cart.room}
 		onadd={(optionIds: number[], quantity: number) => cart.add(product, optionIds, quantity)}
 		onclose={() => (chosen = undefined)}
@@ -138,6 +139,7 @@
 <Sheet label="Winkelwagen" bind:open={cartOpen}>
 	<CartPanel
 		{guest}
+		{menu}
 		{cart}
 		{lines}
 		error={cartUnchanged ? error : undefined}
@@ -148,43 +150,23 @@
 </Sheet>
 
 <style>
+	form {
+		display: grid;
+		gap: 0.75rem;
+	}
+
 	.note {
-		margin: 0.75rem 0 0;
+		margin: 0;
 		font-size: var(--size-label);
 		text-align: center;
 	}
 
 	.filled {
-		padding-bottom: 5rem;
+		padding-bottom: 5.5rem;
 	}
 
 	aside {
 		display: none;
-	}
-
-	.offline {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		margin: 0.75rem 0 0;
-		padding: 0.5rem 0.5rem 0.5rem 1rem;
-		border-radius: var(--radius);
-		background: var(--color-danger-bg);
-		color: var(--color-danger);
-		font-size: var(--size-small);
-		font-weight: 600;
-	}
-
-	.offline button {
-		min-height: 2.75rem;
-		padding: 0 1rem;
-		border: 1px solid var(--color-danger);
-		border-radius: var(--radius);
-		background: var(--color-surface);
-		color: var(--color-danger);
-		font-weight: 600;
-		cursor: pointer;
 	}
 
 	@media (min-width: 64rem) {
@@ -194,16 +176,19 @@
 
 		.menu:not(.behalf) {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) 20rem;
+			grid-template-columns: minmax(0, 1fr) 21.25rem;
 			align-items: start;
-			gap: 2rem;
+			gap: 2.25rem;
 		}
 
 		aside {
 			position: sticky;
-			top: 6rem;
+			top: 5.375rem;
 			display: block;
-			padding: 1.5rem;
+			max-height: calc(100dvh - 6.375rem);
+			margin-top: 0.5rem;
+			padding: 1rem 1.125rem 1.375rem;
+			overflow-y: auto;
 		}
 	}
 </style>

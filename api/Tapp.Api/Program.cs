@@ -42,6 +42,7 @@ app.MapAuthEndpoints();
 app.MapUserEndpoints();
 app.MapStockEndpoints();
 app.MapProductEndpoints();
+app.MapPictureEndpoints();
 app.MapEventEndpoints();
 app.MapMenuEndpoints();
 app.MapOrderEndpoints();

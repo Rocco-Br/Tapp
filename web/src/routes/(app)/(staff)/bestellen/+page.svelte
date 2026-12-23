@@ -15,9 +15,9 @@
 <style>
 	p {
 		margin: 0;
-		padding: 2rem 1.5rem;
-		border: 1px dashed var(--color-border);
-		border-radius: var(--radius);
+		padding: 2.5rem 1.25rem;
+		border-radius: var(--radius-panel);
+		background: var(--color-panel);
 		text-align: center;
 	}
 </style>

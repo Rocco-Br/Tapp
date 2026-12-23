@@ -12,9 +12,6 @@
 
 {#if count > 0}
 	<div class="cartbar" class:behalf={guest}>
-		{#if count >= maxItems}
-			<p class="limit" role="status">Maximaal {maxItems} stuks per bestelling.</p>
-		{/if}
 		<button type="button" {onclick}>
 			<span class="count">{count}</span>
 			<span class="label">
@@ -22,27 +19,26 @@
 			</span>
 			<span>{euro(totalCents)}</span>
 		</button>
+		{#if count >= maxItems}
+			<p role="status">Maximaal {maxItems} stuks per bestelling.</p>
+		{/if}
 	</div>
 {/if}
 
 <style>
 	.cartbar {
 		position: fixed;
-		inset: auto 0.75rem calc(var(--tabbar-height) + 0.75rem);
+		inset: auto 0 var(--tabbar-height);
 		z-index: 1;
-		display: grid;
-		gap: 0.5rem;
-		justify-items: center;
+		padding: 0.625rem var(--page-side);
+		background: var(--color-bg);
 	}
 
-	.limit {
-		margin: 0;
-		padding: 0.375rem 0.875rem;
-		border-radius: 999px;
-		background: var(--color-warn-bg);
-		color: var(--color-warn-text);
+	p {
+		margin: 0.5rem 0 0;
 		font-size: var(--size-label);
-		font-weight: 600;
+		font-weight: 800;
+		text-align: center;
 	}
 
 	button {
@@ -50,25 +46,24 @@
 		align-items: center;
 		gap: 0.75rem;
 		width: 100%;
-		min-height: 3.5rem;
-		padding: 0 1.25rem 0 0.75rem;
+		min-height: 3.375rem;
+		padding: 0.25rem 1.125rem;
 		border: 0;
-		border-radius: var(--radius);
-		background: var(--color-primary);
-		color: var(--color-on-primary);
-		font-weight: 600;
+		border-radius: var(--radius-button);
+		background: var(--color-amber);
+		font-weight: 800;
 		cursor: pointer;
 	}
 
 	.count {
 		display: grid;
+		flex: none;
 		place-items: center;
-		width: 2rem;
-		height: 2rem;
+		width: 1.75rem;
+		height: 1.75rem;
 		border-radius: 50%;
-		background: var(--color-on-primary);
-		color: var(--color-primary);
-		font-size: var(--size-small);
+		background: var(--color-primary);
+		color: var(--color-on-primary);
 	}
 
 	.label {
@@ -85,8 +80,9 @@
 
 		.behalf {
 			position: sticky;
-			inset: auto 0 1.5rem;
-			margin-top: 1.5rem;
+			inset: auto 0 0;
+			margin-top: 1rem;
+			padding: 0.625rem 0;
 		}
 	}
 </style>

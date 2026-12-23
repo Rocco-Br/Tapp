@@ -19,7 +19,6 @@
 </script>
 
 <form
-	class="card"
 	method="POST"
 	action="?/start"
 	novalidate
@@ -68,13 +67,15 @@
 <style>
 	form {
 		display: grid;
-		gap: 1.25rem;
-		padding: 1.25rem;
+		gap: 1.125rem;
+		padding: 1.375rem;
+		border-radius: var(--radius-panel);
+		background: var(--color-panel);
 	}
 
 	h2 {
 		margin: 0;
-		font-size: var(--size-h3);
+		font-size: 1.5rem;
 	}
 
 	.stock {
@@ -85,16 +86,10 @@
 	.hint {
 		display: none;
 		margin: 0;
-		font-size: var(--size-small);
+		font-size: var(--size-label);
 	}
 
 	.stock:has(:global(input[value='reset']:checked)) .hint {
 		display: block;
-	}
-
-	@media (min-width: 64rem) {
-		form {
-			padding: 1.5rem;
-		}
 	}
 </style>

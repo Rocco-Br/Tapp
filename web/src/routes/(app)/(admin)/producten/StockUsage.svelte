@@ -7,11 +7,13 @@
 		legend,
 		rows = $bindable(),
 		stockItems,
+		nested = false,
 		error
 	}: {
 		legend: string;
 		rows: StockRow[];
 		stockItems: components['schemas']['StockItemDto'][];
+		nested?: boolean;
 		error?: string;
 	} = $props();
 
@@ -19,7 +21,7 @@
 </script>
 
 <fieldset aria-describedby={error ? `${id}-error` : undefined}>
-	<legend>{legend}</legend>
+	<legend class:sr-only={nested}>{legend}</legend>
 	{#each rows as row, i (row)}
 		<div class="row">
 			<label class="sr-only" for="{id}-{i}">{legend}: voorraaditem {i + 1}</label>
@@ -42,7 +44,7 @@
 				aria-label="{legend}: voorraaditem {i + 1} verwijderen"
 				onclick={() => rows.splice(i, 1)}
 			>
-				<Icon name="trash" size={20} />
+				<Icon name="trash" size={22} stroke={2.8} />
 			</button>
 		</div>
 	{/each}
@@ -55,14 +57,14 @@
 		aria-label="Voorraaditem toevoegen"
 		onclick={() => rows.push({ stockItemId: 0, amount: 1 })}
 	>
-		<Icon name="plus" size={18} />Voorraaditem
+		<Icon name="plus" size={20} stroke={2.8} />Voorraaditem
 	</button>
 </fieldset>
 
 <style>
 	fieldset {
 		display: grid;
-		gap: 0.5rem;
+		gap: 0.625rem;
 		min-width: 0;
 		margin: 0;
 		padding: 0;
@@ -70,15 +72,15 @@
 	}
 
 	legend {
-		margin-bottom: 0.375rem;
+		margin-bottom: 0.625rem;
 		padding: 0;
-		font-size: var(--size-label);
-		font-weight: 600;
+		font-size: var(--size-h4);
+		font-weight: 900;
 	}
 
 	.row {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 7rem auto;
+		grid-template-columns: minmax(0, 1fr) auto auto;
 		align-items: center;
 		gap: 0.5rem;
 	}
@@ -87,34 +89,31 @@
 	input {
 		width: 100%;
 		min-height: 3rem;
-		padding: 0 0.75rem;
-		border: 1px solid var(--color-border);
+		padding: 0 0.625rem;
+		border: 2px solid var(--color-control);
 		border-radius: var(--radius);
 		background: var(--color-surface);
-		font-size: var(--size-body);
-	}
-
-	select:focus,
-	input:focus {
-		border-color: var(--color-text);
-		outline: none;
+		font-size: var(--size-large);
 	}
 
 	.amount {
 		display: flex;
 		align-items: center;
-		gap: 0.375rem;
+		gap: 0.5rem;
 	}
 
 	input {
-		min-width: 0;
-		padding-right: 0.25rem;
+		width: 3.625rem;
+		padding: 0 0.25rem;
+		appearance: textfield;
+		text-align: center;
 	}
 
 	.unit {
-		min-width: 1.5rem;
-		color: var(--color-muted);
+		min-width: 2.125rem;
+		max-width: 5rem;
 		font-size: var(--size-small);
+		overflow-wrap: anywhere;
 	}
 
 	.icon,
@@ -122,23 +121,26 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.25rem;
 		min-width: 2.75rem;
 		min-height: 2.75rem;
 		border: 0;
-		background: none;
+		border-radius: var(--radius-pill);
 		cursor: pointer;
 	}
 
 	.icon {
-		color: var(--color-muted);
+		padding: 0;
+		background: none;
+		color: var(--color-danger);
 	}
 
 	.add {
+		gap: 0.375rem;
 		justify-self: start;
-		padding: 0 0.25rem;
+		padding: 0 1rem 0 0.625rem;
+		background: var(--color-secondary);
 		font-size: var(--size-small);
-		font-weight: 600;
+		font-weight: 800;
 	}
 
 	.error {
@@ -146,7 +148,12 @@
 		align-items: center;
 		gap: 0.375rem;
 		margin: 0;
-		color: var(--color-danger);
-		font-size: var(--size-small);
+		color: var(--color-error);
+		font-size: var(--size-label);
+		font-weight: 700;
+	}
+
+	.error :global(svg) {
+		flex: none;
 	}
 </style>

@@ -5,17 +5,19 @@
 	import Button from '#lib/components/Button.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import OrderProgress from '#lib/components/OrderProgress.svelte';
+	import ProductImage from '#lib/components/ProductImage.svelte';
 	import StatusLabel from '#lib/components/StatusLabel.svelte';
-	import { isOpen, minutesWaiting, waitingText, type OrderStatus } from '#lib/orders.js';
+	import { isOpen, type OrderStatus } from '#lib/orders.js';
 	import { euro } from '#lib/products.js';
 	import { getBoard } from '../board.js';
+	import OrderTime from '../OrderTime.svelte';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
 
 	const board = getBoard();
 	const order = $derived(board.orders?.find((order) => order.id === data.order.id) ?? data.order);
-	const minutes = $derived(minutesWaiting(order, board.now));
 	const back = $derived(`/bestellingen${board.search}`);
 	const action = $derived(`?/status${board.search.replace('?', '&')}`);
 
@@ -44,36 +46,55 @@
 	<title>Bestelling #{order.id} · Tapp</title>
 </svelte:head>
 
-<a class="back" href={back}><Icon name="chevron-left" />Bestellingen</a>
+<a class="back" href={back}><Icon name="chevron-left" size={22} />Bestellingen</a>
 
 <article class="detail">
-	<header>
-		<h2 bind:this={title} tabindex="-1"><span class="sr-only">Bestelling </span>#{order.id}</h2>
-		<StatusLabel status={order.status} />
-		<a class="close" bind:this={close} href={back} aria-label="Sluiten"><Icon name="x" /></a>
+	<header class="on-tint" style:background="var(--color-status-{order.status.toLowerCase()})">
+		<div class="title">
+			<h2 bind:this={title} tabindex="-1">
+				<span class="sr-only">Bestelling </span>#{order.id}
+				<span class="name">{order.guestName}</span>
+			</h2>
+			<a class="close" bind:this={close} href={back} aria-label="Sluiten">
+				<Icon name="x" size={22} />
+			</a>
+		</div>
+		<div class="meta">
+			<OrderTime {order} />
+			{#if isOpen(order)}
+				<time datetime={order.createdAt}>
+					om {board.time.format(new Date(order.createdAt))}
+				</time>
+			{/if}
+		</div>
+		{#if order.status === 'Cancelled'}
+			<StatusLabel status={order.status} />
+		{:else}
+			<OrderProgress status={order.status} />
+		{/if}
 	</header>
-	<p class="meta" class:late={isOpen(order) && minutes >= 10}>
-		{order.guestName} ·
-		<time datetime={order.createdAt}>{board.time.format(new Date(order.createdAt))}</time>
-		{#if isOpen(order)}· {waitingText(minutes)}{/if}
-	</p>
 	{#if order.placedByName !== order.guestName}
 		<p class="placer muted">
-			<Icon name="user" size={16} />Geplaatst door {order.placedByName} namens {order.guestName}
+			<Icon name="user" size={20} />Geplaatst door {order.placedByName} namens {order.guestName}
 		</p>
 	{/if}
 
-	<div class="card lines">
+	<div>
 		<ul>
 			{#each order.lines as line, i (i)}
 				<li>
-					<span class="product">{line.quantity}× {line.productName}</span>
+					<ProductImage pictureId={line.pictureId} category={line.category} size={62} />
+					<div class="product">
+						<strong>{line.quantity}× {line.productName}</strong>
+						{#if line.optionsText}
+							<span class="options muted">{line.optionsText}</span>
+						{/if}
+					</div>
 					<span class="price">{euro(line.unitPriceCents * line.quantity)}</span>
-					{#if line.optionsText}<span class="options muted">{line.optionsText}</span>{/if}
 				</li>
 			{/each}
 		</ul>
-		<p class="total"><span>Totaal</span><span class="price">{euro(order.totalCents)}</span></p>
+		<p class="total">Totaal <span class="price">{euro(order.totalCents)}</span></p>
 	</div>
 
 	{#if form?.error}
@@ -82,7 +103,7 @@
 
 	{#if step || isOpen(order)}
 		<section class="actions" aria-labelledby="actions-title">
-			<h3 id="actions-title" class="muted">Volgende stap</h3>
+			<h3 id="actions-title">Volgende stap</h3>
 			{#if step}
 				<form
 					method="POST"
@@ -100,6 +121,7 @@
 				>
 					{#if step.next}
 						<Button
+							variant="amber"
 							name="status"
 							value={step.next[0]}
 							loading={submitting === step.next[0]}
@@ -141,54 +163,63 @@
 		align-items: center;
 		gap: 0.25rem;
 		min-height: 2.75rem;
-		margin: -0.75rem 0 0.5rem -0.5rem;
-		font-weight: 500;
+		margin: 0 0 0.875rem -0.375rem;
+		font-weight: 800;
 		text-decoration: none;
 	}
 
 	.detail {
 		display: grid;
-		gap: 1rem;
+		gap: 0.875rem;
+		overflow-wrap: anywhere;
 	}
 
 	header {
+		display: grid;
+		gap: 0.875rem;
+		padding: 1.125rem 1.25rem 1.25rem;
+		border-radius: var(--radius-panel);
+	}
+
+	.title {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: 0.75rem;
 	}
 
 	h2 {
+		flex: 1;
+		min-width: 0;
 		margin: 0;
-		font-size: var(--size-h1);
+		font-size: 2rem;
+		line-height: 1.1;
+	}
+
+	.name {
+		font-weight: 700;
 	}
 
 	.close {
 		display: none;
 	}
 
-	.meta,
-	.placer {
-		margin: 0;
-		font-size: var(--size-small);
-	}
-
 	.meta {
-		margin-top: -0.5rem;
-		color: var(--color-muted);
-	}
-
-	.late {
-		color: var(--color-warn-text);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.625rem;
 	}
 
 	.placer {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
+		margin: 0;
+		font-size: var(--size-small);
 	}
 
-	.lines {
-		padding: 0.5rem 1rem;
+	.placer > :global(svg) {
+		flex: none;
 	}
 
 	ul {
@@ -198,45 +229,58 @@
 	}
 
 	li {
-		display: grid;
-		grid-template-columns: 1fr auto;
-		gap: 0.125rem 1rem;
-		padding: 0.75rem 0;
+		display: flex;
+		align-items: center;
+		gap: 0.875rem;
+		padding: 0.625rem 0;
+		font-size: var(--size-large);
 	}
 
-	.product,
-	.price {
-		font-weight: 600;
+	.product {
+		flex: 1;
+		min-width: 0;
 	}
 
-	.price {
-		font-variant-numeric: tabular-nums;
-		text-align: right;
+	strong {
+		font-weight: 900;
 	}
 
 	.options {
+		display: block;
 		font-size: var(--size-small);
+	}
+
+	.price {
+		font-weight: 800;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
 	}
 
 	.total {
 		display: flex;
+		align-items: baseline;
 		justify-content: space-between;
-		margin: 0;
-		padding: 0.875rem 0 0.5rem;
-		border-top: 1px solid var(--color-border);
-		font-weight: 700;
+		margin: 0.5rem 0 0;
+		padding-top: 0.875rem;
+		border-top: 2px solid var(--color-border);
+		font-size: 1.125rem;
+		font-weight: 800;
+	}
+
+	.total .price {
+		font-size: 1.5rem;
+		font-weight: 900;
 	}
 
 	.actions,
 	form {
 		display: grid;
-		gap: 0.75rem;
+		gap: 0.625rem;
 	}
 
 	h3 {
-		display: none;
 		margin: 0;
-		font-size: var(--size-label);
+		font-size: var(--size-h4);
 	}
 
 	.hint {
@@ -252,18 +296,22 @@
 
 		.close {
 			display: grid;
+			flex: none;
 			place-items: center;
 			width: 2.75rem;
 			height: 2.75rem;
-			margin: -0.5rem -0.75rem 0 auto;
-			color: var(--color-muted);
+			border-radius: 50%;
+			background: var(--color-surface);
 		}
 
-		.actions {
-			margin-top: 1rem;
+		.title {
+			align-items: center;
 		}
 
-		h3,
+		.detail {
+			gap: 1rem;
+		}
+
 		.hint {
 			display: block;
 		}

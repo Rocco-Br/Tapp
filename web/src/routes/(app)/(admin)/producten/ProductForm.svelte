@@ -8,6 +8,7 @@
 	import type { components } from '#lib/api/schema.js';
 	import type { GroupRow, StockRow } from '#lib/products.js';
 	import OptionGroups from './OptionGroups.svelte';
+	import PhotoField from './PhotoField.svelte';
 	import StockUsage from './StockUsage.svelte';
 
 	type Values = {
@@ -26,6 +27,8 @@
 		values,
 		categories,
 		stockItems,
+		pictureId = null,
+		pictureError,
 		saved = false,
 		errors
 	}: {
@@ -33,6 +36,8 @@
 		values?: Values;
 		categories: string[];
 		stockItems: components['schemas']['StockItemDto'][];
+		pictureId?: string | null;
+		pictureError?: string;
 		saved?: boolean;
 		errors?: Partial<
 			Record<
@@ -45,12 +50,15 @@
 	const id = $props.id();
 	const initial = () => structuredClone({ stockAmounts: [], optionGroups: [], ...values });
 	let { stockAmounts, optionGroups } = $state(initial());
+	let category = $derived(values?.category ?? '');
 	let submitting = $state(false);
+	let shrinking = $state(false);
 </script>
 
 <form
 	method="POST"
 	{action}
+	enctype="multipart/form-data"
 	novalidate
 	use:enhance={() => {
 		submitting = true;
@@ -66,6 +74,7 @@
 	{:else if saved}
 		<Alert variant="ok">Product opgeslagen</Alert>
 	{/if}
+	<PhotoField {pictureId} {category} error={pictureError} bind:busy={shrinking} />
 	<TextField
 		label="Naam"
 		name="name"
@@ -91,7 +100,7 @@
 			list="{id}-categories"
 			required
 			maxlength={50}
-			value={values?.category ?? ''}
+			bind:value={category}
 			error={errors?.category}
 		/>
 		<TextField
@@ -110,8 +119,10 @@
 			<option value={category}></option>
 		{/each}
 	</datalist>
-	<Switch label="Alleen 18+" name="is18Plus" checked={values?.is18Plus ?? false} />
-	<Switch label="Verborgen op het menu" name="isHidden" checked={values?.isHidden ?? false} />
+	<div class="switches">
+		<Switch label="Alleen 18+" name="is18Plus" checked={values?.is18Plus ?? false} />
+		<Switch label="Verborgen op het menu" name="isHidden" checked={values?.isHidden ?? false} />
+	</div>
 	<StockUsage
 		legend="Voorraadverbruik"
 		bind:rows={stockAmounts}
@@ -121,19 +132,26 @@
 	<input type="hidden" name="stockAmounts" value={JSON.stringify(stockAmounts)} />
 	<OptionGroups bind:groups={optionGroups} {stockItems} error={errors?.groups} />
 	<input type="hidden" name="optionGroups" value={JSON.stringify(optionGroups)} />
-	<Button loading={submitting}>{submitting ? 'Bezig met opslaan…' : 'Opslaan'}</Button>
+	<Button loading={submitting || shrinking}>
+		{submitting ? 'Bezig met opslaan…' : 'Opslaan'}
+	</Button>
 </form>
 
 <style>
 	form {
 		display: grid;
-		gap: 1.25rem;
+		gap: 1rem;
 	}
 
 	.pair {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 		align-items: start;
-		gap: 1rem;
+		gap: 0.75rem;
+	}
+
+	.switches {
+		display: grid;
+		gap: 0.25rem;
 	}
 </style>

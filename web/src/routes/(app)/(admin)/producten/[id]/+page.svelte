@@ -22,12 +22,14 @@
 			values={form?.values ?? { ...product, price: priceInput(product.priceCents) }}
 			categories={data.categories}
 			stockItems={data.stockItems}
+			pictureId={product.pictureId}
+			pictureError={data.pictureError}
 			saved={data.saved && !form}
 			errors={form?.errors}
 		/>
 	{/key}
 
-	<section class="delete">
+	<div class="delete">
 		{#if form?.deleteError}
 			<Alert>{form.deleteError}</Alert>
 		{/if}
@@ -40,12 +42,12 @@
 		>
 			Liever verbergen? Dan kun je hem later terugzetten.
 		</ConfirmDialog>
-	</section>
+	</div>
 </Panel>
 
 <style>
 	.delete {
 		display: grid;
-		gap: 1rem;
+		gap: 0.875rem;
 	}
 </style>

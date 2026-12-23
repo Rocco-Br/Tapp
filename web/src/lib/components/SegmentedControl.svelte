@@ -28,8 +28,6 @@
 
 <style>
 	fieldset {
-		display: grid;
-		gap: 0.375rem;
 		min-width: 0;
 		margin: 0;
 		padding: 0;
@@ -40,17 +38,16 @@
 		margin-bottom: 0.375rem;
 		padding: 0;
 		font-size: var(--size-label);
-		font-weight: 600;
+		font-weight: 800;
 	}
 
 	.options {
 		display: flex;
-		padding: 0.25rem;
-		border-radius: var(--radius);
-		background: var(--color-sunken);
+		gap: 0.375rem;
 	}
 
 	label {
+		display: flex;
 		flex: 1;
 	}
 
@@ -61,26 +58,31 @@
 
 	span {
 		display: grid;
+		flex: 1;
 		place-items: center;
-		min-height: 2.75rem;
-		border-radius: 0.5rem;
-		color: var(--color-muted);
+		min-height: 3.125rem;
+		padding: 0.25rem 0.375rem;
+		border-radius: var(--radius);
+		background: var(--color-secondary);
 		font-size: var(--size-small);
+		font-weight: 800;
+		line-height: 1.2;
+		text-align: center;
 		cursor: pointer;
 	}
 
 	input:checked + span {
-		background: var(--color-surface);
-		box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
-		color: var(--color-text);
-		font-weight: 600;
+		background: var(--color-primary);
+		color: var(--color-on-primary);
 	}
 
 	input:focus-visible + span {
-		outline: 2px solid var(--color-text);
+		outline: 3px solid var(--color-focus);
+		outline-offset: 2px;
 	}
 
 	fieldset:disabled span {
 		cursor: default;
+		opacity: 0.6;
 	}
 </style>

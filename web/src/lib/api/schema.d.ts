@@ -72,6 +72,107 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/products/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/octet-stream": components["schemas"]["Stream"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pictures/{pictureId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    pictureId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": components["schemas"]["FileContentHttpResult"];
+                        "image/png": components["schemas"]["FileContentHttpResult"];
+                        "image/webp": components["schemas"]["FileContentHttpResult"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/menu": {
         parameters: {
             query?: never;
@@ -1208,6 +1309,10 @@ export interface components {
             role: string;
             is18Plus: boolean;
         };
+        EntityTagHeaderValue: {
+            tag?: components["schemas"]["StringSegment"];
+            isWeak?: boolean;
+        };
         EventDto: {
             /** Format: int32 */
             id: number;
@@ -1216,6 +1321,17 @@ export interface components {
             startedAt: string;
             /** Format: date-time */
             endedAt: null | string;
+        };
+        FileContentHttpResult: {
+            contentType?: string;
+            fileDownloadName?: null | string;
+            /** Format: date-time */
+            lastModified?: null | string;
+            entityTag?: null | components["schemas"]["EntityTagHeaderValue"];
+            enableRangeProcessing?: boolean;
+            /** Format: int64 */
+            fileLength?: null | number;
+            fileContents?: components["schemas"]["ReadOnlyMemoryOfbyte"];
         };
         GuestDto: {
             id: string;
@@ -1263,6 +1379,8 @@ export interface components {
             is18Plus: boolean;
             isSoldOut: boolean;
             optionGroups: components["schemas"]["MenuOptionGroupDto"][];
+            /** Format: uuid */
+            pictureId: null | string;
         };
         MeResponse: {
             username: string;
@@ -1318,6 +1436,9 @@ export interface components {
             quantity: number;
             /** Format: int32 */
             unitPriceCents: number;
+            /** Format: uuid */
+            pictureId: null | string;
+            category: null | string;
         };
         /** @enum {unknown} */
         OrderStatus: "New" | "Preparing" | "Served" | "Cancelled";
@@ -1352,6 +1473,8 @@ export interface components {
             isHidden: boolean;
             stockAmounts: components["schemas"]["StockAmountDto"][];
             optionGroups: components["schemas"]["OptionGroupDto"][];
+            /** Format: uuid */
+            pictureId: null | string;
         };
         ProductRequest: {
             name: string;
@@ -1364,6 +1487,7 @@ export interface components {
             stockAmounts: components["schemas"]["StockAmountDto"][];
             optionGroups: components["schemas"]["OptionGroupRequest"][];
         };
+        ReadOnlyMemoryOfbyte: string;
         SetPasswordRequest: {
             password: string;
         };
@@ -1411,6 +1535,17 @@ export interface components {
             user: string;
             /** Format: date-time */
             at: string;
+        };
+        /** Format: binary */
+        Stream: string;
+        StringSegment: {
+            buffer?: null | string;
+            /** Format: int32 */
+            offset?: number;
+            /** Format: int32 */
+            length?: number;
+            value?: null | string;
+            hasValue?: boolean;
         };
         UpdateUserRequest: {
             username: string;

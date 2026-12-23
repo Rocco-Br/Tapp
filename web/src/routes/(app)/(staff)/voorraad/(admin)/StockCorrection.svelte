@@ -71,12 +71,12 @@
 <style>
 	form {
 		display: grid;
-		gap: 1rem;
+		gap: 0.875rem;
 	}
 
 	.fields {
 		display: grid;
-		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		grid-template-columns: minmax(7.25rem, 2fr) minmax(0, 3fr);
 		align-items: start;
 		gap: 0.75rem;
 	}
@@ -90,16 +90,16 @@
 	button {
 		min-height: 2.75rem;
 		padding: 0 1rem;
-		border: 1px solid var(--color-border);
-		border-radius: 999px;
+		border: 0;
+		border-radius: var(--radius-pill);
 		background: var(--color-surface);
 		color: var(--color-text);
 		font-size: var(--size-small);
+		font-weight: 800;
 		cursor: pointer;
 	}
 
 	button[aria-pressed='true'] {
-		border-color: var(--color-primary);
 		background: var(--color-primary);
 		color: var(--color-on-primary);
 	}

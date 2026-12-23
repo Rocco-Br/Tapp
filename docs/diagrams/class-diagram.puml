@@ -41,6 +41,11 @@ package "Controller (api/Tapp.Api/*/*Endpoints.cs)" {
     - UpdateProduct(id, ProductRequest) : ProductDto
     - DeleteProduct(id)
   }
+  class PictureEndpoints <<static>> {
+    + MapPictureEndpoints(app)
+    - SetPicture(id, body)
+    - Picture(pictureId) : bytes
+  }
   class StockEndpoints <<static>> {
     + MapStockEndpoints(app)
     - ListStock() : List<StockItemDto>
@@ -111,8 +116,14 @@ package "Model (api/Tapp.Api/Data)" {
     + PriceCents : int
     + Is18Plus : bool
     + IsHidden : bool
+    + PictureId : Guid?
     + StockAmounts : List<StockAmount>
     + OptionGroups : List<OptionGroup>
+  }
+  class ProductPicture {
+    + Id : Guid
+    + ContentType : string
+    + Bytes : byte[]
   }
   class OptionGroup {
     + Id : int
@@ -148,6 +159,7 @@ package "Model (api/Tapp.Api/Data)" {
 package "Data access" {
   class AppDbContext {
     + Products : DbSet<Product>
+    + ProductPictures : DbSet<ProductPicture>
     + StockItems : DbSet<StockItem>
     + StockLogs : DbSet<StockLogEntry>
     + Events : DbSet<Event>
@@ -178,9 +190,13 @@ class "PartitionedRateLimiter<string>" as RateLimiter <<.NET>> {
 LoginPage ..> AuthEndpoints : HTTP JSON
 MenuPage ..> MenuEndpoints : HTTP JSON
 MenuPage ..> OrderEndpoints : HTTP JSON
+MenuPage ..> PictureEndpoints : HTTP
 MyOrdersPage ..> OrderEndpoints : HTTP JSON
+MyOrdersPage ..> PictureEndpoints : HTTP
 StaffPages ..> OrderEndpoints : HTTP JSON
+StaffPages ..> PictureEndpoints : HTTP
 AdminPages ..> ProductEndpoints : HTTP JSON
+AdminPages ..> PictureEndpoints : HTTP
 AdminPages ..> StockEndpoints : HTTP JSON
 AdminPages ..> EventEndpoints : HTTP JSON
 AdminPages ..> UserEndpoints : HTTP JSON
@@ -194,18 +210,21 @@ UserEndpoints ..> UserManager
 UserEndpoints ..> AppDbContext
 MenuEndpoints ..> AppDbContext
 ProductEndpoints ..> AppDbContext
+PictureEndpoints ..> AppDbContext
 StockEndpoints ..> AppDbContext
 EventEndpoints ..> AppDbContext
 OrderEndpoints ..> AppDbContext
 OrderEndpoints ..> RateLimiter
 
 AppDbContext --> Product
+AppDbContext --> ProductPicture
 AppDbContext --> StockItem
 AppDbContext --> StockLogEntry
 AppDbContext --> Event
 AppDbContext --> Order
 UserManager --> AppUser
 
+Product "0..1" --> "0..1" ProductPicture
 Product "1" *-- "0..*" OptionGroup
 OptionGroup "1" *-- "1..*" Option
 Product "1" *-- "0..*" StockAmount

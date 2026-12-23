@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { euro } from '#lib/products.js';
-	import { categoryIcon, type MenuCategory, type MenuProduct } from '#lib/menu.js';
+	import { categoryLook, type MenuCategory, type MenuProduct } from '#lib/menu.js';
 	import Badge from './Badge.svelte';
-	import Icon from './Icon.svelte';
+	import ProductImage from './ProductImage.svelte';
 
 	let {
 		menu,
@@ -27,6 +27,7 @@
 			<button
 				type="button"
 				aria-pressed={category.name === active}
+				style:--tint={categoryLook(category.name).tint}
 				onclick={() => (selected = category.name)}
 			>
 				{category.name}
@@ -38,8 +39,10 @@
 			<h2>{category.name}</h2>
 			<ul>
 				{#each category.products as product (product.id)}
-					<li class="card">
-						<span class="picture"><Icon name={categoryIcon(category.name)} /></span>
+					<li class="on-tint" style:background={categoryLook(category.name).tint}>
+						<span class="picture">
+							<ProductImage pictureId={product.pictureId} category={category.name} />
+						</span>
 						<div class="text">
 							<h3>{product.name}</h3>
 							{#if product.description}<p class="description muted">
@@ -48,7 +51,7 @@
 							<p class="price">
 								{euro(product.priceCents)}
 								{#if product.is18Plus}<Badge>18+</Badge>{/if}
-								{#if product.isSoldOut}<Badge tone="warn">Op</Badge>{/if}
+								{#if product.isSoldOut}<Badge tone="danger">Op</Badge>{/if}
 							</p>
 						</div>
 						{#if product.is18Plus && !allow18}
@@ -71,45 +74,45 @@
 		top: 3.5rem;
 		z-index: 1;
 		display: flex;
-		gap: 0.5rem;
-		margin: 0 -1rem;
-		padding: 0.5rem 1rem 0.75rem;
+		gap: 0.375rem;
+		margin: 0 calc(-1 * var(--page-side));
+		padding: 0.5rem var(--page-side);
 		overflow-x: auto;
-		border-bottom: 1px solid var(--color-border);
 		background: var(--color-bg);
 		scrollbar-width: none;
 	}
 
 	.categories button {
 		flex: none;
-		display: grid;
-		place-items: center;
 		min-height: 2.75rem;
-		padding: 0 1.125rem;
-		border: 1px solid var(--color-border);
-		border-radius: 999px;
-		background: none;
-		color: inherit;
-		font: inherit;
+		padding: 0 0.875rem;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: var(--tint, var(--color-secondary));
 		font-size: var(--size-small);
-		font-weight: 600;
+		font-weight: 800;
 		cursor: pointer;
 	}
 
 	.categories button[aria-pressed='true'] {
-		border-color: var(--color-primary);
 		background: var(--color-primary);
 		color: var(--color-on-primary);
 	}
 
 	h2 {
-		margin: 1.25rem 0 0.5rem;
+		margin: 0.75rem 0 0.5rem;
 		font-size: var(--size-h3);
+		overflow-wrap: anywhere;
+	}
+
+	section + section h2 {
+		margin-top: 1.25rem;
 	}
 
 	ul {
 		display: grid;
-		gap: 0.5rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(20.625rem, 100%), 1fr));
+		gap: 0.625rem 0.75rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -118,69 +121,84 @@
 	li {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		padding: 0.75rem;
+		gap: 0.875rem;
+		padding-right: 0.75rem;
+		overflow: hidden;
+		border-radius: var(--radius-row);
+	}
+
+	li :global(button) {
+		scroll-margin-block: 8rem 11rem;
+	}
+
+	li :global(.stepper span) {
+		min-width: 1.375rem;
 	}
 
 	.picture {
-		display: grid;
 		flex: none;
-		place-items: center;
-		width: 3.5rem;
-		height: 3.5rem;
-		border-radius: 0.5rem;
-		background: var(--color-sunken);
-		color: var(--color-muted);
+		align-self: stretch;
+		width: 6.5rem;
+		min-height: 7rem;
 	}
 
 	.text {
 		flex: 1;
 		min-width: 0;
+		padding: 0.5rem 0;
+		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
 
 	h3 {
 		margin: 0;
-		font-size: var(--size-body);
-		font-weight: 600;
+		font-size: var(--size-large);
+		font-weight: 800;
+		line-height: 1.25;
 	}
 
 	.description {
-		margin: 0;
+		margin: 0.0625rem 0 0;
 		font-size: var(--size-label);
+		line-height: 1.3;
 	}
 
 	.price {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.75rem;
-		margin: 0.125rem 0 0;
+		gap: 0.25rem 0.375rem;
+		margin: 0.25rem 0 0;
 		font-size: var(--size-small);
-		font-weight: 600;
+		font-weight: 800;
 	}
 
 	.adults {
+		flex: none;
 		font-size: var(--size-label);
-		white-space: nowrap;
+		font-weight: 800;
 	}
 
 	.empty {
-		padding: 2rem 1rem;
+		margin: 0;
+		padding: 2.5rem 1.25rem;
+		border-radius: var(--radius-panel);
+		background: var(--color-panel);
 		text-align: center;
 	}
 
-	@media (min-width: 40rem) {
-		ul {
-			grid-template-columns: 1fr 1fr;
-			gap: 1rem;
+	@media (max-width: 24.25rem) {
+		.picture {
+			width: 4.5rem;
 		}
 	}
 
 	@media (min-width: 64rem) {
 		.categories {
 			top: 4rem;
+			flex-wrap: wrap;
 			margin: 0;
-			padding: 0.75rem 0;
-			border-bottom: 0;
+			padding: 0.5rem 0;
 		}
 	}
 </style>

@@ -17,14 +17,14 @@
 
 <style>
 	main {
-		max-width: 72rem;
+		max-width: 80rem;
 		margin: 0 auto;
-		padding: 1.5rem 1rem calc(var(--tabbar-height) + 1.5rem);
+		padding: 0.125rem var(--page-side) calc(var(--tabbar-height) + 1.25rem);
 	}
 
 	@media (min-width: 64rem) {
 		main {
-			padding: 3rem 2rem;
+			padding: 0.875rem var(--page-side) 2.5rem;
 		}
 	}
 </style>

@@ -67,32 +67,32 @@
 
 <style>
 	dialog {
-		width: min(100% - 2rem, 24rem);
+		width: min(100% - 2rem, 26.25rem);
 		padding: 1.5rem;
 		border: 0;
-		border-radius: var(--radius);
+		border-radius: var(--radius-panel);
 		background: var(--color-surface);
 		color: var(--color-text);
 	}
 
 	dialog::backdrop {
-		background: rgb(0 0 0 / 0.4);
+		background: var(--color-scrim);
 	}
 
 	h2 {
-		margin: 0 0 0.5rem;
-		font-size: var(--size-h3);
+		margin: 0 0 0.875rem;
+		font-size: 1.5rem;
+		overflow-wrap: anywhere;
 	}
 
 	p {
-		margin: 0 0 1.5rem;
-		color: var(--color-muted);
-		font-size: var(--size-small);
+		margin: 0 0 1.125rem;
+		color: var(--color-muted-strong);
 	}
 
 	form {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 0.75rem;
+		gap: 0.625rem;
 	}
 </style>

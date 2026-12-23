@@ -3,22 +3,17 @@
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import Alert from '#lib/components/Alert.svelte';
+	import Badge from '#lib/components/Badge.svelte';
 	import Button from '#lib/components/Button.svelte';
-	import Icon from '#lib/components/Icon.svelte';
 	import NoEvent from '#lib/components/NoEvent.svelte';
+	import ProductImage from '#lib/components/ProductImage.svelte';
+	import StatusGlass from '#lib/components/StatusGlass.svelte';
 	import StatusLabel from '#lib/components/StatusLabel.svelte';
-	import {
-		isOpen,
-		itemsText,
-		minutesWaiting,
-		statusLabels,
-		waitingText,
-		type Order,
-		type OrderStatus
-	} from '#lib/orders.js';
+	import { glassLevels, statusLabels, type OrderStatus } from '#lib/orders.js';
 	import { pollOrders } from '#lib/pollOrders.svelte.js';
 	import type { LayoutProps } from './$types';
 	import { setBoard } from './board.js';
+	import OrderTime from './OrderTime.svelte';
 
 	let { data, children }: LayoutProps = $props();
 
@@ -89,12 +84,6 @@
 	const placed = $derived(
 		orders?.find((order) => String(order.id) === page.url.searchParams.get('geplaatst'))
 	);
-
-	const late = (order: Order) => isOpen(order) && minutesWaiting(order, now) >= 10;
-	const since = (order: Order) =>
-		isOpen(order)
-			? waitingText(minutesWaiting(order, now))
-			: `om ${time.format(new Date(order.createdAt))}`;
 </script>
 
 {#if orders === null}
@@ -111,17 +100,12 @@
 				<h1>Bestellingen</h1>
 				<p class="muted summary">
 					{data.event?.name} ·
-					<span class="count">
-						{orders.length}
-						{orders.length === 1 ? 'bestelling' : 'bestellingen'} ·
-					</span>
-					ververst automatisch
+					{orders.length}
+					{orders.length === 1 ? 'bestelling' : 'bestellingen'} · ververst automatisch
 				</p>
 			</div>
 			<div class="behalf">
-				<Button href="/bestellen" variant="secondary" icon="plus">
-					Bestellen namens gast
-				</Button>
+				<Button href="/bestellen" variant="amber" icon="plus">Bestellen namens gast</Button>
 			</div>
 		</header>
 
@@ -143,12 +127,13 @@
 			{#each columns as column (column.key)}
 				<a
 					href="?kolom={column.key}"
+					style:--tint="var(--color-status-{column.status.toLowerCase()})"
 					aria-current={tab === column.key ? 'page' : undefined}
 					data-sveltekit-replacestate
 					data-sveltekit-reset="false"
 				>
-					{statusLabels[column.status]}
-					<span class="tab-count">{column.orders.length}</span>
+					<StatusGlass level={glassLevels[column.status]} height={34} />
+					<span>{statusLabels[column.status]} {column.orders.length}</span>
 				</a>
 			{/each}
 		</nav>
@@ -160,49 +145,64 @@
 						? column.orders.slice(0, 5)
 						: column.orders}
 				<section
-					class="column"
+					class="column on-tint"
+					style:--tint="var(--color-status-{column.status.toLowerCase()})"
 					class:current={tab === column.key}
 					aria-labelledby="kolom-{column.key}"
 				>
 					<h2 id="kolom-{column.key}">
-						<StatusLabel status={column.status} />
-						<span class="muted">{column.orders.length}</span>
+						<StatusGlass level={glassLevels[column.status]} />
+						<span class="status">{statusLabels[column.status]}</span>
+						{column.orders.length}
 					</h2>
 					{#if visible.length}
-						<ul>
+						<ul class="orders-list">
 							{#each visible as order (order.id)}
 								<li>
 									<a
 										id="bestelling-{order.id}"
-										class="card order"
+										class="order"
 										href="/bestellingen/{order.id}{search}"
 										aria-current={String(order.id) === page.params.id
 											? 'page'
 											: undefined}
 									>
-										<h3><span class="sr-only">Bestelling </span>#{order.id}</h3>
-										<div class="who">
-											<span class="name">
-												<strong>{order.guestName}</strong>
-												{#if order.status === 'Cancelled'}
-													<StatusLabel status="Cancelled" />
-												{/if}
-											</span>
-											<span class="items">{itemsText(order)}</span>
-											<span class="since" class:late={late(order)}>
-												<Icon name="clock" size={15} />
-												<time datetime={order.createdAt}>
-													{since(order)}
-												</time>
-											</span>
+										<div class="head">
+											<h3>
+												<span class="sr-only">Bestelling </span>#{order.id}
+												<span class="name">{order.guestName}</span>
+											</h3>
+											<OrderTime {order} />
 										</div>
-										{#if fresh.has(order.id)}<span
-												class="dot"
-												title="Nieuw binnen"
-											>
-												<span class="sr-only">Nieuw binnen</span>
-											</span>{/if}
-										<Icon name="chevron-right" />
+										{#if order.status === 'Cancelled'}
+											<StatusLabel status="Cancelled" />
+										{/if}
+										<ul class="lines">
+											{#each order.lines as line, i (i)}
+												<li>
+													<ProductImage
+														pictureId={line.pictureId}
+														category={line.category}
+														size={44}
+													/>
+													<span>
+														<strong>
+															{line.quantity}× {line.productName}
+														</strong>
+														{#if line.optionsText}
+															<span class="options muted">
+																{line.optionsText}
+															</span>
+														{/if}
+													</span>
+												</li>
+											{/each}
+										</ul>
+										{#if fresh.has(order.id)}
+											<p class="fresh">
+												<Badge tone="ink">Nieuw binnen</Badge>
+											</p>
+										{/if}
 									</a>
 								</li>
 							{/each}
@@ -212,15 +212,16 @@
 								Toon alle {column.orders.length}
 							</button>
 						{/if}
+						<p class="hint muted">Tik op een bestelling voor details en status.</p>
 					{:else}
-						<p class="empty muted">{empty[column.key]}</p>
+						<div class="empty">
+							<StatusGlass level={glassLevels[column.status]} height={110} />
+							<p>{empty[column.key]}</p>
+						</div>
 					{/if}
 				</section>
 			{/each}
 		</div>
-		{#if columns.find((column) => column.key === tab)?.orders.length}
-			<p class="hint muted">Tik op een bestelling voor details en status.</p>
-		{/if}
 	</div>
 	{#if detail}
 		<a class="scrim" href="/bestellingen{search}" tabindex="-1" aria-hidden="true"></a>
@@ -241,192 +242,200 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-	}
-
-	.behalf {
-		display: none;
+		margin-bottom: 0.875rem;
 	}
 
 	h1 {
-		margin-bottom: 0.25rem;
+		margin: 0;
 	}
 
 	.summary {
-		margin: 0;
+		margin: 0.1875rem 0 0;
 		font-size: var(--size-small);
 	}
 
-	.count {
+	.behalf,
+	.scrim,
+	.column,
+	h2 {
 		display: none;
 	}
 
 	.notice {
-		margin-top: 1rem;
+		margin-bottom: 0.75rem;
 	}
 
 	.tabs {
 		display: flex;
-		justify-content: space-between;
-		gap: 0.75rem;
-		margin: 1.5rem 0 1rem;
-		border-bottom: 1px solid var(--color-border);
-		overflow-x: auto;
-		scrollbar-width: none;
+		gap: 0.375rem;
 	}
 
 	.tabs a {
 		display: flex;
+		flex: 1;
+		flex-direction: column;
 		align-items: center;
-		gap: 0.375rem;
-		min-height: 2.75rem;
-		margin-bottom: -1px;
-		border-bottom: 3px solid transparent;
-		color: var(--color-muted);
-		font-weight: 500;
+		justify-content: center;
+		gap: 0.3125rem;
+		min-height: 5.25rem;
+		border-radius: 1.5rem;
+		background: var(--color-sunken);
+		font-size: var(--size-label);
+		font-weight: 700;
 		text-decoration: none;
 		white-space: nowrap;
 	}
 
 	.tabs a[aria-current='page'] {
-		border-color: var(--color-text);
-		color: var(--color-text);
-		font-weight: 600;
+		flex-grow: 1.25;
+		border-radius: 1.5rem 1.5rem 0 0;
+		background: var(--tint);
+		font-weight: 900;
 	}
 
-	.tab-count {
-		padding: 0 0.5rem;
-		border-radius: 999px;
-		background: var(--color-sunken);
-		color: var(--color-muted);
-		font-size: var(--size-caption);
-		font-weight: 600;
+	.board {
+		display: grid;
+		flex: 1;
 	}
 
 	.column {
-		display: none;
+		flex-direction: column;
+		min-width: 0;
+		padding: 0.75rem;
+		border-radius: 1.5rem 1.5rem 0 0;
+		background: var(--tint);
 	}
 
 	.column.current {
-		display: block;
-	}
-
-	.column h2 {
-		display: none;
+		display: flex;
 	}
 
 	ul {
-		display: grid;
-		gap: 0.625rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	.orders-list {
+		display: grid;
+		gap: 0.625rem;
+	}
+
 	.order {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		min-height: 4.5rem;
-		padding: 0.75rem 1rem;
-		color: inherit;
+		--badge-bg: var(--color-sunken);
+
+		display: block;
+		padding: 0.875rem 1rem;
+		border-radius: var(--radius-row);
+		background: var(--color-surface);
 		text-decoration: none;
+		overflow-wrap: anywhere;
 	}
 
-	.order > :global(svg) {
-		flex: none;
-		color: var(--color-muted);
-	}
-
-	.order[aria-current='page'] {
-		border-color: var(--color-text);
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.25rem 0.5rem;
 	}
 
 	h3 {
-		flex: none;
-		min-width: 3.5rem;
 		margin: 0;
 		font-size: var(--size-h3);
 	}
 
-	.who {
-		display: grid;
-		flex: 1;
-		gap: 0.125rem;
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-
 	.name {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.125rem 0.5rem;
+		font-weight: 700;
 	}
 
-	.items {
-		display: -webkit-box;
-		overflow: hidden;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-		font-size: var(--size-small);
+	.lines {
+		margin-top: 0.5rem;
 	}
 
-	.since {
+	.lines li {
 		display: flex;
 		align-items: center;
-		gap: 0.375rem;
-		color: var(--color-muted);
-		font-size: var(--size-small);
+		gap: 0.75rem;
+		min-height: 3.25rem;
+		line-height: 1.3;
 	}
 
-	.late {
-		color: var(--color-warn-text);
-		font-weight: 600;
+	strong {
+		font-weight: 900;
 	}
 
-	.dot {
-		flex: none;
-		width: 0.625rem;
-		height: 0.625rem;
-		border-radius: 50%;
-		background: var(--color-ok);
+	.options {
+		font-size: var(--size-label);
+		font-weight: 700;
+	}
+
+	.fresh {
+		margin: 0.5rem 0 0;
 	}
 
 	.more {
 		width: 100%;
-		min-height: 2.75rem;
-		margin-top: 0.5rem;
+		min-height: 3rem;
 		border: 0;
+		border-radius: var(--radius);
 		background: none;
-		font-weight: 600;
+		font-weight: 800;
 		cursor: pointer;
 	}
 
-	.empty {
-		max-width: 16rem;
-		margin: 3rem auto;
-		font-size: var(--size-small);
-		text-align: center;
-	}
-
 	.hint {
-		margin: 1.5rem 0 0;
+		margin: 1rem 0 0.25rem;
 		font-size: var(--size-small);
 		text-align: center;
 	}
 
-	.scrim {
-		display: none;
+	.empty {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1.125rem;
+		padding: 1.75rem 1rem;
+		font-size: 1.125rem;
+		font-weight: 800;
+		text-align: center;
+	}
+
+	.empty p {
+		margin: 0;
 	}
 
 	@media (max-width: 63.999rem) {
+		.orders:not(.detail) {
+			display: flex;
+			flex-direction: column;
+			min-height: calc(100dvh - 3.625rem - var(--tabbar-height));
+			margin-bottom: -1.25rem;
+		}
+
+		.notice,
+		.tabs,
+		.board {
+			margin-inline: calc(0.75rem - var(--page-side));
+		}
+
+		.column:first-child {
+			border-top-left-radius: 0;
+		}
+
+		.column:last-child {
+			border-top-right-radius: 0;
+		}
+
 		.detail > :not(header),
 		.detail .summary {
 			display: none;
 		}
 
-		.detail h1 {
+		.summary,
+		.detail > header {
 			position: absolute;
 			width: 1px;
 			height: 1px;
@@ -436,32 +445,31 @@
 	}
 
 	@media (min-width: 64rem) {
-		.scrim {
-			position: fixed;
-			inset: 4rem 0 0;
-			z-index: 2;
-			display: block;
-			background: rgb(0 0 0 / 0.25);
-		}
-
-		.panel {
-			position: fixed;
-			top: 4rem;
-			right: 0;
-			bottom: 0;
-			z-index: 2;
-			width: 27.5rem;
-			padding: 1.5rem 2rem 2rem;
-			overflow-y: auto;
-			background: var(--color-surface);
+		header {
+			margin-bottom: 1.125rem;
 		}
 
 		.behalf {
 			display: block;
 		}
 
-		.count {
-			display: inline;
+		.scrim {
+			position: fixed;
+			inset: 0;
+			z-index: 2;
+			display: block;
+			background: var(--color-scrim);
+		}
+
+		.panel {
+			position: fixed;
+			inset: 0 0 0 auto;
+			z-index: 2;
+			width: 27.5rem;
+			padding: 1.375rem;
+			border-radius: 2.25rem 0 0 2.25rem;
+			overflow-y: auto;
+			background: var(--color-surface);
 		}
 
 		.tabs,
@@ -470,28 +478,28 @@
 		}
 
 		.board {
-			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 1.5rem;
-			margin-top: 2rem;
+			gap: 1rem;
 		}
 
 		.column,
 		.column.current {
-			display: block;
-			min-height: 30rem;
-			padding: 1rem;
-			border-radius: 1rem;
-			background: var(--color-sunken);
+			display: flex;
+			min-height: 38.125rem;
+			padding: 1.125rem 0.875rem 0.875rem;
+			border-radius: 2rem;
 		}
 
-		.column h2 {
+		h2 {
 			display: flex;
 			align-items: center;
-			justify-content: space-between;
-			margin: 0 0 0.75rem;
-			padding: 0 0.25rem;
-			font-size: var(--size-small);
+			gap: 0.75rem;
+			margin: 0 0.375rem 0.875rem;
+			font-size: 1.375rem;
+		}
+
+		.status {
+			flex: 1;
 		}
 	}
 </style>
