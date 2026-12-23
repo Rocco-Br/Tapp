@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { statusLabels, type OrderStatus } from '#lib/orders.js';
-	import Icon from './Icon.svelte';
+	import { glassLevels, statusLabels, type OrderStatus } from '#lib/orders.js';
+	import StatusGlass from './StatusGlass.svelte';
 
 	let { status }: { status: OrderStatus } = $props();
 
-	const steps: OrderStatus[] = ['New', 'Preparing', 'Served'];
-	const current = $derived(steps.indexOf(status));
+	const steps = ['New', 'Preparing', 'Served'] as const;
+	const current = $derived(steps.findIndex((step) => step === status));
 </script>
 
-<ol class="progress at-{current}" aria-label="Voortgang">
+<ol aria-label="Voortgang">
 	{#each steps as step, i (step)}
 		<li class:done={i <= current} aria-current={i === current ? 'step' : undefined}>
-			<span class="dot">
-				{#if i <= current}<Icon name="tick" size={12} />{/if}
+			<span class="glass">
+				<StatusGlass level={glassLevels[step]} height={i === current ? 44 : 36} />
 			</span>
 			{statusLabels[step]}
 		</li>
@@ -20,81 +20,42 @@
 </ol>
 
 <style>
-	.progress {
-		position: relative;
+	ol {
 		display: grid;
-		grid-template-columns: 1fr auto 1fr;
+		grid-template-columns: repeat(3, 1fr);
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-size: var(--size-caption);
 		color: var(--color-muted);
-	}
-
-	.progress::before,
-	.progress::after {
-		content: '';
-		position: absolute;
-		top: calc(0.5rem - 1.5px);
-		left: 0.5rem;
-		height: 3px;
-		background: var(--color-border);
-	}
-
-	.progress::before {
-		right: 0.5rem;
-	}
-
-	.progress::after {
-		width: 0;
-		background: var(--color-text);
-	}
-
-	.at-1::after {
-		width: calc(50% - 0.5rem);
-	}
-
-	.at-2::after {
-		width: calc(100% - 1rem);
+		font-size: var(--size-label);
+		font-weight: 700;
+		line-height: 1.2;
+		text-align: center;
 	}
 
 	li {
-		position: relative;
-		z-index: 1;
 		display: grid;
 		justify-items: center;
-		gap: 0.5rem;
-	}
-
-	li:first-child {
-		justify-items: start;
-	}
-
-	li:last-child {
-		justify-items: end;
-	}
-
-	.dot {
-		display: grid;
-		place-items: center;
-		width: 1rem;
-		height: 1rem;
-		border: 2px solid var(--color-border);
-		border-radius: 50%;
-		background: var(--color-surface);
+		gap: 0.4375rem;
 	}
 
 	.done {
 		color: var(--color-text);
 	}
 
-	.done .dot {
-		border-color: var(--color-text);
-		background: var(--color-text);
-		color: var(--color-surface);
+	.glass {
+		display: grid;
+		place-items: center;
+		width: 4.25rem;
+		height: 3.875rem;
+		border-radius: var(--radius-row);
 	}
 
 	[aria-current='step'] {
-		font-weight: 600;
+		font-weight: 900;
+	}
+
+	[aria-current='step'] .glass {
+		background: var(--color-secondary);
 	}
 </style>

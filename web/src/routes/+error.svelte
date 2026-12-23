@@ -8,6 +8,6 @@
 
 <style>
 	main {
-		padding: 1.5rem 1rem;
+		padding: var(--page-side);
 	}
 </style>

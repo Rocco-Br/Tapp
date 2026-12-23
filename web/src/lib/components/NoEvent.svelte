@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import Button from './Button.svelte';
-	import Icon from './Icon.svelte';
+	import StatusGlass from './StatusGlass.svelte';
 
 	let {
 		text = 'Zodra de bar opengaat, kun je hier bestellen.',
@@ -14,10 +14,14 @@
 	});
 </script>
 
-<section class="no-event">
-	<span class="icon"><Icon name="calendar" size={32} /></span>
+<section class="no-event on-tint">
+	<div class="glasses">
+		<StatusGlass level="empty" height="5.25em" />
+		<StatusGlass level="empty" height="8.125em" />
+		<StatusGlass level="empty" height="5.25em" />
+	</div>
 	<h1>Er loopt nu geen event</h1>
-	<p class="muted">{text} Deze pagina ververst vanzelf.</p>
+	<p>{text} Deze pagina ververst vanzelf.</p>
 	{#if link}
 		<Button variant="secondary" href={link.href}>{link.label}</Button>
 	{/if}
@@ -25,31 +29,56 @@
 
 <style>
 	.no-event {
-		display: grid;
-		justify-items: center;
-		max-width: 20rem;
-		margin: 6rem auto 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1.125rem;
+		min-height: calc(100dvh - 3.5rem - var(--tabbar-height) - 1.375rem);
+		padding: 2.5rem 1.625rem;
+		border-radius: 2rem;
+		background: var(--color-tint-beer);
 		text-align: center;
 	}
 
-	.icon {
-		display: grid;
-		place-items: center;
-		width: 5.5rem;
-		height: 5.5rem;
-		margin-bottom: 1.5rem;
-		border-radius: 50%;
-		background: var(--color-sunken);
-		color: var(--color-muted);
+	.glasses {
+		display: flex;
+		align-items: flex-end;
+		gap: 0.75em;
 	}
 
 	h1 {
-		margin: 0 0 0.5rem;
-		font-size: var(--size-h2);
+		margin: 0.875rem 0 0;
 	}
 
 	p {
-		margin: 0 0 1.5rem;
-		font-size: var(--size-small);
+		margin: 0;
+		font-size: var(--size-large);
+		line-height: 1.45;
+	}
+
+	.no-event > :global(.button) {
+		width: auto;
+	}
+
+	@media (min-width: 64rem) {
+		.no-event {
+			gap: 1.25rem;
+			min-height: min(43.125rem, 100dvh - 7.375rem);
+			border-radius: 2.5rem;
+		}
+
+		.glasses {
+			font-size: 1.45rem;
+		}
+
+		h1 {
+			margin-top: 1.125rem;
+			font-size: 2.75rem;
+		}
+
+		p {
+			font-size: var(--size-h4);
+		}
 	}
 </style>

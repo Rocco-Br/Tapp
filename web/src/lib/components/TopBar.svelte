@@ -35,7 +35,7 @@
 		align-items: center;
 		gap: 1.25rem;
 		height: 3.5rem;
-		padding: 0 1rem;
+		padding: 0 var(--page-side);
 		background: var(--color-surface);
 	}
 
@@ -79,7 +79,6 @@
 	@media (min-width: 64rem) {
 		.topbar {
 			height: 4rem;
-			padding: 0 2rem;
 		}
 
 		nav {

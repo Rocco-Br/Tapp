@@ -11,6 +11,14 @@ export const statusLabels: Record<OrderStatus, string> = {
 	Cancelled: 'Geannuleerd'
 };
 
+export type GlassLevel = 'empty' | 'half' | 'full';
+
+export const glassLevels = {
+	New: 'empty',
+	Preparing: 'half',
+	Served: 'full'
+} as const satisfies Partial<Record<OrderStatus, GlassLevel>>;
+
 export const isOpen = (order: Order) => order.status === 'New' || order.status === 'Preparing';
 
 export const itemsText = (order: Order) =>
