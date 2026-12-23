@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Tapp.Api.Auth;
 using Tapp.Api.Data;
@@ -233,6 +234,30 @@ public class UserTests(ApiFactory api) : IClassFixture<ApiFactory>
         var response = await client.PutAsJsonAsync($"/api/users/{waiter.Id}", new UpdateUserRequest("update-placer", Roles.Employee, false));
 
         Assert.True((await response.Content.ReadFromJsonAsync<UserDto>())!.HasOrders);
+    }
+
+    [Fact]
+    public async Task Create_and_update_save_nothing_when_the_role_cannot_be_saved()
+    {
+        var user = await api.CreateUser("halfway", Roles.Employee);
+        var client = await api.LoginAsAdmin();
+        await api.InDb(db => db.Database.ExecuteSqlRawAsync(
+            "ALTER TABLE \"AspNetUserRoles\" ADD CONSTRAINT no_new_roles CHECK (false) NOT VALID"));
+        try
+        {
+            var created = await client.PostAsJsonAsync("/api/users", new CreateUserRequest("halfway-new", "secret", Roles.Guest, false));
+            var updated = await client.PutAsJsonAsync($"/api/users/{user.Id}", new UpdateUserRequest("halfway-renamed", Roles.Guest, true));
+
+            Assert.False(created.IsSuccessStatusCode);
+            Assert.False(updated.IsSuccessStatusCode);
+        }
+        finally
+        {
+            await api.InDb(db => db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUserRoles\" DROP CONSTRAINT no_new_roles"));
+        }
+
+        var users = await client.GetFromJsonAsync<List<UserDto>>("/api/users");
+        Assert.Equal(new UserDto(user.Id, "halfway", Roles.Employee, false, false), Assert.Single(users!, u => u.Username.StartsWith("halfway")));
     }
 
     [Fact]

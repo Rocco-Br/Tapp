@@ -42,7 +42,7 @@ public static class UserEndpoints
             .ToListAsync()));
 
         group.MapPost("/", async Task<Results<Created<UserDto>, ValidationProblem>> (
-            CreateUserRequest request, UserManager<AppUser> users) =>
+            CreateUserRequest request, UserManager<AppUser> users, AppDbContext db) =>
         {
             if (!Roles.All.Contains(request.Role))
             {
@@ -66,15 +66,19 @@ public static class UserEndpoints
                 return Problem(IdentityResult.Failed([.. errors]));
             }
 
+            await using var transaction = await db.Database.BeginTransactionAsync();
             var result = await users.CreateAsync(user, password);
             if (result.Succeeded)
             {
                 result = await users.AddToRoleAsync(user, request.Role);
             }
+            if (!result.Succeeded)
+            {
+                return Problem(result);
+            }
+            await transaction.CommitAsync();
 
-            return result.Succeeded
-                ? TypedResults.Created($"/api/users/{user.Id}", new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus, false))
-                : Problem(result);
+            return TypedResults.Created($"/api/users/{user.Id}", new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus, false));
         });
 
         group.MapPut("/{id}", async Task<Results<Ok<UserDto>, NotFound, ForbidHttpResult, ValidationProblem>> (
@@ -93,6 +97,7 @@ public static class UserEndpoints
                 return TypedResults.NotFound();
             }
 
+            await using var transaction = await db.Database.BeginTransactionAsync();
             user.Is18Plus = request.Is18Plus;
             var username = request.Username?.Normalize();
             var result = user.UserName == username
@@ -106,11 +111,14 @@ public static class UserEndpoints
             {
                 result = await users.AddToRoleAsync(user, request.Role);
             }
+            if (!result.Succeeded)
+            {
+                return Problem(result);
+            }
+            await transaction.CommitAsync();
 
-            return result.Succeeded
-                ? TypedResults.Ok(new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus,
-                    await db.Orders.AnyAsync(o => o.GuestId == id || o.PlacedById == id)))
-                : Problem(result);
+            return TypedResults.Ok(new UserDto(user.Id, user.UserName!, request.Role, user.Is18Plus,
+                await db.Orders.AnyAsync(o => o.GuestId == id || o.PlacedById == id)));
         });
 
         group.MapDelete("/{id}", async Task<Results<NoContent, NotFound, ForbidHttpResult, ValidationProblem>> (
