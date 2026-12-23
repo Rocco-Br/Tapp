@@ -14,25 +14,23 @@
 
 <div class="account">
 	<h1>Account</h1>
-	<section class="card">
-		<div class="profile">
-			<span class="avatar">{data.user.username[0]}</span>
-			<div>
-				<p class="name">{data.user.username}</p>
-				<p class="muted">{role}</p>
-			</div>
+	<section class="profile on-tint">
+		<span class="avatar" aria-hidden="true">{data.user.username[0]}</span>
+		<div>
+			<p class="name">{data.user.username}</p>
+			<p class="muted">{role}</p>
 		</div>
-		<dl>
-			<div>
-				<dt>Rol</dt>
-				<dd>{role}</dd>
-			</div>
-			<div>
-				<dt>18+</dt>
-				<dd>{data.user.is18Plus ? 'Ja, bevestigd door de beheerder' : 'Nee'}</dd>
-			</div>
-		</dl>
 	</section>
+	<dl>
+		<div>
+			<dt>Rol</dt>
+			<dd>{role}</dd>
+		</div>
+		<div>
+			<dt>18+</dt>
+			<dd>{data.user.is18Plus ? 'Ja, bevestigd door de beheerder' : 'Nee'}</dd>
+		</div>
+	</dl>
 	<form method="POST" action="/uitloggen">
 		<Button variant="danger" icon="logout">Uitloggen</Button>
 	</form>
@@ -40,39 +38,48 @@
 
 <style>
 	.account {
-		max-width: 30rem;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.875rem;
+		max-width: 35rem;
 		margin: 0 auto;
 	}
 
-	.card {
-		margin-bottom: 1.5rem;
-		padding: 0 1rem;
+	h1,
+	p {
+		margin: 0;
 	}
 
 	.profile {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		padding: 1rem 0;
+		gap: 1.125rem;
+		padding: 1.625rem 1.375rem;
+		border-radius: var(--radius-panel);
+		background: var(--color-tint-beer);
 	}
 
-	.profile p {
-		margin: 0;
+	.profile div {
+		min-width: 0;
 	}
 
-	.profile .avatar {
-		width: 3.5rem;
-		height: 3.5rem;
-		font-size: var(--size-h2);
+	.avatar {
+		width: 5.25rem;
+		height: 5.25rem;
+		background: var(--color-amber);
+		font-size: 2.1875rem;
 	}
 
 	.name {
-		font-size: var(--size-h3);
-		font-weight: 700;
+		font-size: 1.75rem;
+		font-weight: 900;
+		line-height: 1.15;
+		overflow-wrap: anywhere;
 	}
 
-	.profile .muted {
-		font-size: var(--size-small);
+	.muted,
+	dl {
+		font-size: var(--size-large);
 	}
 
 	dl {
@@ -83,9 +90,11 @@
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
-		padding: 0.875rem 0;
-		border-top: 1px solid var(--color-border);
-		font-size: var(--size-small);
+		padding: 1rem 0.25rem;
+	}
+
+	dl div + div {
+		border-top: 2px solid var(--color-border);
 	}
 
 	dt {
@@ -94,7 +103,13 @@
 
 	dd {
 		margin: 0;
-		font-weight: 600;
+		font-weight: 800;
 		text-align: right;
+	}
+
+	@media (min-width: 64rem) {
+		.account {
+			margin-top: 1.25rem;
+		}
 	}
 </style>

@@ -5,6 +5,8 @@
 	import Button from '#lib/components/Button.svelte';
 	import NoEvent from '#lib/components/NoEvent.svelte';
 	import OrderProgress from '#lib/components/OrderProgress.svelte';
+	import ProductImage from '#lib/components/ProductImage.svelte';
+	import StatusGlass from '#lib/components/StatusGlass.svelte';
 	import StatusLabel from '#lib/components/StatusLabel.svelte';
 	import type { Order } from '#lib/orders.js';
 	import { pollOrders } from '#lib/pollOrders.svelte.js';
@@ -35,198 +37,251 @@
 	<title>Mijn bestellingen · Tapp</title>
 </svelte:head>
 
-{#if placed}
-	<div class="placed"><Alert variant="ok">Bestelling #{placed} geplaatst</Alert></div>
-{/if}
-
-{#if orders === null}
-	<NoEvent />
-{:else}
-	<h1>Mijn bestellingen</h1>
-	{#if data.event}<p class="muted event">{data.event.name}</p>{/if}
-
-	{#if poll.failed}
-		<div class="refresh">
-			<Alert variant="warn">Verversen lukt nu niet. We proberen het zo opnieuw.</Alert>
+<div class="page">
+	{#if orders !== null}
+		<div>
+			<h1>Mijn bestellingen</h1>
+			{#if data.event}<p class="muted event">{data.event.name}</p>{/if}
 		</div>
 	{/if}
 
-	{#if orders.length === 0}
-		<section class="empty">
-			<p class="muted">Nog niets besteld. Kies iets uit het menu.</p>
-			<Button href="/menu">Naar menu</Button>
-		</section>
+	{#if placed}
+		<Alert variant="ok">Bestelling #{placed} geplaatst</Alert>
 	{/if}
 
-	{#if active.length}
-		<h2 class="section-label">Actief</h2>
-		<ul class="active">
-			{#each active as order (order.id)}
-				<li class="card order">
-					<div class="head">
-						<h3><span class="sr-only">Bestelling </span>#{order.id}</h3>
-						<time class="muted" datetime={order.createdAt}>
-							om {time.format(new Date(order.createdAt))}
-						</time>
-						<span class="status"><StatusLabel status={order.status} /></span>
-					</div>
-					<OrderProgress status={order.status} />
-					<ul class="lines">
-						{#each order.lines as line, i (i)}
-							<li>{lineText(line)}</li>
-						{/each}
-					</ul>
-					<p class="total">
-						<span class="muted">Totaal</span>
-						<strong>{euro(order.totalCents)}</strong>
-					</p>
-				</li>
-			{/each}
-		</ul>
-	{/if}
+	{#if orders === null}
+		<NoEvent />
+	{:else}
+		{#if poll.failed}
+			<Alert variant="warn">Verversen lukt nu niet. We proberen het zo opnieuw.</Alert>
+		{/if}
 
-	{#if finished.length}
-		<h2 class="section-label">Afgerond</h2>
-		<table class="finished">
-			<thead>
-				<tr>
-					<th scope="col">Bestelling</th>
-					<th scope="col">Tijd</th>
-					<th scope="col" class="contents">Inhoud</th>
-					<th scope="col">Status</th>
-					<th scope="col" class="amount">Totaal</th>
-				</tr>
-			</thead>
-			<tbody>
-				{#each finished as order (order.id)}
-					<tr>
-						<th scope="row">#{order.id}</th>
-						<td>
-							<time class="muted" datetime={order.createdAt}>
-								{time.format(new Date(order.createdAt))}
+		{#if orders.length === 0}
+			<section class="empty on-tint">
+				<StatusGlass level="empty" height={130} />
+				<p>Nog niets besteld. Kies iets uit het menu.</p>
+				<Button href="/menu">Naar menu</Button>
+			</section>
+		{/if}
+
+		{#if active.length}
+			<h2 class="sr-only">Actief</h2>
+			<ul class="active">
+				{#each active as order (order.id)}
+					<li class="order on-tint" class:preparing={order.status === 'Preparing'}>
+						<div class="head">
+							<h3><span class="sr-only">Bestelling </span>#{order.id}</h3>
+							<time datetime={order.createdAt}>
+								om {time.format(new Date(order.createdAt))}
 							</time>
-						</td>
-						<td class="contents muted">{order.lines.map(lineText).join(', ')}</td>
-						<td><StatusLabel status={order.status} /></td>
-						<td class="amount">{euro(order.totalCents)}</td>
-					</tr>
+						</div>
+						<OrderProgress status={order.status} />
+						<div class="contents">
+							<ul class="lines">
+								{#each order.lines as line, i (i)}
+									<li>
+										<ProductImage
+											pictureId={line.pictureId}
+											category={line.category}
+											size={38}
+										/>
+										<span class="product">
+											<strong>{line.quantity}× {line.productName}</strong>
+											{#if line.optionsText}
+												<span class="options">· {line.optionsText}</span>
+											{/if}
+										</span>
+									</li>
+								{/each}
+							</ul>
+							<p class="total">
+								<span class="sr-only">Totaal</span>
+								{euro(order.totalCents)}
+							</p>
+						</div>
+					</li>
 				{/each}
-			</tbody>
-		</table>
+			</ul>
+		{/if}
+
+		{#if finished.length}
+			<h2>Afgerond</h2>
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Bestelling</th>
+						<th scope="col">Tijd</th>
+						<th scope="col">Inhoud</th>
+						<th scope="col">Status</th>
+						<th scope="col">Totaal</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each finished as order (order.id)}
+						<tr>
+							<th scope="row">#{order.id}</th>
+							<td class="time">
+								<time datetime={order.createdAt}>
+									{time.format(new Date(order.createdAt))}
+								</time>
+							</td>
+							<td class="summary">{order.lines.map(lineText).join(', ')}</td>
+							<td class="status"><StatusLabel status={order.status} /></td>
+							<td class="amount">{euro(order.totalCents)}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		{/if}
 	{/if}
-{/if}
+</div>
 
 <style>
-	.placed {
-		margin-bottom: 1.5rem;
+	.page {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.6875rem;
 	}
 
-	h1 {
-		margin-bottom: 0.25rem;
+	h1,
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+
+	h2 {
+		margin-top: 0.375rem;
+		font-size: var(--size-h3);
 	}
 
 	.event {
-		margin: 0;
+		display: none;
+		margin-top: 0.1875rem;
 		font-size: var(--size-small);
-	}
-
-	.refresh {
-		margin-top: 1rem;
+		overflow-wrap: anywhere;
 	}
 
 	.empty {
-		display: grid;
-		justify-items: start;
-		gap: 1rem;
-		margin-top: 2rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1.125rem;
+		min-height: calc(100dvh - 3.5rem - var(--tabbar-height) - 4.4375rem);
+		margin-top: 0.1875rem;
+		padding: 2.5rem 1.75rem;
+		border-radius: 2rem;
+		background: var(--color-status-new);
+		text-align: center;
 	}
 
 	.empty p {
-		margin: 0;
+		margin-top: 0.5rem;
+		font-size: 1.25rem;
+		font-weight: 800;
+		line-height: 1.35;
 	}
 
-	.active {
-		display: grid;
-		gap: 0.75rem;
-		align-items: start;
+	.empty :global(.button) {
+		width: auto;
+	}
+
+	ul {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.order {
+	.active {
 		display: grid;
-		gap: 1.25rem;
-		padding: 1rem;
+		grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr));
+		gap: 0.6875rem;
+	}
+
+	.order {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: 1rem 1.125rem 1.125rem;
+		border-radius: var(--radius-panel);
+		background: var(--color-status-new);
+	}
+
+	.preparing {
+		background: var(--color-status-preparing);
 	}
 
 	.head {
 		display: flex;
 		align-items: baseline;
-		gap: 0.75rem;
-	}
-
-	.status {
-		margin-left: auto;
+		justify-content: space-between;
 	}
 
 	h3 {
-		margin: 0;
-		font-size: var(--size-h3);
+		font-size: 1.5rem;
+		line-height: 1.1;
 	}
 
-	time {
+	.head time {
 		font-size: var(--size-small);
+		font-weight: 700;
 	}
 
-	.lines {
-		display: grid;
-		gap: 0.375rem;
-		margin: 0;
-		padding: 1rem 0 0;
-		border-top: 1px solid var(--color-border);
-		list-style: none;
-		font-size: var(--size-small);
+	.contents {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 0.625rem;
+	}
+
+	.lines li {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 2.875rem;
+		padding: 0.25rem 0;
+		line-height: 1.3;
+	}
+
+	.product,
+	.summary {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	strong {
+		font-weight: 900;
+	}
+
+	.options {
+		color: var(--color-muted);
+		font-size: var(--size-label);
+		font-weight: 700;
 	}
 
 	.total {
-		display: flex;
-		justify-content: space-between;
-		margin: 0;
-		font-size: var(--size-small);
-	}
-
-	.finished {
-		width: 100%;
-		border-spacing: 0;
-		font-size: var(--size-small);
-	}
-
-	.finished :is(th, td) {
-		padding: 0.875rem 0.5rem;
-		text-align: left;
+		font-size: 1.125rem;
+		font-weight: 900;
+		line-height: 2.875rem;
 		white-space: nowrap;
 	}
 
-	.finished :is(th, td):first-child {
-		width: 1%;
-		padding-left: 1rem;
-	}
-
-	.finished :is(th, td):last-child {
-		padding-right: 1rem;
+	tbody th {
+		font-weight: 900;
+		text-align: left;
 	}
 
 	.amount {
-		width: 1%;
-		font-weight: 700;
+		font-weight: 800;
 		text-align: right;
+		white-space: nowrap;
 	}
 
 	@media (max-width: 63.99rem) {
-		.finished {
-			border-spacing: 0 0.5rem;
-			margin-top: -0.5rem;
+		table,
+		tbody {
+			display: block;
 		}
 
 		thead {
@@ -237,55 +292,104 @@
 			clip-path: inset(50%);
 		}
 
-		.finished td,
-		.finished tbody th {
-			border-block: 1px solid var(--color-border);
+		tbody tr {
+			position: relative;
+			display: grid;
+			grid-template-columns: minmax(2.5rem, auto) 1fr auto;
+			column-gap: 0.75rem;
+			padding: 0.375rem 0 0.375rem 2.4375rem;
 		}
 
-		.finished tbody th {
-			border-left: 1px solid var(--color-border);
-			border-radius: var(--radius) 0 0 var(--radius);
+		tbody :is(th, td) {
+			padding: 0;
 		}
 
-		.finished td:last-child {
-			border-right: 1px solid var(--color-border);
-			border-radius: 0 var(--radius) var(--radius) 0;
+		.summary {
+			grid-area: 1 / 2;
+			color: var(--color-muted);
 		}
 
-		.contents {
-			display: none;
+		.amount {
+			grid-area: 1 / 3;
+		}
+
+		.time,
+		.status {
+			grid-row: 2;
+			color: var(--color-muted);
+			font-size: var(--size-label);
+		}
+
+		.status :global(svg) {
+			position: absolute;
+			top: 0.625rem;
+			left: 0;
+			width: 1.6875rem;
+			height: 2.125rem;
 		}
 	}
 
 	@media (min-width: 64rem) {
-		.empty :global(.button) {
-			width: auto;
+		.page {
+			gap: 1.25rem;
+		}
+
+		.event {
+			display: block;
+		}
+
+		.empty {
+			min-height: min(35rem, 100dvh - 13rem);
+			margin-top: 0;
 		}
 
 		.active {
-			grid-template-columns: 1fr 1fr;
-			gap: 2rem;
+			gap: 1rem;
 		}
 
-		.order {
-			padding: 1rem 1rem 1.25rem;
+		.lines li {
+			min-height: 3.25rem;
 		}
 
-		.finished {
-			border: 1px solid var(--color-border);
-			border-radius: var(--radius);
+		.lines :global(.image) {
+			min-width: 2.75rem;
+			min-height: 2.75rem;
+		}
+
+		h2 {
+			margin-top: 0;
+			font-size: 1.5rem;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		th,
+		td {
+			padding: 0.875rem 0.75rem;
+			text-align: left;
+			white-space: nowrap;
+		}
+
+		:is(th, td):first-child {
+			padding-left: 0.25rem;
+		}
+
+		:is(th, td):last-child {
+			padding-right: 0.25rem;
+			text-align: right;
 		}
 
 		thead th {
+			padding-block: 0.375rem;
 			color: var(--color-muted);
-			font-size: var(--size-caption);
+			font-size: var(--size-label);
+			font-weight: 700;
 		}
 
-		tbody :is(th, td) {
-			border-top: 1px solid var(--color-border);
-		}
-
-		.contents {
+		.summary {
 			width: 40%;
 			white-space: normal;
 		}
