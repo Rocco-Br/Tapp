@@ -17,7 +17,7 @@
 - An unknown address, or a product, stock item or user that no longer exists, shows "Niet gevonden" with what is missing and a button Naar beginscherm.
 - An address for another role sends the user to a page of their own role.
 - Navigation depends on role and width (tab bar below 64rem, top bar above), see design doc 5.2. The tab bar stays visible on sub-pages.
-- On desktop the running event, or "Geen event", is shown top right.
+- The running event is shown top right. Without one, desktop shows "Geen event" and mobile the username.
 - Account shows username, role and 18+, with a button to log out.
 - Planned: change your own password on Account (1b, 1h).
 - Planned: pick light or dark on Account (1g). Light is the default. The dark choice is stored in the browser and applies immediately, without a flash on load.

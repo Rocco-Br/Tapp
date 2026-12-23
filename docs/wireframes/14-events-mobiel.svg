@@ -1,48 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="360" height="760" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="360" height="760" font-family="Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
 <title>Events met lopend event, mobiel (beheerder)</title>
 <rect width="360" height="760" fill="#ffffff"/>
-<rect x="0.0" y="0.0" width="360.0" height="56.0" rx="0" fill="#ffffff"/>
-<line x1="0.0" y1="56.0" x2="360.0" y2="56.0" stroke="#e5e5e5" stroke-width="1"/>
-<rect x="16.0" y="14.0" width="28.0" height="28.0" rx="8" fill="#111111"/>
-<text x="30.0" y="34.0" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">t</text>
-<text x="52.0" y="35.0" font-size="20" font-weight="700" fill="#111111" text-anchor="start">tapp</text>
-<circle cx="328.0" cy="28.0" r="16" fill="#f5f5f5"/>
-<text x="328.0" y="33.1" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">R</text>
-<text x="16.0" y="100.0" font-size="28" font-weight="700" fill="#111111" text-anchor="start">Events</text>
-<text x="16.0" y="124.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Er kan maar één event tegelijk lopen.</text>
-<rect x="16.0" y="132.0" width="328.0" height="168.0" rx="16" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<rect x="32.0" y="148.0" width="52.8" height="22.0" rx="11" fill="#e8f0fe"/>
-<text x="58.4" y="163.5" font-size="12" font-weight="600" fill="#1d4ed8" text-anchor="middle">Loopt</text>
-<text x="32.0" y="200.0" font-size="22" font-weight="700" fill="#111111" text-anchor="start">Verjaardag Sanne</text>
-<text x="32.0" y="224.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Gestart om 19:30 · 23 bestellingen</text>
-<rect x="32.0" y="240.0" width="296.0" height="44.0" rx="12" fill="#ffffff" stroke="#b42318" stroke-width="1"/>
-<text x="180.0" y="267.2" font-size="15" font-weight="600" fill="#b42318" text-anchor="middle">Event stoppen</text>
-<text x="16.0" y="336.0" font-size="13" font-weight="700" fill="#666666" text-anchor="start">Eerdere events</text>
-<rect x="16.0" y="348.0" width="328.0" height="256.0" rx="14" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="32.0" y="376.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">BBQ buren</text>
-<text x="32.0" y="395.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">14 sep 2026, 16:00</text>
-<text x="328.0" y="395.0" font-size="13" font-weight="400" fill="#666666" text-anchor="end">7 u 40 min</text>
-<line x1="32.0" y1="412.0" x2="328.0" y2="412.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="32.0" y="440.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Housewarming</text>
-<text x="32.0" y="459.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">3 mei 2026, 20:00</text>
-<text x="328.0" y="459.0" font-size="13" font-weight="400" fill="#666666" text-anchor="end">6 u 10 min</text>
-<line x1="32.0" y1="476.0" x2="328.0" y2="476.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="32.0" y="504.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Oud en nieuw</text>
-<text x="32.0" y="523.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">31 dec 2025, 21:00</text>
-<text x="328.0" y="523.0" font-size="13" font-weight="400" fill="#666666" text-anchor="end">6 u</text>
-<line x1="32.0" y1="540.0" x2="328.0" y2="540.0" stroke="#e5e5e5" stroke-width="1"/>
-<text x="32.0" y="568.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Kerstborrel</text>
-<text x="32.0" y="587.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">20 dec 2025, 19:00</text>
-<text x="328.0" y="587.0" font-size="13" font-weight="400" fill="#666666" text-anchor="end">6 u 15 min</text>
-<rect x="0.0" y="696.0" width="360.0" height="64.0" rx="0" fill="#ffffff"/>
-<line x1="0.0" y1="696.0" x2="360.0" y2="696.0" stroke="#e5e5e5" stroke-width="1"/>
-<g transform="translate(34.0 708.0) scale(0.917)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="15.5" y="4" width="5" height="13" rx="1.5"/></g>
-<text x="45.0" y="750.0" font-size="11" font-weight="500" fill="#666666" text-anchor="middle">Bestellingen</text>
-<g transform="translate(124.0 708.0) scale(0.917)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g>
-<text x="135.0" y="750.0" font-size="11" font-weight="500" fill="#666666" text-anchor="middle">Bestellen</text>
-<g transform="translate(214.0 708.0) scale(0.917)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/></g>
-<text x="225.0" y="750.0" font-size="11" font-weight="500" fill="#666666" text-anchor="middle">Voorraad</text>
-<rect x="287.0" y="704.0" width="56.0" height="30.0" rx="15" fill="#f5f5f5"/>
-<g transform="translate(304.0 708.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></g>
-<text x="315.0" y="750.0" font-size="11" font-weight="600" fill="#111111" text-anchor="middle">Meer</text>
+<svg x="18.0" y="14.0" width="93.4" height="29" viewBox="0 0 161 50"><svg width="48" height="48" viewBox="0 0 32 32"><rect width="32" height="32" rx="7.5" fill="#111111"/><g transform="translate(16 16) scale(1.12) translate(-16 -16.5)"><path fill="#ef9f27" d="M9.5 13H22.5L21 25Q20.85 26.5 19.4 26.5H12.6Q11.15 26.5 11 25Z"/><g fill="#fac775"><circle cx="14" cy="21" r="0.9"/><circle cx="17.6" cy="23.4" r="0.7"/><circle cx="17" cy="18.4" r="0.6"/></g><g fill="#ffffff"><circle cx="11.6" cy="12.4" r="3"/><circle cx="16" cy="10.6" r="3.8"/><circle cx="20.4" cy="12.4" r="3"/><rect x="9.4" y="12" width="13.2" height="2.6" rx="1.2"/><rect x="10.2" y="13" width="2.2" height="4.6" rx="1.1"/></g></g></svg><svg x="62" y="8.5" width="99" height="41" viewBox="-3 0 99 41"><g fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3V22Q5 28 11 28M0 11H11M36 10V28M45 10V38M72 10V38"/><circle cx="27" cy="19" r="9"/><circle cx="54" cy="19" r="9"/><circle cx="81" cy="19" r="9"/></g></svg></svg>
+<text x="342.0" y="33.0" font-size="15" font-weight="800" fill="#111111" text-anchor="end">Verjaardag Sanne</text>
+<text x="18.0" y="86.0" font-size="32" font-weight="900" fill="#111111" text-anchor="start">Events</text>
+<text x="18.0" y="111.0" font-size="14" font-weight="600" fill="#5a5a5a" text-anchor="start">Er kan maar één event tegelijk lopen.</text>
+<rect x="18.0" y="131.0" width="324.0" height="262.0" rx="28" fill="#ffe7bf"/>
+<rect x="40.0" y="155.0" width="56.0" height="22.0" rx="11.0" fill="#111111"/>
+<text x="68.0" y="170.5" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">Loopt</text>
+<text x="40.0" y="209.0" font-size="27" font-weight="900" fill="#111111" text-anchor="start">Verjaardag</text>
+<text x="40.0" y="241.0" font-size="27" font-weight="900" fill="#111111" text-anchor="start">Sanne</text>
+<text x="40.0" y="270.0" font-size="15" font-weight="600" fill="#3d3d3d" text-anchor="start">Gestart om 19:30</text>
+<text x="40.0" y="292.0" font-size="15" font-weight="600" fill="#3d3d3d" text-anchor="start">· 23 bestellingen</text>
+<svg x="234.0" y="195.0" width="88.0" height="110" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c1"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c1)"><rect y="56" width="80" height="80" fill="#ef9f27"/></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round"/></svg>
+<rect x="40.0" y="317.0" width="280.0" height="54.0" rx="18" fill="#fde3df"/>
+<text x="180.0" y="349.9" font-size="17" font-weight="800" fill="#8f1b12" text-anchor="middle">Event stoppen</text>
+<text x="18.0" y="444.0" font-size="21" font-weight="900" fill="#111111" text-anchor="start">Eerdere events</text>
+<svg x="21.6" y="475.0" width="28.8" height="36" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c2"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c2)"><rect y="24" width="80" height="80" fill="#ef9f27"/></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round"/><path d="M17 30Q6 28 9 18Q14 8 25 12Q30 0 42 3Q53 3 56 12Q69 9 72 20Q73 30 63 30Z" fill="#ffffff" stroke="#111111" stroke-width="5"/></svg>
+<text x="63.0" y="487.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">BBQ buren</text>
+<text x="63.0" y="509.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">14 sep 2026, 16:00</text>
+<text x="338.0" y="498.0" font-size="15" font-weight="700" fill="#111111" text-anchor="end">7 u 40 min</text>
+<rect x="18.0" y="530.0" width="324.0" height="2.0" rx="0" fill="#eeeeee"/>
+<svg x="21.6" y="550.0" width="28.8" height="36" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c3"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c3)"><rect y="24" width="80" height="80" fill="#ef9f27"/></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round"/><path d="M17 30Q6 28 9 18Q14 8 25 12Q30 0 42 3Q53 3 56 12Q69 9 72 20Q73 30 63 30Z" fill="#ffffff" stroke="#111111" stroke-width="5"/></svg>
+<text x="63.0" y="562.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Housewarming</text>
+<text x="63.0" y="584.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">3 mei 2026, 20:00</text>
+<text x="338.0" y="573.0" font-size="15" font-weight="700" fill="#111111" text-anchor="end">6 u 10 min</text>
+<rect x="18.0" y="605.0" width="324.0" height="2.0" rx="0" fill="#eeeeee"/>
+<svg x="21.6" y="625.0" width="28.8" height="36" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c4"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c4)"><rect y="24" width="80" height="80" fill="#ef9f27"/></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round"/><path d="M17 30Q6 28 9 18Q14 8 25 12Q30 0 42 3Q53 3 56 12Q69 9 72 20Q73 30 63 30Z" fill="#ffffff" stroke="#111111" stroke-width="5"/></svg>
+<text x="63.0" y="637.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Oud en nieuw</text>
+<text x="63.0" y="659.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">31 dec 2025, 21:00</text>
+<text x="338.0" y="648.0" font-size="15" font-weight="700" fill="#111111" text-anchor="end">6 u</text>
+<rect x="18.0" y="680.0" width="324.0" height="2.0" rx="0" fill="#eeeeee"/>
+<svg x="21.6" y="700.0" width="28.8" height="36" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c5"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c5)"><rect y="24" width="80" height="80" fill="#ef9f27"/></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round"/><path d="M17 30Q6 28 9 18Q14 8 25 12Q30 0 42 3Q53 3 56 12Q69 9 72 20Q73 30 63 30Z" fill="#ffffff" stroke="#111111" stroke-width="5"/></svg>
+<text x="63.0" y="712.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Kerstborrel</text>
+<text x="63.0" y="734.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">20 dec 2025, 19:00</text>
+<text x="338.0" y="723.0" font-size="15" font-weight="700" fill="#111111" text-anchor="end">6 u 15 min</text>
+<rect x="18.0" y="755.0" width="324.0" height="2.0" rx="0" fill="#eeeeee"/>
+<rect x="0.0" y="692.0" width="360.0" height="68.0" rx="0" fill="#ffffff"/>
+<rect x="0.0" y="692.0" width="360.0" height="2.0" rx="0" fill="#eeeeee"/>
+<path transform="translate(34.0 706.0) scale(0.917)" fill="none" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h2a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-13a1.5 1.5 0 0 1 1.5 -1.5zM11 4h2a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-7a1.5 1.5 0 0 1 1.5 -1.5zM17 4h2a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-10a1.5 1.5 0 0 1 1.5 -1.5z"/>
+<text x="45.0" y="743.0" font-size="12" font-weight="700" fill="#5a5a5a" text-anchor="middle">Bestellingen</text>
+<path transform="translate(124.0 706.0) scale(0.917)" fill="none" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 8v8M8 12h8"/>
+<text x="135.0" y="743.0" font-size="12" font-weight="700" fill="#5a5a5a" text-anchor="middle">Bestellen</text>
+<path transform="translate(214.0 706.0) scale(0.917)" fill="none" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4zM3.5 7.5l8.5 4 8.5-4M12 11.5v9"/>
+<text x="225.0" y="743.0" font-size="12" font-weight="700" fill="#5a5a5a" text-anchor="middle">Voorraad</text>
+<path transform="translate(304.0 706.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0M17.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0"/>
+<text x="315.0" y="743.0" font-size="12" font-weight="800" fill="#111111" text-anchor="middle">Meer</text>
 </svg>

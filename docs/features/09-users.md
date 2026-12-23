@@ -14,7 +14,7 @@
 - The admin cannot edit or delete their own account here; that form is read-only with a pointer to Account.
 - After saving "Gebruiker opgeslagen", after a new password "Wachtwoord ingesteld".
 - Errors next to the field, all at once: "Vul een gebruikersnaam in.", "Deze naam is al in gebruik.", "Gebruik alleen letters, cijfers en - . _ @ +", "Vul een wachtwoord in.", "Het wachtwoord moet minimaal 6 tekens hebben."
-- Desktop: table on the left, form on the right. Mobile: list, form as its own page.
+- Desktop: list on the left, form on the right. Mobile: list, form as its own page.
 
 ## Screens
 

@@ -17,7 +17,6 @@ flowchart LR
         sse["Server-Sent Events"]:::planned
         db[("db<br/>PostgreSQL")]
         keys[("keys volume<br/>cookie signing keys")]
-        pics["pictures volume"]:::planned
     end
 
     phone -- "HTTP(S), same origin" --> web
@@ -25,7 +24,6 @@ flowchart LR
     web -- "HTTP, JSON" --> api
     api -- "EF Core (Npgsql)" --> db
     api --> keys
-    api -.-> pics
     api -.-> sse
     sse -.-> web
 
@@ -69,7 +67,7 @@ Failed checks return 400 (validation), 403 (guest mismatch or 18+) or 429 (rate 
 
 ## 3. Data model
 
-Key fields only. `AppUser` is the ASP.NET Core Identity user with an extra `Is18Plus` flag. `StockAmount` is an owned type stored per product or option (how much of a stock item one unit uses). `OrderLine` copies the product name, options and price at order time, so later menu edits never change history.
+Key fields only. `AppUser` is the ASP.NET Core Identity user with an extra `Is18Plus` flag. `StockAmount` is an owned type stored per product or option (how much of a stock item one unit uses). `OrderLine` copies the product name, options and price at order time, so later menu edits never change history. `ProductPicture` holds the image itself in a table of its own, so loading products never loads pictures. A new picture gets a new id, so the browser can cache each one for a year.
 
 ```mermaid
 erDiagram
@@ -104,6 +102,12 @@ erDiagram
         int PriceCents
         bool Is18Plus
         bool IsHidden
+        uuid PictureId FK "null without a picture"
+    }
+    ProductPicture {
+        uuid Id PK
+        string ContentType "jpeg, png or webp"
+        bytes Bytes "max 2 MB"
     }
     OptionGroup {
         int Id PK
@@ -134,6 +138,7 @@ erDiagram
     AppUser ||--o{ Order : "ordered for (guest)"
     AppUser ||--o{ Order : "placed by"
     Order ||--|{ OrderLine : contains
+    Product |o--o| ProductPicture : shows
     Product ||--o{ OptionGroup : has
     OptionGroup ||--|{ Option : has
     Product ||--o{ StockAmount : deducts

@@ -1,65 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 860" width="360" height="860" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1290" width="360" height="1290" font-family="Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
 <title>Productformulier, mobiel (beheerder)</title>
-<rect width="360" height="860" fill="#ffffff"/>
-<rect x="0.0" y="0.0" width="360.0" height="56.0" rx="0" fill="#ffffff"/>
-<line x1="0.0" y1="56.0" x2="360.0" y2="56.0" stroke="#e5e5e5" stroke-width="1"/>
-<rect x="16.0" y="14.0" width="28.0" height="28.0" rx="8" fill="#111111"/>
-<text x="30.0" y="34.0" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">t</text>
-<text x="52.0" y="35.0" font-size="20" font-weight="700" fill="#111111" text-anchor="start">tapp</text>
-<circle cx="328.0" cy="28.0" r="16" fill="#f5f5f5"/>
-<text x="328.0" y="33.1" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">R</text>
-<g transform="translate(10.0 68.0) scale(0.833)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></g>
-<text x="34.0" y="83.0" font-size="14" font-weight="500" fill="#111111" text-anchor="start">Producten</text>
-<g transform="translate(320.0 104.0) scale(1.000)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M10 11v6M14 11v6M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5h6V7"/></g>
-<text x="16.0" y="124.0" font-size="24" font-weight="700" fill="#111111" text-anchor="start">Frisdrank</text>
-<g transform="translate(0 24)">
-<rect x="16.0" y="120.0" width="96.0" height="80.0" rx="10" fill="#f0f0f0"/>
-<g transform="translate(47.2 143.2) scale(1.400)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8z"/><path d="M6.5 9h11"/></g>
-<rect x="124.0" y="138.0" width="160.0" height="44.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<g transform="translate(138.2 151.0) scale(0.750)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></g>
-<text x="164.2" y="164.9" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Foto wijzigen</text>
-<text x="16.0" y="236.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Naam</text>
-<rect x="16.0" y="244.0" width="328.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="30.0" y="271.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">Frisdrank</text>
-<text x="16.0" y="320.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Beschrijving</text>
-<rect x="16.0" y="328.0" width="328.0" height="64.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="30.0" y="356.0" font-size="16" font-weight="400" fill="#111111" text-anchor="start">Koud uit de koelkast, 33 cl</text>
-<text x="16.0" y="420.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Categorie</text>
-<rect x="16.0" y="428.0" width="156.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="30.0" y="455.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">Fris</text>
-<text x="188.0" y="420.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Prijs (€)</text>
-<rect x="188.0" y="428.0" width="156.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="202.0" y="455.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">2,50</text>
-<text x="16.0" y="510.0" font-size="15" font-weight="500" fill="#111111" text-anchor="start">Alleen 18+</text>
-<rect x="300.0" y="492.0" width="44.0" height="26.0" rx="13" fill="#e5e5e5"/>
-<circle cx="313.0" cy="505.0" r="10" fill="#ffffff"/>
-<text x="16.0" y="550.0" font-size="15" font-weight="500" fill="#111111" text-anchor="start">Verborgen op het menu</text>
-<rect x="300.0" y="532.0" width="44.0" height="26.0" rx="13" fill="#e5e5e5"/>
-<circle cx="313.0" cy="545.0" r="10" fill="#ffffff"/>
-<text x="16.0" y="594.0" font-size="15" font-weight="700" fill="#111111" text-anchor="start">Optiegroepen</text>
-<text x="344.0" y="594.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">+ Groep</text>
-<rect x="16.0" y="606.0" width="328.0" height="72.0" rx="12" fill="#f5f5f5"/>
-<text x="32.0" y="630.0" font-size="14" font-weight="600" fill="#111111" text-anchor="start">Smaak · kies 1</text>
-<rect x="32.0" y="642.0" width="50.2" height="26.0" rx="13" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="57.1" y="659.0" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">Cola</text>
-<rect x="88.2" y="642.0" width="57.7" height="26.0" rx="13" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="117.0" y="659.0" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">Fanta</text>
-<rect x="151.9" y="642.0" width="65.2" height="26.0" rx="13" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="184.5" y="659.0" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">Sprite</text>
-<rect x="223.1" y="642.0" width="72.8" height="26.0" rx="13" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="259.5" y="659.0" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">+ Optie</text>
-<rect x="16.0" y="698.0" width="328.0" height="44.0" rx="12" fill="#111111"/>
-<text x="180.0" y="725.2" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Opslaan</text>
-</g>
-<rect x="0.0" y="796.0" width="360.0" height="64.0" rx="0" fill="#ffffff"/>
-<line x1="0.0" y1="796.0" x2="360.0" y2="796.0" stroke="#e5e5e5" stroke-width="1"/>
-<g transform="translate(34.0 808.0) scale(0.917)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="15.5" y="4" width="5" height="13" rx="1.5"/></g>
-<text x="45.0" y="850.0" font-size="11" font-weight="500" fill="#666666" text-anchor="middle">Bestellingen</text>
-<g transform="translate(124.0 808.0) scale(0.917)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g>
-<text x="135.0" y="850.0" font-size="11" font-weight="500" fill="#666666" text-anchor="middle">Bestellen</text>
-<g transform="translate(214.0 808.0) scale(0.917)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/></g>
-<text x="225.0" y="850.0" font-size="11" font-weight="500" fill="#666666" text-anchor="middle">Voorraad</text>
-<rect x="287.0" y="804.0" width="56.0" height="30.0" rx="15" fill="#f5f5f5"/>
-<g transform="translate(304.0 808.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></g>
-<text x="315.0" y="850.0" font-size="11" font-weight="600" fill="#111111" text-anchor="middle">Meer</text>
+<rect width="360" height="1290" fill="#ffffff"/>
+<svg x="18.0" y="14.0" width="93.4" height="29" viewBox="0 0 161 50"><svg width="48" height="48" viewBox="0 0 32 32"><rect width="32" height="32" rx="7.5" fill="#111111"/><g transform="translate(16 16) scale(1.12) translate(-16 -16.5)"><path fill="#ef9f27" d="M9.5 13H22.5L21 25Q20.85 26.5 19.4 26.5H12.6Q11.15 26.5 11 25Z"/><g fill="#fac775"><circle cx="14" cy="21" r="0.9"/><circle cx="17.6" cy="23.4" r="0.7"/><circle cx="17" cy="18.4" r="0.6"/></g><g fill="#ffffff"><circle cx="11.6" cy="12.4" r="3"/><circle cx="16" cy="10.6" r="3.8"/><circle cx="20.4" cy="12.4" r="3"/><rect x="9.4" y="12" width="13.2" height="2.6" rx="1.2"/><rect x="10.2" y="13" width="2.2" height="4.6" rx="1.1"/></g></g></svg><svg x="62" y="8.5" width="99" height="41" viewBox="-3 0 99 41"><g fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3V22Q5 28 11 28M0 11H11M36 10V28M45 10V38M72 10V38"/><circle cx="27" cy="19" r="9"/><circle cx="54" cy="19" r="9"/><circle cx="81" cy="19" r="9"/></g></svg></svg>
+<text x="342.0" y="33.0" font-size="15" font-weight="800" fill="#111111" text-anchor="end">Verjaardag Sanne</text>
+<path transform="translate(12.0 69.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m14.5 6-6 6 6 6"/>
+<text x="38.0" y="85.0" font-size="15" font-weight="800" fill="#111111" text-anchor="start">Producten</text>
+<text x="18.0" y="138.0" font-size="32" font-weight="900" fill="#111111" text-anchor="start">Bitterballen</text>
+<text x="18.0" y="176.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Foto</text>
+<rect x="18.0" y="187.0" width="324.0" height="140.0" rx="22" fill="#f2f2f2"/>
+<svg x="39.2" y="211.0" width="73.6" height="92" viewBox="0 0 80 100" overflow="visible"><g fill="#b4541a" stroke="#111111" stroke-width="3"><circle cx="23" cy="50" r="12"/><circle cx="57" cy="50" r="12"/><circle cx="40" cy="44" r="14"/></g><path d="M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="#ffffff"/><path d="M44 34L54 8M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="130.0" y="222.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Nog geen foto. Gasten</text>
+<text x="130.0" y="243.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">zien dan deze tekening.</text>
+<rect x="130.0" y="259.0" width="166.0" height="48.0" rx="18" fill="#111111"/>
+<path transform="translate(138.7 272.0) scale(0.917)" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3.5L9 5.5h6L16.5 8H20v11.5H4zM8.5 13.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0"/>
+<text x="168.7" y="288.6" font-size="16" font-weight="800" fill="#ffffff" text-anchor="start">Kies een foto</text>
+<text x="18.0" y="350.0" font-size="14" font-weight="600" fill="#5a5a5a" text-anchor="start">Jpg, png of webp, hooguit 2 MB.</text>
+<text x="18.0" y="387.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Naam</text>
+<rect x="19.0" y="399.0" width="322.0" height="50.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="36.0" y="430.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">Bitterballen</text>
+<text x="18.0" y="480.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Beschrijving</text>
+<rect x="19.0" y="492.0" width="322.0" height="98.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="36.0" y="523.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">8 stuks, met mosterd</text>
+<text x="18.0" y="621.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Categorie</text>
+<rect x="19.0" y="633.0" width="179.4" height="50.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="36.0" y="664.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">Snacks</text>
+<text x="211.4" y="621.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Prijs (€)</text>
+<rect x="212.4" y="633.0" width="128.6" height="50.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="229.4" y="664.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">5,50</text>
+<text x="18.0" y="728.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Alleen 18+</text>
+<rect x="282.0" y="705.0" width="60.0" height="34.0" rx="17" fill="#8a8a8a"/>
+<circle cx="299.0" cy="722.0" r="13" fill="#ffffff"/>
+<text x="18.0" y="776.0" font-size="17" font-weight="800" fill="#111111" text-anchor="start">Verborgen op het menu</text>
+<rect x="282.0" y="753.0" width="60.0" height="34.0" rx="17" fill="#8a8a8a"/>
+<circle cx="299.0" cy="770.0" r="13" fill="#ffffff"/>
+<text x="18.0" y="827.0" font-size="19" font-weight="900" fill="#111111" text-anchor="start">Voorraadverbruik</text>
+<rect x="19.0" y="842.0" width="176.0" height="46.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="34.0" y="871.0" font-size="16" font-weight="600" fill="#111111" text-anchor="start">Bitterballen</text>
+<path d="M172 863l5 5 5-5" fill="none" stroke="#111111" stroke-width="2"/>
+<rect x="205.0" y="842.0" width="56.0" height="46.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="233.0" y="871.0" font-size="16" font-weight="600" fill="#111111" text-anchor="middle">8</text>
+<text x="270.0" y="870.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">stuk</text>
+<path transform="translate(312.0 854.0) scale(0.917)" fill="none" stroke="#8f1b12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-12M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/>
+<rect x="18.0" y="899.0" width="154.6" height="44.0" rx="22" fill="#eeeeee"/>
+<path transform="translate(28.0 911.0) scale(0.833)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+<text x="54.0" y="926.5" font-size="15" font-weight="800" fill="#111111" text-anchor="start">Voorraaditem</text>
+<text x="18.0" y="977.0" font-size="19" font-weight="900" fill="#111111" text-anchor="start">Optiegroepen</text>
+<text x="18.0" y="999.0" font-size="14" font-weight="600" fill="#5a5a5a" text-anchor="start">De gast kiest één optie per groep.</text>
+<rect x="18.0" y="1015.0" width="94.8" height="44.0" rx="22" fill="#eeeeee"/>
+<path transform="translate(28.0 1027.0) scale(0.833)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+<text x="54.0" y="1042.5" font-size="15" font-weight="800" fill="#111111" text-anchor="start">Groep</text>
+<rect x="18.0" y="1077.0" width="324.0" height="54.0" rx="18" fill="#111111"/>
+<text x="180.0" y="1110.0" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">Opslaan</text>
+<rect x="18.0" y="1145.0" width="324.0" height="54.0" rx="18" fill="#fde3df"/>
+<path transform="translate(72.9 1161.0) scale(0.917)" fill="none" stroke="#8f1b12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-12M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/>
+<text x="102.9" y="1178.0" font-size="17" font-weight="800" fill="#8f1b12" text-anchor="start">Product verwijderen</text>
+<rect x="0.0" y="1222.0" width="360.0" height="68.0" rx="0" fill="#ffffff"/>
+<rect x="0.0" y="1222.0" width="360.0" height="2.0" rx="0" fill="#eeeeee"/>
+<path transform="translate(34.0 1236.0) scale(0.917)" fill="none" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h2a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-13a1.5 1.5 0 0 1 1.5 -1.5zM11 4h2a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-7a1.5 1.5 0 0 1 1.5 -1.5zM17 4h2a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1 -1.5 1.5h-2a1.5 1.5 0 0 1 -1.5 -1.5v-10a1.5 1.5 0 0 1 1.5 -1.5z"/>
+<text x="45.0" y="1273.0" font-size="12" font-weight="700" fill="#5a5a5a" text-anchor="middle">Bestellingen</text>
+<path transform="translate(124.0 1236.0) scale(0.917)" fill="none" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 8v8M8 12h8"/>
+<text x="135.0" y="1273.0" font-size="12" font-weight="700" fill="#5a5a5a" text-anchor="middle">Bestellen</text>
+<path transform="translate(214.0 1236.0) scale(0.917)" fill="none" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4zM3.5 7.5l8.5 4 8.5-4M12 11.5v9"/>
+<text x="225.0" y="1273.0" font-size="12" font-weight="700" fill="#5a5a5a" text-anchor="middle">Voorraad</text>
+<path transform="translate(304.0 1236.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0M10.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0M17.8 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0"/>
+<text x="315.0" y="1273.0" font-size="12" font-weight="800" fill="#111111" text-anchor="middle">Meer</text>
 </svg>
