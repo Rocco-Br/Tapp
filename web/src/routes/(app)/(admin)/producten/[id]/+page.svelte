@@ -22,6 +22,8 @@
 			values={form?.values ?? { ...product, price: priceInput(product.priceCents) }}
 			categories={data.categories}
 			stockItems={data.stockItems}
+			pictureId={product.pictureId}
+			pictureError={data.pictureError}
 			saved={data.saved && !form}
 			errors={form?.errors}
 		/>
