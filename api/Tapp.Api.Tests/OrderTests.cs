@@ -525,9 +525,9 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
         await api.InDb(db => db.Orders.Where(o => o.Id == first.Id)
             .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, OrderStatus.Preparing)));
 
-        var orders = await client.GetFromJsonAsync<List<OrderDto>>("/api/orders");
+        var orders = (await client.GetFromJsonAsync<List<OrderDto>>("/api/orders"))!;
 
-        Assert.Equal([second.Id, first.Id], orders!.Select(o => o.Id));
+        Assert.Equal([second.Id, first.Id], orders.Select(o => o.Id));
         Assert.Equal([OrderStatus.New, OrderStatus.Preparing], orders.Select(o => o.Status));
         Assert.Equal([new OrderLineDto("Frisdrank", "Fanta", 1, 300, null, "Fris"), new OrderLineDto("Cola", "", 1, 250, null, "Fris")], orders[0].Lines);
         Assert.Equal([550, 500], orders.Select(o => o.TotalCents));
@@ -587,10 +587,10 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
             .ExecuteUpdateAsync(s => s.SetProperty(o => o.PlacedById, placer.Id)));
         var staff = await api.LoginAs(username, "secret");
 
-        var orders = await staff.GetFromJsonAsync<List<OrderDto>>("/api/orders");
+        var orders = (await staff.GetFromJsonAsync<List<OrderDto>>("/api/orders"))!;
         var own = await anna.GetFromJsonAsync<List<OrderDto>>("/api/orders");
 
-        Assert.Equal([second.Id, first.Id], orders!.Select(o => o.Id));
+        Assert.Equal([second.Id, first.Id], orders.Select(o => o.Id));
         Assert.Equal(username, orders[0].PlacedByName);
         Assert.NotEqual(orders[0].GuestName, orders[0].PlacedByName);
         Assert.Equal(orders[1].GuestName, orders[1].PlacedByName);

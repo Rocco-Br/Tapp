@@ -26,10 +26,10 @@ public class ProductTests(ApiFactory api) : IClassFixture<ApiFactory>
         await AddProduct("Spa rood", "fris");
         var client = await api.LoginAsAdmin();
 
-        var products = await client.GetFromJsonAsync<List<ProductDto>>("/api/products");
+        var products = (await client.GetFromJsonAsync<List<ProductDto>>("/api/products"))!;
 
         var seeded = new[] { "Nacho's", "bitterballen", "Spa rood" };
-        Assert.Equal(["Spa rood", "bitterballen", "Nacho's"], products!.Select(p => p.Name).Where(seeded.Contains));
+        Assert.Equal(["Spa rood", "bitterballen", "Nacho's"], products.Select(p => p.Name).Where(seeded.Contains));
         Assert.Equivalent(new ProductDto(nachos.Id, "Nacho's", "", "Snacks", 600, false, true, [], [], null),
             products.Single(p => p.Id == nachos.Id), strict: true);
     }
