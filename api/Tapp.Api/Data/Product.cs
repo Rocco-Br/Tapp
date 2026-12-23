@@ -27,6 +27,16 @@ public class Product
     public List<StockAmount> StockAmounts { get; set; } = [];
 
     public List<OptionGroup> OptionGroups { get; set; } = [];
+
+    public List<Option>? ChooseOptions(List<int> optionIds)
+    {
+        var chosen = OptionGroups.OrderBy(g => g.Id)
+            .Select(g => g.Options.Where(o => optionIds.Contains(o.Id)).ToList())
+            .ToList();
+        return optionIds.Count == chosen.Count && chosen.All(options => options.Count == 1)
+            ? [.. chosen.Select(options => options[0])]
+            : null;
+    }
 }
 
 public static class ProductQueries

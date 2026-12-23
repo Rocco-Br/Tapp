@@ -26,16 +26,6 @@ public static class OrderEndpoints
 {
     public const int MaxItems = 10;
 
-    private static readonly HashSet<(OrderStatus From, OrderStatus To)> Transitions =
-    [
-        (OrderStatus.New, OrderStatus.Preparing),
-        (OrderStatus.Preparing, OrderStatus.New),
-        (OrderStatus.Preparing, OrderStatus.Served),
-        (OrderStatus.Served, OrderStatus.Preparing),
-        (OrderStatus.New, OrderStatus.Cancelled),
-        (OrderStatus.Preparing, OrderStatus.Cancelled),
-    ];
-
     public static IServiceCollection AddOrderRateLimit(this IServiceCollection services) =>
         services.AddSingleton(PartitionedRateLimiter.Create<string, string>(userId =>
             RateLimitPartition.GetSlidingWindowLimiter(userId, _ => new SlidingWindowRateLimiterOptions
@@ -138,27 +128,16 @@ public static class OrderEndpoints
             foreach (var line in lines)
             {
                 var product = products[line.ProductId];
-                var optionIds = line.OptionIds ?? [];
-                var options = product.OptionGroups.OrderBy(g => g.Id)
-                    .Select(g => g.Options.Where(o => optionIds.Contains(o.Id)).ToList() is [var chosen] ? chosen : null)
-                    .ToList();
-                if (options.Contains(null) || optionIds.Count != options.Count)
+                if (product.ChooseOptions(line.OptionIds ?? []) is not { } options)
                 {
                     return Invalid("OptionInvalid", "Choose exactly one option per group.");
                 }
 
-                foreach (var amount in product.StockAmounts.Concat(options.SelectMany(o => o!.StockAmounts)))
+                foreach (var amount in product.StockAmounts.Concat(options.SelectMany(o => o.StockAmounts)))
                 {
                     usage[amount.StockItemId] = usage.GetValueOrDefault(amount.StockItemId) + amount.Amount * line.Quantity;
                 }
-                order.Lines.Add(new OrderLine
-                {
-                    ProductId = product.Id,
-                    ProductName = product.Name,
-                    OptionsText = string.Join(", ", options.Select(o => o!.Name)),
-                    UnitPriceCents = product.PriceCents,
-                    Quantity = line.Quantity,
-                });
+                order.AddLine(product, options, line.Quantity);
             }
 
             await using var transaction = await db.Database.BeginTransactionAsync();
@@ -189,7 +168,7 @@ public static class OrderEndpoints
             }
             await transaction.CommitAsync();
 
-            return Placed(new PlacedOrderDto(order.Id, order.Lines.Sum(l => l.UnitPriceCents * l.Quantity)));
+            return Placed(new PlacedOrderDto(order.Id, order.TotalCents));
         }).RequireAuthorization(policy => policy.RequireRole(Roles.All));
 
         app.MapPatch("/api/orders/{id:int}/status", async Task<Results<NoContent, NotFound, Conflict, ValidationProblem>> (
@@ -201,16 +180,16 @@ public static class OrderEndpoints
             }
 
             var running = db.Orders.Where(o => o.Id == id && o.Event.EndedAt == null);
-            if (await running.Select(o => (OrderStatus?)o.Status).SingleOrDefaultAsync() is not { } from)
+            if (await running.AsNoTracking().SingleOrDefaultAsync() is not { } order)
             {
                 return TypedResults.NotFound();
             }
-            if (!Transitions.Contains((from, to)))
+            if (!order.CanChangeTo(to))
             {
                 return TypedResults.Conflict();
             }
 
-            var changed = await running.Where(o => o.Status == from)
+            var changed = await running.Where(o => o.Status == order.Status)
                 .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, to));
             return changed == 1 ? TypedResults.NoContent() : TypedResults.Conflict();
         }).RequireAuthorization(Policies.Staff);
