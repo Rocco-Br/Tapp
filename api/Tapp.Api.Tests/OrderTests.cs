@@ -529,11 +529,42 @@ public class OrderTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         Assert.Equal([second.Id, first.Id], orders!.Select(o => o.Id));
         Assert.Equal([OrderStatus.New, OrderStatus.Preparing], orders.Select(o => o.Status));
-        Assert.Equal([new OrderLineDto("Frisdrank", "Fanta", 1, 300), new OrderLineDto("Cola", "", 1, 250)], orders[0].Lines);
+        Assert.Equal([new OrderLineDto("Frisdrank", "Fanta", 1, 300, null, "Fris"), new OrderLineDto("Cola", "", 1, 250, null, "Fris")], orders[0].Lines);
         Assert.Equal([550, 500], orders.Select(o => o.TotalCents));
         Assert.All(orders, o => Assert.Equal(DateTimeKind.Utc, o.CreatedAt.Kind));
         Assert.All(orders, o => Assert.StartsWith("guest-", o.GuestName));
         Assert.All(orders, o => Assert.Equal(o.GuestName, o.PlacedByName));
+    }
+
+    [Fact]
+    public async Task List_shows_the_current_picture_and_category_until_the_product_is_deleted()
+    {
+        await EndEvent();
+        await RunEvent();
+        var cola = await AddProduct("Cola", 250);
+        var chips = await AddProduct("Chips", 150);
+        var client = await Guest();
+        await Place(client, Line(cola.Id), Line(chips.Id));
+        var pictureId = await api.InDb(async db =>
+        {
+            var picture = new ProductPicture { ContentType = "image/png", Bytes = [1] };
+            db.ProductPictures.Add(picture);
+            await db.SaveChangesAsync();
+            await db.Products.Where(p => p.Id == cola.Id).ExecuteUpdateAsync(s => s
+                .SetProperty(p => p.PictureId, picture.Id)
+                .SetProperty(p => p.Name, "Cola nieuw")
+                .SetProperty(p => p.Category, "Dranken"));
+            return picture.Id;
+        });
+        async Task<List<OrderLineDto>> Lines() =>
+            Assert.Single((await client.GetFromJsonAsync<List<OrderDto>>("/api/orders"))!).Lines;
+
+        var before = await Lines();
+        await (await api.LoginAsAdmin()).DeleteAsync($"/api/products/{cola.Id}");
+        var after = await Lines();
+
+        Assert.Equal([new("Cola", "", 1, 250, pictureId, "Dranken"), new("Chips", "", 1, 150, null, "Fris")], before);
+        Assert.Equal([new("Cola", "", 1, 250, null, null), new("Chips", "", 1, 150, null, "Fris")], after);
     }
 
     [Theory]

@@ -406,12 +406,38 @@ namespace Tapp.Api.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<Guid?>("PictureId")
+                        .HasColumnType("uuid");
+
                     b.Property<int>("PriceCents")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("PictureId")
+                        .IsUnique();
+
                     b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Tapp.Api.Data.ProductPicture", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<byte[]>("Bytes")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProductPictures");
                 });
 
             modelBuilder.Entity("Tapp.Api.Data.StockItem", b =>
@@ -619,6 +645,11 @@ namespace Tapp.Api.Data.Migrations
 
             modelBuilder.Entity("Tapp.Api.Data.Product", b =>
                 {
+                    b.HasOne("Tapp.Api.Data.ProductPicture", null)
+                        .WithOne()
+                        .HasForeignKey("Tapp.Api.Data.Product", "PictureId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.OwnsMany("Tapp.Api.Data.StockAmount", "StockAmounts", b1 =>
                         {
                             b1.Property<int>("ProductId")

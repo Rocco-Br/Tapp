@@ -14,7 +14,7 @@ public record OptionGroupDto(int Id, string Name, List<OptionDto> Options);
 
 public record ProductDto(
     int Id, string Name, string Description, string Category, int PriceCents, bool Is18Plus, bool IsHidden,
-    List<StockAmountDto> StockAmounts, List<OptionGroupDto> OptionGroups);
+    List<StockAmountDto> StockAmounts, List<OptionGroupDto> OptionGroups, Guid? PictureId);
 
 public record OptionRequest(int? Id, string Name, List<StockAmountDto> StockAmounts);
 
@@ -77,9 +77,17 @@ public static class ProductEndpoints
         });
 
         group.MapDelete("/{id:int}", async Task<Results<NoContent, NotFound>> (int id, AppDbContext db) =>
-            await db.Products.Where(p => p.Id == id).ExecuteDeleteAsync() > 0
-                ? TypedResults.NoContent()
-                : TypedResults.NotFound());
+        {
+            await using var transaction = await db.Database.BeginTransactionAsync();
+            if (await db.LockProduct(id).Select(p => new { p.PictureId }).SingleOrDefaultAsync() is not { } product)
+            {
+                return TypedResults.NotFound();
+            }
+            await db.Products.Where(p => p.Id == id).ExecuteDeleteAsync();
+            await db.ProductPictures.Where(p => p.Id == product.PictureId).ExecuteDeleteAsync();
+            await transaction.CommitAsync();
+            return TypedResults.NoContent();
+        });
     }
 
     private static IQueryable<Product> WithOptions(AppDbContext db) =>
@@ -89,7 +97,8 @@ public static class ProductEndpoints
         product.Id, product.Name, product.Description, product.Category, product.PriceCents, product.Is18Plus, product.IsHidden,
         ToDtos(product.StockAmounts),
         [.. product.OptionGroups.OrderBy(g => g.Id).Select(g => new OptionGroupDto(g.Id, g.Name,
-            [.. g.Options.OrderBy(o => o.Id).Select(o => new OptionDto(o.Id, o.Name, ToDtos(o.StockAmounts)))]))]);
+            [.. g.Options.OrderBy(o => o.Id).Select(o => new OptionDto(o.Id, o.Name, ToDtos(o.StockAmounts)))]))],
+        product.PictureId);
 
     private static List<StockAmountDto> ToDtos(List<StockAmount> amounts) =>
         [.. amounts.Select(a => new StockAmountDto(a.StockItemId, a.Amount))];

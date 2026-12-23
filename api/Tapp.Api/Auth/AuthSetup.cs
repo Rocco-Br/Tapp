@@ -23,6 +23,15 @@ public static class AuthSetup
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
                 return Task.CompletedTask;
             };
+            options.Events.OnValidatePrincipal = async context =>
+            {
+                await SecurityStampValidator.ValidatePrincipalAsync(context);
+                // renewing the cookie overwrites Cache-Control with no-store
+                if (context.Request.Path.StartsWithSegments("/api/pictures"))
+                {
+                    context.ShouldRenew = false;
+                }
+            };
         });
 
         services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = TimeSpan.Zero);
