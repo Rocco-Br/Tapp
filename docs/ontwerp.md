@@ -67,7 +67,7 @@ Prioriteit volgens MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (nu niet).
 | FE-01 | Gebruikers loggen in met gebruikersnaam en wachtwoord en kunnen uitloggen | Alle | M | Gebouwd |
 | FE-02 | Er is geen openbare registratie: de beheerder maakt accounts aan, kiest de rol en geeft aan of iemand 18+ is | Admin | M | Gebouwd |
 | FE-03 | De beheerder kan gebruikers bekijken, wijzigen (naam, rol, 18+), een nieuw wachtwoord geven en verwijderen | Admin | M | Gebouwd |
-| FE-04 | De beheerder beheert producten: naam, omschrijving, categorie, prijs, foto, 18+, verborgen | Admin | M | Gebouwd, foto gepland |
+| FE-04 | De beheerder beheert producten: naam, omschrijving, categorie, prijs, foto, 18+, verborgen | Admin | M | Gebouwd |
 | FE-05 | Een product kan optiegroepen hebben (bijvoorbeeld "Type: Zero of Normaal"); de gast kiest precies één optie per groep | Admin, gast | S | Gebouwd |
 | FE-06 | De beheerder beheert voorraaditems (naam, eenheid) en past de hoeveelheid aan met een reden; iedere aanpassing wordt gelogd | Admin | M | Gebouwd |
 | FE-07 | Een product of optie verbruikt één of meer voorraaditems met een vaste hoeveelheid; bij een bestelling wordt dat automatisch afgeboekt | Systeem | M | Gebouwd |
@@ -223,7 +223,7 @@ Bron: [`diagrams/use-cases.puml`](diagrams/use-cases.puml)
 | UC-05 | Medewerker | Alle bestellingen van het lopende event, gegroepeerd per status. |
 | UC-06 | Medewerker | Status een stap verder of een stap terug zetten (*Nieuw*, *In bereiding*, *Geserveerd*), of annuleren zolang de bestelling niet geserveerd is. *Geannuleerd* is definitief. |
 | UC-07 | Medewerker | Als UC-03, maar eerst de gast kiezen. De 18+-controle geldt voor de gast, niet voor de medewerker. |
-| UC-08 | Beheerder | Product toevoegen, wijzigen, verbergen of verwijderen, inclusief optiegroepen en voorraadverbruik (foto gepland). Een categorie die al bestaat, krijgt de bestaande schrijfwijze. |
+| UC-08 | Beheerder | Product toevoegen, wijzigen, verbergen of verwijderen, inclusief foto, optiegroepen en voorraadverbruik. Een categorie die al bestaat, krijgt de bestaande schrijfwijze. |
 | UC-09 | Beheerder | Voorraaditem toevoegen, wijzigen of verwijderen; hoeveelheid corrigeren met reden; mutatielog bekijken. Elke naam komt één keer voor. Een medewerker kan de lijst alleen bekijken. |
 | UC-10 | Beheerder | Event starten (voorraad meenemen of op 0 zetten, dat laatste wordt gelogd) en stoppen. Bij het stoppen waarschuwt het systeem voor open bestellingen, want die ziet daarna niemand meer. |
 | UC-11 | Beheerder | Gebruiker aanmaken, naam, rol en 18+ wijzigen, nieuw wachtwoord instellen, verwijderen. Een gebruikersnaam bestaat uit letters (ook met accenten), cijfers en - . _ @ +. Een gebruiker met bestellingen kan niet verwijderd worden, en de beheerder kan zichzelf niet wijzigen of verwijderen. |
@@ -239,11 +239,11 @@ Per scherm staat de informatie in de volgorde waarin ze op het scherm staat, van
 | Scherm | Rol | Informatie (van boven naar beneden) | Acties |
 |---|---|---|---|
 | Inloggen | Iedereen | Logo en slogan, foutmelding (als die er is), gebruikersnaam, wachtwoord, uitleg voor wie geen account heeft | Inloggen, wachtwoord tonen |
-| Menu | Gast, medewerker | Titel en event, categorieknoppen, per categorie de producten (pictogram van de categorie, naam, beschrijving, prijs, 18+-label, "Op"), winkelwagenbalk | Op categorie filteren, toevoegen, aantal wijzigen, winkelwagen openen |
-| Winkelwagen | Gast, medewerker | Regels met opties, prijs en aantal, totaal, teller "x van max. 10 stuks" | Aantal wijzigen, regel verwijderen, bestellen |
-| Opties kiezen | Gast, medewerker | Pictogram, naam, prijs, beschrijving, per optiegroep de keuzes met "Op" waar dat geldt, aantal | Optie kiezen, aantal wijzigen, toevoegen |
+| Menu | Gast, medewerker | Begroeting ("Proost, sanne"; bij een medewerker voor wie er besteld wordt), categorieknoppen, per categorie de producten (foto of tekening, naam, beschrijving, prijs, 18+-label, "Op"), winkelwagenbalk | Op categorie filteren, toevoegen, aantal wijzigen, winkelwagen openen |
+| Winkelwagen | Gast, medewerker | Regels met foto of tekening, opties, prijs en aantal, totaal, teller "x van max. 10 stuks" | Aantal wijzigen, regel verwijderen, bestellen |
+| Opties kiezen | Gast, medewerker | Foto of tekening, naam, prijs, beschrijving, per optiegroep de keuzes met "Op" waar dat geldt, aantal | Optie kiezen, aantal wijzigen, toevoegen |
 | Mijn bestellingen | Gast | Bevestiging na bestellen, actieve bestellingen met voortgang, afgeronde bestellingen | (alleen lezen) |
-| Account | Iedereen | Gebruikersnaam, rol, 18+, weergave (licht, donker; gepland) | Uitloggen, weergave kiezen (gepland) |
+| Account | Iedereen | Gebruikersnaam, rol, 18+ | Uitloggen |
 | Geen event | Iedereen | Uitleg dat er nu geen event loopt; het scherm ververst vanzelf | Beheerder: naar Events |
 | Niet gevonden | Iedereen | Wat er niet bestaat (pagina, product, voorraaditem of gebruiker) | Naar beginscherm |
 | Storing | Iedereen | Uitleg dat Tapp even niet bereikbaar is | Opnieuw proberen |
@@ -251,7 +251,7 @@ Per scherm staat de informatie in de volgorde waarin ze op het scherm staat, van
 | Bestellingdetail | Medewerker | Nummer, status, gast, tijd, wie de bestelling plaatste, regels met opties en prijs, totaal | Volgende status, vorige status, annuleren |
 | Bestellen namens | Medewerker | Gastenlijst met 18+, daarna het menu met de gekozen gast in beeld | Gast zoeken en kiezen, bestellen |
 | Voorraad | Medewerker, beheerder | Voorraaditems met eenheid en hoeveelheid, "Bijna op" of "Op"; voor de beheerder ook correctie en mutatielog | Beheerder: toevoegen, wijzigen, verwijderen, corrigeren |
-| Producten | Beheerder | Producten met categorie, prijs, 18+ en zichtbaarheid; formulier met velden, voorraadverbruik en optiegroepen (foto gepland) | Toevoegen, wijzigen, verbergen, verwijderen |
+| Producten | Beheerder | Producten per categorie met foto of tekening, prijs, 18+ en zichtbaarheid; formulier met foto, velden, voorraadverbruik en optiegroepen | Toevoegen, wijzigen, foto kiezen, verbergen, verwijderen |
 | Events | Beheerder | Lopend event of het formulier om er een te starten, eerdere events | Starten (voorraad meenemen of op 0), stoppen |
 | Gebruikers | Beheerder | Gebruikers met rol en 18+; formulier van de gekozen gebruiker | Toevoegen, naam, rol en 18+ wijzigen, nieuw wachtwoord instellen, verwijderen |
 | Meer | Beheerder (mobiel) | Beheeronderdelen en accountinstellingen | Naar producten, events, gebruikers, account, uitloggen |
@@ -269,9 +269,9 @@ De navigatie hangt af van de rol en van de schermbreedte. Na inloggen komt een g
 | Beheerder | Bestellingen, Bestellen, Voorraad, Meer | Bestellingen, Bestellen, Voorraad, Producten, Events, Gebruikers |
 
 - **Tabbalk op mobiel.** Een tabbalk ligt onder de duim en laat altijd zien waar je bent. De beheerder heeft te veel onderdelen voor één balk, dus de minder gebruikte onderdelen (producten, events, gebruikers) staan onder *Meer*.
-- **Actieve plek.** Het actieve onderdeel heeft een lichtgrijs vlak achter het pictogram (mobiel) of de tekst (desktop).
+- **Actieve plek.** Het actieve onderdeel is zwart in plaats van grijs (mobiel) of staat als witte tekst op een zwart vlak (desktop).
 - **Onderliggende schermen** zoals het bestellingdetail en het productformulier openen op mobiel als eigen pagina met een teruglink bovenaan de inhoud. De bovenbalk en de tabbalk blijven staan, zodat de gebruiker vanaf elk scherm direct naar een ander onderdeel kan. Op desktop openen ze naast de lijst, zodat de lijst in beeld blijft.
-- **Event in beeld.** Op desktop staat rechtsboven altijd welk event loopt (of "Geen event").
+- **Event in beeld.** Rechtsboven staat altijd welk event loopt. Zonder event staat er op desktop "Geen event" en op mobiel de gebruikersnaam.
 - **Adres van een andere rol.** Wie een pagina opent die niet bij de eigen rol hoort, komt op een pagina die daar wel bij hoort. Een medewerker die `/menu` opent, gaat bijvoorbeeld naar *Bestellen*.
 
 ![Navigatie per rol](diagrams/navigation.png)
@@ -285,84 +285,105 @@ Bron: [`diagrams/navigation.puml`](diagrams/navigation.puml)
 
   | Breedte | Lay-out |
   |---|---|
-  | < 40rem (640 px) | Eén kolom, tabbalk onderaan, winkelwagenbalk zwevend boven de tabbalk, opties en winkelwagen als venster vanaf onderen, bord met tabs per status |
-  | ≥ 40rem | Meer witruimte, productrijen in twee kolommen |
-  | ≥ 64rem (1024 px) | Bovenbalk in plaats van tabbalk, winkelwagen als vaste kolom rechts (bij bestellen namens een gast als balk onderaan, omdat links de gastenlijst staat), opties als dialoog, bord in drie kolommen, beheerschermen met tabel links en formulier rechts, bestellingdetail als paneel rechts |
+  | < 64rem (1024 px) | Eén kolom (producten in twee kolommen zodra ze passen), tabbalk onderaan, winkelwagenbalk vast boven de tabbalk, opties en winkelwagen als venster vanaf onderen, bord met tabs per status. Onder 24,25rem (388 px) is de foto in het menu smaller |
+  | ≥ 64rem | Bovenbalk in plaats van tabbalk, winkelwagen als vaste kolom rechts (bij bestellen namens een gast als balk onderaan, omdat links de gastenlijst staat), opties als dialoog, bord in drie kolommen, beheerschermen met lijst links en formulier rechts, bestellingdetail als paneel rechts |
 
-- De inhoud is maximaal 72rem (1152 px) breed en gecentreerd, zodat tabellen en formulieren naast elkaar passen zonder dat regels te lang worden.
+- De inhoud is maximaal 80rem (1280 px) breed en gecentreerd, zodat lijsten en formulieren naast elkaar passen zonder dat regels te lang worden. De zijmarge loopt mee van 18 tot 32 px.
 - Knoppen en aanraakvlakken zijn minimaal 44 × 44 px. De hoofdknop van een scherm (Bestellen, Toevoegen, Start bereiding) staat onderaan, binnen bereik van de duim.
 - De lay-out gebruikt CSS Grid en Flexbox; er zijn geen vaste pixelbreedtes voor kolommen.
 
 ### 5.4 Kleurenschema
 
-Wit, zwart en veel witruimte: een wit vlak, zwarte tekst en knoppen, en dunne grijze lijnen. Kleur komt alleen voor bij een status, zodat de aandacht daar vanzelf heen gaat. Licht is de standaard. Het donkere schema is ontworpen, maar nog niet gebouwd (bouwstap 1g): onder Account kan de gebruiker dan kiezen voor donker, en die keuze wordt in de browser bewaard.
+De stijl heet *Soft colour*: een witte pagina met zwarte tekst en grote, zachte kleurvlakken met ronde hoeken, zonder schaduwen, kleurverlopen of dunne lijnen. Kleur heeft een vaste betekenis: elke productcategorie en elke status heeft een eigen tint. Amber is de kleur voor bestellen en voor de volgende stap aan de bar; andere hoofdknoppen zijn zwart. Er is alleen een licht schema.
 
-| Rol | CSS-variabele | Licht | Donker | Gebruik |
-|---|---|---|---|---|
-| Achtergrond | `--color-bg` | `#ffffff` | `#0a0a0a` | Pagina-achtergrond |
-| Vlak | `--color-surface` | `#ffffff` | `#141414` | Kaarten, balken, formulieren |
-| Verdiept vlak | `--color-sunken` | `#f5f5f5` | `#1c1c1c` | Bordkolommen, gesegmenteerde knoppen, alleen-lezen velden |
-| Tekst | `--color-text` | `#111111` | `#f5f5f5` | Gewone tekst, logo |
-| Gedempte tekst | `--color-muted` | `#666666` | `#a3a3a3` | Beschrijvingen, labels, tijden |
-| Rand | `--color-border` | `#e5e5e5` | `#2a2a2a` | Randen en scheidingslijnen |
-| Primair | `--color-primary` | `#111111` | `#f5f5f5` | Hoofdknoppen, actieve categorie, winkelwagenbalk |
-| Tekst op primair | `--color-on-primary` | `#ffffff` | `#0a0a0a` | Tekst en pictogrammen op primair |
-| Actief vlak | `--color-accent-bg` | `#f5f5f5` | `#262626` | Actieve navigatie, gekozen optie, gekozen rij |
-| Nieuw | `--color-new-bg` / `--color-new-text` | `#e8f0fe` / `#1d4ed8` | `#172554` / `#93c5fd` | Status *Nieuw* |
-| Waarschuwing | `--color-warn-bg` / `--color-warn-text` | `#fdf1d8` / `#8a4b08` | `#3a2a0a` / `#fbbf24` | Status *In bereiding*, lange wachttijd, "Onder 18", "Op" op het menu, waarschuwingen |
-| Fout | `--color-danger-bg` / `--color-danger` | `#fdecea` / `#b42318` | `#3a1414` / `#f87171` | Foutmeldingen, *Geannuleerd*, "Bijna op" en "Op" bij de voorraad, verwijderen |
-| Goed | `--color-ok` | `#15803d` | `#4ade80` | Stip bij lopend event en nieuwe bestelling, vinkje in meldingen |
-| Neutraal | `--color-neutral-bg` / `--color-neutral-text` | `#f0f0f0` / `#525252` | `#262626` / `#b5b5b5` | Status *Geserveerd*, labels zoals 18+ |
+| Rol | CSS-variabele | Kleur | Gebruik |
+|---|---|---|---|
+| Achtergrond en vlak | `--color-bg`, `--color-surface` | `#ffffff` | Pagina, balken, vensters, kaarten op een kleurvlak |
+| Rustig vlak | `--color-panel` | `#f6f6f6` | Formulier om een event te starten, optiegroepen, lege staten |
+| Grijs vlak | `--color-sunken` | `#f2f2f2` | Rijen bij *Meer*, labels zoals 18+, uitgeschakelde knoppen |
+| Tekst | `--color-text` | `#111111` | Gewone tekst, titels, lijnen van de tekeningen |
+| Gedempte tekst | `--color-muted` | `#5a5a5a` | Beschrijvingen en tijden op wit |
+| Gedempte tekst op een tint | `--color-muted-strong` | `#3d3d3d` | Hetzelfde op een kleurvlak (klasse `.on-tint`) |
+| Scheidingslijn | `--color-border` | `#eeeeee` | Lijnen van 2 px |
+| Rand van een veld | `--color-control` | `#8a8a8a` | Invoervelden, schakelaar die uit staat |
+| Focus | `--color-focus` | `#1d4ed8` | Rand van 3 px om het onderdeel met de toetsenbordfocus |
+| Achter een venster | `--color-scrim` | `#111111`, 50% | Dempt de pagina achter een venster |
+| Primair | `--color-primary` / `--color-on-primary` | `#111111` / `#ffffff` | Hoofdknoppen, gekozen categorie en optie, actieve navigatie |
+| Bestellen | `--color-amber` | `#ef9f27` | Bestellen, winkelwagenbalk, volgende stap van een bestelling, eigen avatar (altijd met zwarte tekst) |
+| Secundair | `--color-secondary` | `#eeeeee` | Overige knoppen, opties die niet gekozen zijn |
+| Gekozen rij | `--color-accent-bg` | `#ffe7bf` | Gekozen gast, gebruiker of voorraaditem, avatar |
+| Waarschuwing | `--color-warn-bg` / `--color-warn-text` | `#ffe7bf` / `#111111` | Waarschuwingen |
+| Fout | `--color-danger-bg` / `--color-danger` | `#fde3df` / `#8f1b12` | Foutmeldingen, "Op", "Bijna op", "Onder 18", verwijderen en annuleren |
+| Fout bij een veld | `--color-error` | `#b42318` | Rand en tekst bij een fout veld |
+| Goed | `--color-ok-bg` / `--color-ok` | `#e4efd0` / `#1f4d12` | Melding dat iets gelukt is |
+
+**Categorieën.** De categorie is vrije tekst. De app kiest de tint en de tekening op woorden in de naam:
+
+| Categorie | CSS-variabele | Kleur | Tekening |
+|---|---|---|---|
+| Bier | `--color-tint-beer` | `#ffe7bf` | Bierglas |
+| Wijn | `--color-tint-wine` | `#fadce4` | Wijnglas |
+| Fris | `--color-tint-soda` | `#d5eef7` | Glas met rietje |
+| Snacks | `--color-tint-snack` | `#e4efd0` | Schaaltje |
+| Koffie en thee | `--color-tint-coffee` | `#ead9cb` | Kop |
+| Anders | `--color-tint-other` | `#eeeeee` | Leeg glas |
+
+**Status.** Een status heeft een eigen kleur en een eigen glas, en staat er ook altijd als woord bij. Zo werkt het ook voor kleurenblinde gebruikers:
+
+| Status | CSS-variabele | Kleur | Tekening |
+|---|---|---|---|
+| Nieuw | `--color-status-new` | `#d5eef7` | Leeg glas |
+| In bereiding | `--color-status-preparing` | `#ffe7bf` | Halfvol glas |
+| Geserveerd | `--color-status-served` | `#eeeeee` | Vol glas met schuim |
+| Geannuleerd | `--color-status-cancelled` | `#fde3df` | Rood kruis |
 
 **Contrast.** Alle tekstcombinaties halen WCAG 2.1 AA (≥ 4,5 : 1):
 
-| Combinatie | Licht | Donker |
-|---|---|---|
-| Tekst op achtergrond | 18,9 : 1 | 18,2 : 1 |
-| Gedempte tekst op achtergrond | 5,7 : 1 | 7,8 : 1 |
-| Tekst op primaire knop | 18,9 : 1 | 18,2 : 1 |
-| Nieuw | 5,8 : 1 | 8,1 : 1 |
-| Waarschuwing | 6,1 : 1 | 8,3 : 1 |
-| Fout op foutvlak | 5,7 : 1 | 5,9 : 1 |
-| Neutraal label | 6,9 : 1 | 7,4 : 1 |
+| Combinatie | Contrast |
+|---|---|
+| Tekst op wit, en wit op een zwarte knop | 18,9 : 1 |
+| Tekst op een tint | minimaal 13,7 : 1 |
+| Tekst op amber | 8,7 : 1 |
+| Gedempte tekst op wit | 6,9 : 1 |
+| Gedempte tekst op grijs (`#f2f2f2`) | 6,2 : 1 |
+| Gedempte tekst op een tint (`#3d3d3d`) | minimaal 7,9 : 1 |
+| Fout op foutvlak | 7,4 : 1 |
+| Fout bij een veld | 6,6 : 1 |
+| Goed op goedvlak | 8,2 : 1 |
 
-**Status altijd met tekst.** Een status heeft een eigen kleur, maar staat er ook altijd als woord bij. Zo werkt het ook voor kleurenblinde gebruikers:
+**Vormen.** Hoeken zijn rond: 16 px voor velden en meldingen (`--radius`), 18 px voor knoppen (`--radius-button`), 22 px voor rijen (`--radius-row`), 28 px voor grote vlakken (`--radius-panel`) en helemaal rond voor labels en categorieknoppen (`--radius-pill`).
 
-| Status | Kleur | Waarom |
-|---|---|---|
-| Nieuw | Blauw | Vraagt aandacht van de bar |
-| In bereiding | Waarschuwing (amber) | Is bezig, nog niet klaar |
-| Geserveerd | Neutraal (grijs) | Afgerond, geen actie meer |
-| Geannuleerd | Fout (rood) | Gaat niet door |
+**Foto's en tekeningen.** Een product met een foto toont die foto, bijgesneden tot het vlak vol is. Zonder foto, of als de foto niet laadt, staat er de tekening van de categorie op de tint. Er staat altijd een naam bij, dus de afbeelding heeft een lege `alt`. Inloggen, lege staten en de status van een bestelling gebruiken alleen tekeningen.
 
-De variabelen staan in [web/src/app.css](../web/src/app.css), zodat het schema op één plek te wijzigen is. De donkere waarden komen daar bij bouwstap 1g bij, onder `[data-theme="dark"]`.
+De variabelen staan in [web/src/app.css](../web/src/app.css), zodat het schema op één plek te wijzigen is. Alleen de tekeningen hebben eigen kleuren.
 
 ### 5.5 Lettertypes en -groottes
 
-- **Lettertype:** de schreefloze systeemletter van het apparaat (`Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`). [Inter](https://rsms.me/inter/) staat vooraan en wordt alleen gebruikt als hij op het apparaat is geïnstalleerd. De app downloadt geen lettertype, zodat de pagina direct in de juiste letter staat en er niets verspringt.
+- **Lettertype:** [Nunito](https://fonts.google.com/specimen/Nunito), een ronde schreefloze letter die bij de zachte vormen past. Het bestand (één variabel woff2-bestand met de gewichten 600 tot en met 900, vrije OFL-licentie) staat in de app zelf, zodat er geen verzoek naar Google gaat. De pagina laadt het vooraf. Tot het er is, staat de tekst in de systeemletter (`font-display: swap`).
 - **Groottes** (in `rem`, zodat de lettergrootte van de browser wordt gerespecteerd):
 
   | Element | Variabele | Grootte | Gewicht |
   |---|---|---|---|
-  | Paginatitel `h1` en bestelnummer in het detail, desktop | `--size-h1` | 2rem (32 px) | 700 |
-  | Paginatitel `h1` en bestelnummer in het detail, mobiel | `--size-h1` | 1,75rem (28 px) | 700 |
-  | Naam in dialoog | `--size-h2` | 1,375rem (22 px) | 700 |
-  | Categorie, bestelnummer op een kaart | `--size-h3` | 1,125rem (18 px) | 700 |
-  | Gewone tekst, invoervelden, productnaam, sectietitel in een paneel ("Correctie") | `--size-body` | 1rem (16 px) | 400, namen en titels 600 of 700 |
-  | Knoppen | `--size-button` | 0,9375rem (15 px) | 600 |
-  | Kleine tekst (tijd, prijs) | `--size-small` | 0,875rem (14 px) | 400 of 600 |
-  | Labels boven velden, sectielabels, beschrijving van een product | `--size-label` | 0,8125rem (13 px) | 600 of 700 |
-  | Statuslabels | `--size-caption` | 0,75rem (12 px) | 600 |
-  | Tekst in de tabbalk | `--size-tab` | 0,6875rem (11 px) | 500, actief 600 |
+  | Paginatitel `h1`, desktop | `--size-h1` | 2,25rem (36 px) | 900 |
+  | Paginatitel `h1`, mobiel | `--size-h1` | 2rem (32 px) | 900 |
+  | Titel van een venster of formulier | `--size-h2` | 1,6875rem (27 px) | 900 |
+  | Categorie, kolom op het bord | `--size-h3` | 1,3125rem (21 px) | 900 |
+  | Sectietitel in een formulier ("Voorraadverbruik") | `--size-h4` | 1,1875rem (19 px) | 900 |
+  | Namen, knoppen, invoervelden | `--size-large` | 1,0625rem (17 px) | 800, invoer 600 |
+  | Gewone tekst | `--size-body` | 1rem (16 px) | 600 |
+  | Prijs, tijd, categorieknop | `--size-small` | 0,9375rem (15 px) | 600 tot 800 |
+  | Labels boven velden, beschrijving van een product | `--size-label` | 0,875rem (14 px) | 600 of 800 |
+  | Labels zoals 18+ en "Bijna op" | `--size-caption` | 0,8125rem (13 px) | 800 |
+  | Tekst in de tabbalk | `--size-tab` | 0,75rem (12 px) | 700, actief 900 |
 
-- Regelhoogte 1,5 voor lopende tekst. Invoervelden zijn minimaal 16 px, zodat iOS niet inzoomt bij het typen.
-- Er zijn maar vier gewichten. Het verschil tussen titel, naam en toelichting zit vooral in gewicht en kleur, niet in veel verschillende groottes. Dat houdt het strak.
+- Regelhoogte 1,4 voor lopende tekst. Invoervelden zijn minimaal 16 px, zodat iOS niet inzoomt bij het typen.
+- Er zijn vier gewichten: 600, 700, 800 en 900. Het verschil tussen titel, naam en toelichting zit vooral in gewicht en kleur.
 
 ### 5.6 Wireframes
 
-De wireframes zijn high-fidelity: ze gebruiken de echte kleuren, lettergroottes, pictogrammen en voorbeeldteksten uit 5.4 en 5.5. De productfoto's zijn vlakken met een pictogram; in de app staat daar het pictogram dat bij de naam van de categorie past (bier, wijn, koffie, snacks, anders een glas). Elk scherm is uitgewerkt voor mobiel (360 px breed) en desktop (1280 px breed). Alle schermen zijn in de lichte modus getekend, en drie sleutelschermen ook in de donkere modus. De onderdelen die nog gepland zijn (weergave kiezen, foto wijzigen) staan er al in. De lijsten en formulieren van producten en voorraad zijn vereenvoudigd getekend; de tekst eronder beschrijft wat er in de app staat.
+De wireframes zijn high-fidelity: ze gebruiken de echte kleuren, lettergroottes, pictogrammen en tekeningen uit 5.4 en 5.5. Is Nunito niet op het apparaat geïnstalleerd, dan staan de teksten in de systeemletter. De producten zijn getekend zonder foto, dus met de tekening van hun categorie. Elk scherm is uitgewerkt voor mobiel (360 px breed) en desktop (1280 px breed). Een mobiel scherm dat langer is dan het beeld, is soms helemaal getekend.
 
-De SVG's worden gemaakt met [`wireframes/genereer.py`](wireframes/genereer.py). Alle schermen gebruiken daarin dezelfde onderdelen (tabbalk, knoppen, productrij, statuslabel), zodat ze overal gelijk zijn. Na een wijziging: `python3 docs/wireframes/genereer.py`.
+De SVG's worden gemaakt met [`wireframes/genereer.py`](wireframes/genereer.py). Alle schermen gebruiken daarin dezelfde onderdelen (tabbalk, knoppen, productrij, voortgang), zodat ze overal gelijk zijn. Na een wijziging: `python3 docs/wireframes/genereer.py`.
 
 #### Inloggen
 
@@ -370,7 +391,7 @@ De SVG's worden gemaakt met [`wireframes/genereer.py`](wireframes/genereer.py). 
 |---|---|
 | <img src="wireframes/01-inloggen-mobiel.svg" width="220" alt="Inloggen, mobiel"> | <img src="wireframes/01-inloggen-desktop.svg" width="560" alt="Inloggen, desktop"> |
 
-Mobiel toont de foutmelding na een verkeerd wachtwoord: een melding bovenaan en een rode rand om het veld. Op desktop staat hetzelfde formulier gecentreerd op een wit vlak. Onder het logo staat de slogan, verder is er geen afbeelding.
+Mobiel toont de foutmelding na een verkeerd wachtwoord: een melding bovenaan en een rode rand om het veld. Het logo, de slogan en vier getekende glazen staan op een amberkleurig vlak: op mobiel boven het formulier, op desktop links ernaast.
 
 #### Menu en winkelwagen (gast)
 
@@ -378,8 +399,9 @@ Mobiel toont de foutmelding na een verkeerd wachtwoord: een melding bovenaan en 
 |---|---|
 | <img src="wireframes/02-menu-mobiel.svg" width="220" alt="Menu, mobiel"> | <img src="wireframes/02-menu-desktop.svg" width="560" alt="Menu, desktop"> |
 | <img src="wireframes/03-winkelwagen-mobiel.svg" width="220" alt="Winkelwagen, mobiel"> | <img src="wireframes/03-winkelwagen-desktop.svg" width="560" alt="Winkelwagen met fout, desktop"> |
+| <img src="wireframes/02-menu-mobiel-onder-18.svg" width="220" alt="Menu voor een gast onder 18, mobiel"> | |
 
-Alle categorieën staan onder elkaar met een kop. De categorieknoppen blijven bovenaan staan: "Alles" toont alles, een categorie toont alleen die categorie. Een product zonder opties gaat met één tik op + in de winkelwagen, en de + wordt dan een teller (− 2 +). Op mobiel zweeft de winkelwagenbalk boven de tabbalk zodra er iets in zit. Bij 10 stuks staat boven de balk "Maximaal 10 stuks per bestelling." Een tik op de balk opent de winkelwagen als venster vanaf onderen. Op desktop staat de winkelwagen altijd rechts. Het tweede desktopscherm toont de melding als een product net verborgen is.
+Alle categorieën staan onder elkaar met een kop. De categorieknoppen blijven bovenaan staan: "Alles" toont alles, een categorie toont alleen die categorie. Een product zonder opties gaat met één tik op + in de winkelwagen, en de + wordt dan een teller (− 2 +). Bij een product met opties staat naast de + alleen het aantal. Op mobiel staat de winkelwagenbalk boven de tabbalk zodra er iets in zit. Bij 10 stuks staat onder de balk "Maximaal 10 stuks per bestelling." Een tik op de balk opent de winkelwagen als venster vanaf onderen. Op desktop staat de winkelwagen altijd rechts. Het tweede desktopscherm toont de melding als een product net verborgen is. Het derde mobiele scherm toont wat een gast onder 18 ziet: de 18+-producten staan er wel, maar zonder +, met de tekst "Alleen 18+". Zo weet de gast waarom ze niet te bestellen zijn.
 
 #### Opties kiezen
 
@@ -387,7 +409,7 @@ Alle categorieën staan onder elkaar met een kop. De categorieknoppen blijven bo
 |---|---|
 | <img src="wireframes/04-opties-mobiel.svg" width="220" alt="Opties, mobiel"> | <img src="wireframes/04-opties-desktop.svg" width="560" alt="Opties, desktop"> |
 
-Per optiegroep staat "Kies 1", en elke optie is een grote tegel. De gekozen tegel heeft een vinkje, een zwarte rand en een grijs vlak. Een optie waarvan de voorraad op is, krijgt het label "Op" en blijft te kiezen. De knop onderaan toont direct het bedrag. Opties hebben geen meerprijs, want het datamodel kent die niet.
+Bovenaan staat de foto of de tekening over de hele breedte. Per optiegroep staat "Kies 1", en elke optie is een grote tegel. De gekozen tegel is zwart met witte tekst, de andere zijn grijs. Een optie waarvan de voorraad op is, krijgt het label "Op" en blijft te kiezen. De knop onderaan toont direct het bedrag. Opties hebben geen meerprijs, want het datamodel kent die niet.
 
 #### Mijn bestellingen
 
@@ -395,15 +417,15 @@ Per optiegroep staat "Kies 1", en elke optie is een grote tegel. De gekozen tege
 |---|---|
 | <img src="wireframes/05-mijn-bestellingen-mobiel.svg" width="220" alt="Mijn bestellingen, mobiel"> | <img src="wireframes/05-mijn-bestellingen-desktop.svg" width="560" alt="Mijn bestellingen, desktop"> |
 
-Na het bestellen komt de gast hier, met bovenaan de melding "Bestelling #14 geplaatst". Actieve bestellingen hebben een voortgangsbalk Nieuw → In bereiding → Geserveerd, zodat de gast in één oogopslag ziet hoe ver de bestelling is. Afgeronde bestellingen staan compact eronder.
+Na het bestellen komt de gast hier, met onder de titel de melding "Bestelling #14 geplaatst". Actieve bestellingen staan op de kleur van hun status en tonen de voortgang met drie glazen: leeg (Nieuw), halfvol (In bereiding) en vol (Geserveerd). Het huidige glas staat groter op een wit vlak, zodat de gast in één oogopslag ziet hoe ver de bestelling is. Afgeronde bestellingen staan compact eronder.
 
-#### Account en weergave
+#### Account
 
 | Mobiel | Desktop |
 |---|---|
 | <img src="wireframes/06-account-mobiel.svg" width="220" alt="Account, mobiel"> | <img src="wireframes/06-account-desktop.svg" width="560" alt="Account, desktop"> |
 
-Hier ziet de gebruiker de eigen gegevens en logt uit. De keuze tussen licht en donker is gepland (bouwstap 1g). Op desktop opent dit scherm via de avatar rechtsboven.
+Hier ziet de gebruiker de eigen gegevens en logt uit. Op desktop opent dit scherm via de avatar rechtsboven.
 
 #### Geen event
 
@@ -419,8 +441,9 @@ Als er geen event loopt, ziet de gast geen menu maar een wachtscherm. Dat voorko
 |---|---|
 | <img src="wireframes/08-bord-mobiel.svg" width="220" alt="Bord, mobiel"> | <img src="wireframes/08-bord-desktop.svg" width="560" alt="Bord, desktop"> |
 | <img src="wireframes/09-bestelling-detail-mobiel.svg" width="220" alt="Detail, mobiel"> | <img src="wireframes/09-bestelling-detail-desktop.svg" width="560" alt="Detail, desktop"> |
+| | <img src="wireframes/08-bord-desktop-leeg.svg" width="560" alt="Bord met lege kolom, desktop"> |
 
-Een kaart op het bord toont nummer, gast, de bestelde producten en de wachttijd. Zo kan de bar aan de slag zonder elke bestelling te openen. Na 10 minuten kleurt de wachttijd amber. Een stip markeert een bestelling die net binnenkwam. Het bord ververst elke 10 seconden vanzelf. Op desktop staan drie kolommen naast elkaar en op mobiel tabs met een teller. Een tik op een kaart opent het detail met de regels, het totaal en wie de bestelling plaatste. Daar zet de medewerker de bestelling een stap verder of terug, of annuleert hem (na bevestiging).
+Een kaart op het bord toont nummer, gast, de wachttijd en de bestelde producten met foto of tekening. Zo kan de bar aan de slag zonder elke bestelling te openen. Na 10 minuten staat de wachttijd in een zwart label. Een bestelling die net binnenkwam, krijgt het label "Nieuw binnen". Het bord ververst elke 10 seconden vanzelf. Op desktop staan drie kolommen naast elkaar en op mobiel tabs met een teller. Een tik op een kaart opent het detail met de regels, het totaal en wie de bestelling plaatste. Daar zet de medewerker de bestelling een stap verder of terug, of annuleert hem (na bevestiging). Het laatste scherm toont de lege staat van de kolom Nieuw.
 
 #### Bestellen namens een gast
 
@@ -436,16 +459,16 @@ Eerst kiest de medewerker de gast. Bij elke gast staat of die 18+ is, omdat de 1
 |---|---|
 | <img src="wireframes/11-voorraad-mobiel.svg" width="220" alt="Voorraad, mobiel"> | <img src="wireframes/11-voorraad-desktop.svg" width="560" alt="Voorraad, desktop"> |
 
-Een medewerker ziet dezelfde lijst, maar zonder de knop Nieuw en zonder correctie. De beheerder ziet op desktop naast de tabel het gekozen item, het correctieformulier (aantal plus reden), de mutatielog en het formulier om het item te wijzigen. De melding "Voorraaditem opgeslagen" staat bovenaan, boven de correctie, zodat die ook op een telefoon meteen in beeld is.
+Een medewerker ziet dezelfde lijst, maar zonder de knop Nieuw en zonder correctie. De beheerder ziet op desktop naast de lijst het gekozen item, het correctieformulier (aantal plus reden, met knoppen voor de vaste redenen), de mutatielog en het formulier om het item te wijzigen. De melding "Voorraaditem opgeslagen" staat bovenaan, boven de correctie, zodat die ook op een telefoon meteen in beeld is.
 
 #### Producten
 
 | Mobiel | Desktop |
 |---|---|
 | <img src="wireframes/12-producten-mobiel.svg" width="220" alt="Producten, mobiel"> | <img src="wireframes/12-producten-desktop.svg" width="560" alt="Producten, desktop"> |
-| <img src="wireframes/13-product-formulier-mobiel.svg" width="220" alt="Productformulier, mobiel"> | Op desktop staat het formulier rechts naast de tabel (zie hierboven). |
+| <img src="wireframes/13-product-formulier-mobiel.svg" width="220" alt="Productformulier, mobiel"> | Op desktop staat het formulier rechts naast de lijst (zie hierboven). |
 
-Verborgen producten zijn gedempt en hebben het label "Verborgen". Het formulier bevat de gewone velden, schakelaars voor 18+ en verborgen, het voorraadverbruik en de optiegroepen. De foto is gepland (bouwstap 7c). Voorraad, events en gebruikers hebben dezelfde opbouw (lijst plus formulier), zodat de beheerder maar één patroon hoeft te leren.
+Verborgen producten zijn gedempt en hebben het label "Verborgen". Het formulier bevat de foto, de gewone velden, schakelaars voor 18+ en verborgen, het voorraadverbruik en de optiegroepen. Zonder foto toont het veld de tekening die gasten dan zien, met de knop "Kies een foto"; met foto staat er "Andere foto". De browser verkleint een gekozen foto tot hooguit 1000 px, toont hem meteen en slaat hem op met "Opslaan". Eerst wordt het product opgeslagen en daarna de foto. Mislukt alleen de foto, dan blijft het product bewaard en staat de melding bij het fotoveld. Voorraad, events en gebruikers hebben dezelfde opbouw (lijst plus formulier), zodat de beheerder maar één patroon hoeft te leren.
 
 #### Events
 
@@ -462,15 +485,7 @@ Mobiel toont de situatie met een lopend event en de knop "Event stoppen". Deskto
 | <img src="wireframes/15-gebruikers-mobiel.svg" width="220" alt="Gebruikers, mobiel"> | <img src="wireframes/15-gebruikers-desktop.svg" width="560" alt="Gebruikers, desktop"> |
 | <img src="wireframes/16-meer-mobiel.svg" width="220" alt="Meer, mobiel"> | Op desktop staan deze onderdelen direct in de bovenbalk. |
 
-De beheerder kan de gebruikersnaam van een ander account wijzigen; die gebruiker logt daarna in met de nieuwe naam. Onder het formulier staat een apart blok om een nieuw wachtwoord in te stellen (niet getekend). Bij een gebruiker met bestellingen staat onder de verwijderknop waarom verwijderen niet kan. *Meer* bestaat alleen op mobiel en bevat de beheeronderdelen die niet in de tabbalk passen.
-
-#### Donkere modus
-
-| Menu (gast onder 18) | Mijn bestellingen | Bord met lege kolom |
-|---|---|---|
-| <img src="wireframes/02-menu-mobiel-donker.svg" width="200" alt="Menu donker"> | <img src="wireframes/05-mijn-bestellingen-mobiel-donker.svg" width="200" alt="Mijn bestellingen donker"> | <img src="wireframes/08-bord-desktop-donker.svg" width="420" alt="Bord donker"> |
-
-Het donkere menu laat ook zien wat een gast onder 18 ziet. De 18+-producten staan er wel, maar zonder +, met de tekst "Alleen 18+". Zo weet de gast waarom ze niet te bestellen zijn. Het donkere bord toont de lege staat van de kolom Nieuw.
+De beheerder kan de gebruikersnaam van een ander account wijzigen; die gebruiker logt daarna in met de nieuwe naam. Onder het formulier staat een apart blok om een nieuw wachtwoord in te stellen. Bij een gebruiker met bestellingen staat onder de verwijderknop waarom verwijderen niet kan. *Meer* bestaat alleen op mobiel en bevat de beheeronderdelen die niet in de tabbalk passen.
 
 ### 5.7 Het bestelproces stap voor stap
 
@@ -480,13 +495,13 @@ Het donkere menu laat ook zien wat een gast onder 18 ziet. De 18+-producten staa
 4. **Winkelwagen.** De winkelwagenbalk toont het aantal en het totaal. Een tik opent de winkelwagen, waar de gast aantallen aanpast of regels weghaalt. De teller "x van max. 10 stuks" waarschuwt vóór de grens.
 5. **Bestellen.** De gast tikt op "Bestellen · € …". De knop toont een laadstatus en is tijdens het versturen niet nog eens aan te tikken. De app stuurt een sleutel mee die pas verandert als de winkelwagen verandert, zodat opnieuw versturen nooit een dubbele bestelling geeft.
 6. **Bevestiging.** De gast gaat naar *Mijn bestellingen* met de melding "Bestelling #14 geplaatst". De nieuwe bestelling staat bovenaan met status *Nieuw*, en de winkelwagen is leeg.
-7. **Volgen.** De voortgangsbalk werkt vanzelf bij als de bar de status wijzigt.
+7. **Volgen.** De glazen werken vanzelf bij als de bar de status wijzigt.
 
 Gaat er bij stap 5 iets mis, dan blijft de gast in de winkelwagen en blijft de inhoud staan (zie 5.8).
 
 ### 5.8 Foutmeldingen en lege staten
 
-Een melding zegt wat er aan de hand is en wat de gebruiker kan doen, in gewone taal en zonder foutcodes. Foutmeldingen staan bij de plek waar het probleem zit: bij het veld, of bovenaan de winkelwagen. Na een mislukt formulier (inloggen en beheer) springt de cursor naar het eerste foute veld.
+Een melding zegt wat er aan de hand is en wat de gebruiker kan doen, in gewone taal en zonder foutcodes. Foutmeldingen staan bij de plek waar het probleem zit: bij het veld, of in de winkelwagen vlak boven de bestelknop. Na een mislukt formulier (inloggen en beheer) springt de cursor naar het eerste foute veld.
 
 | Situatie | Waar | Melding |
 |---|---|---|
@@ -497,13 +512,13 @@ Een melding zegt wat er aan de hand is en wat de gebruiker kan doen, in gewone t
 | API niet bereikbaar | Elk scherm wordt storingspagina | "Tapp is even niet bereikbaar" met de knop Opnieuw proberen. De gebruiker blijft ingelogd. |
 | Onbekend adres of verwijderd item | Pagina "Niet gevonden" | "Deze pagina bestaat niet." of bijvoorbeeld "Dit product bestaat niet.", met de knop Naar beginscherm |
 | Geen event | Menu wordt wachtscherm | "Er loopt nu geen event" |
-| Meer dan 10 stuks | Boven de winkelwagenbalk | "Maximaal 10 stuks per bestelling." De + wordt bij 10 uitgeschakeld. |
-| Product niet meer beschikbaar | Winkelwagen, bovenaan en bij de regel | "Een product is niet meer beschikbaar. Pas je wagen aan." De regel krijgt "Niet meer beschikbaar" en de knop Verwijderen. |
+| Meer dan 10 stuks | Onder de winkelwagenbalk | "Maximaal 10 stuks per bestelling." De + wordt bij 10 uitgeschakeld. |
+| Product niet meer beschikbaar | Winkelwagen, boven de bestelknop en bij de regel | "Een product is niet meer beschikbaar. Pas je wagen aan." De regel krijgt "Niet meer beschikbaar" en de knop Verwijderen. |
 | 18+-product | Menu | Geen +, maar "Alleen 18+" bij het product |
 | 18+-product toch besteld | Winkelwagen | "Deze bestelling bevat 18+-producten." |
 | Te snel achter elkaar | Winkelwagen | "Even rustig aan, probeer het zo opnieuw." |
-| Geen verbinding bij bestellen | Winkelwagen, onder de knop | "Geen verbinding. De bestelling is misschien al binnen. Opnieuw proberen is veilig." met de knop Opnieuw |
-| Winkelwagen gewijzigd na een weggevallen verbinding | Winkelwagen, onder de knop | "Geen verbinding. De vorige bestelling is misschien al binnen. Kijk eerst bij de bestellingen." |
+| Geen verbinding bij bestellen | Winkelwagen, boven de knop | "Geen verbinding. De bestelling is misschien al binnen. Opnieuw proberen is veilig." De bestelknop heet dan Opnieuw. |
+| Winkelwagen gewijzigd na een weggevallen verbinding | Winkelwagen, boven de knop | "Geen verbinding. De vorige bestelling is misschien al binnen. Kijk eerst bij de bestellingen." |
 | Verversen mislukt | Bord en Mijn bestellingen | "Verversen lukt nu niet. We proberen het zo opnieuw." De laatste lijst blijft staan. |
 | Status al gewijzigd door een ander | Bestellingdetail | "Deze stap kan niet meer. De status is al aangepast." |
 | Gekozen gast is verwijderd | Bestellen namens | "Deze gast bestaat niet meer." |
@@ -513,6 +528,9 @@ Een melding zegt wat er aan de hand is en wat de gebruiker kan doen, in gewone t
 | Verkeerd teken in een gebruikersnaam | Gebruikersformulier, bij het veld | "Gebruik alleen letters, cijfers en - . _ @ +" |
 | Wachtwoord te kort | Gebruikersformulier, bij het veld | "Het wachtwoord moet minimaal 6 tekens hebben." |
 | Prijs te hoog | Productformulier, bij het veld | "Maximaal € 1000." |
+| Foto te groot | Productformulier, bij de foto | "Deze foto is te groot. Kies er een van hooguit 2 MB." |
+| Bestand is geen foto | Productformulier, bij de foto | "Kies een jpg, png of webp." |
+| Foto opslaan mislukt | Productformulier, bij de foto | "De foto opslaan lukt nu niet. Probeer het opnieuw." Het product zelf is wel opgeslagen. |
 | Correctie onder 0 | Voorraad, bij het veld | "De voorraad kan niet onder 0." |
 | Voorraaditem in gebruik verwijderen | Voorraad | "Kan niet: dit item wordt gebruikt door een product." |
 
@@ -552,7 +570,7 @@ Bron: [`diagrams/erd-conceptual.puml`](diagrams/erd-conceptual.puml)
 | Event | <u>naam + starttijd</u>, eindtijd (leeg zolang het event loopt) |
 | Bestelling | <u>nummer</u>, status, aangemaakt op |
 | Bestelregel | productnaam, opties, stukprijs, aantal |
-| Product | <u>naam</u>, omschrijving, foto (gepland), categorie, prijs, is18plus, verborgen |
+| Product | <u>naam</u>, omschrijving, foto, categorie, prijs, is18plus, verborgen |
 | Optiegroep | naam |
 | Optie | naam |
 | Voorraaditem | <u>naam</u>, eenheid, hoeveelheid, drempel |
@@ -570,7 +588,8 @@ Alle relaties zijn nu opgelost met vreemde sleutels. De drie veel-op-veel-relati
 - **Events** (<u>Id</u>, Name, StartedAt, EndedAt)
 - **Orders** (<u>Id</u>, *EventId* → Events, *GuestId* → AspNetUsers, *PlacedById* → AspNetUsers, Status, CreatedAt, Key)
 - **OrderLines** (<u>Id</u>, *OrderId* → Orders, ProductId, ProductName, OptionsText, UnitPriceCents, Quantity)
-- **Products** (<u>Id</u>, Name, Description, Category, PriceCents, Is18Plus, IsHidden)
+- **ProductPictures** (<u>Id</u>, ContentType, Bytes)
+- **Products** (<u>Id</u>, Name, Description, Category, PriceCents, Is18Plus, IsHidden, *PictureId* → ProductPictures)
 - **OptionGroups** (<u>Id</u>, *ProductId* → Products, Name)
 - **Options** (<u>Id</u>, *OptionGroupId* → OptionGroups, Name)
 - **StockItems** (<u>Id</u>, Name, Unit, Quantity, LowAt)
@@ -589,6 +608,7 @@ Bron: [`diagrams/relational-schema.puml`](diagrams/relational-schema.puml)
 - `ProductStockAmounts` en `OptionStockAmounts` → `StockItems` gebruiken `RESTRICT`: een voorraaditem dat nog in gebruik is, kan niet weg. Van de kant van het product is het `CASCADE`: verwijder je een product, dan verdwijnen de koppelingen mee.
 - Een event loopt zolang `EndedAt` leeg is. Een gefilterde unieke index (`WHERE "EndedAt" IS NULL`) zorgt ervoor dat er maximaal één event tegelijk loopt, ook als twee beheerders tegelijk op "Start" drukken.
 - `Orders.Key` is een willekeurige sleutel (uuid) die de app bij een bestelling meestuurt. De unieke index op `PlacedById` en `Key` zorgt ervoor dat een bestelling die twee keer aankomt maar één keer wordt opgeslagen, ook als beide verzoeken tegelijk binnenkomen. Zonder sleutel (`NULL`) geldt die controle niet.
+- De foto staat in een eigen tabel en niet in `Products`, zodat een lijst met producten nooit de afbeeldingen zelf ophaalt. `Products.PictureId` is leeg zonder foto. Een nieuwe foto krijgt altijd een nieuwe sleutel, zodat de browser een foto voorgoed mag bewaren; de API verwijdert de oude in dezelfde transactie.
 - De naam van een voorraaditem is uniek zonder op hoofdletters te letten. De API controleert dat, de database niet.
 
 ### 6.3 Veel-op-veel-relaties
@@ -687,6 +707,13 @@ CREATE TABLE "OrderLines" (
 );
 
 -- Catalogus
+CREATE TABLE "ProductPictures" (
+    "Id" uuid NOT NULL,
+    "ContentType" character varying(50) NOT NULL,
+    "Bytes" bytea NOT NULL,
+    CONSTRAINT "PK_ProductPictures" PRIMARY KEY ("Id")
+);
+
 CREATE TABLE "Products" (
     "Id" integer GENERATED BY DEFAULT AS IDENTITY,
     "Name" character varying(100) NOT NULL,
@@ -695,7 +722,9 @@ CREATE TABLE "Products" (
     "PriceCents" integer NOT NULL,
     "Is18Plus" boolean NOT NULL,
     "IsHidden" boolean NOT NULL,
-    CONSTRAINT "PK_Products" PRIMARY KEY ("Id")
+    "PictureId" uuid,
+    CONSTRAINT "PK_Products" PRIMARY KEY ("Id"),
+    CONSTRAINT "FK_Products_ProductPictures_PictureId" FOREIGN KEY ("PictureId") REFERENCES "ProductPictures" ("Id") ON DELETE RESTRICT
 );
 
 CREATE TABLE "OptionGroups" (
@@ -763,6 +792,9 @@ CREATE UNIQUE INDEX "IX_Events_Running" ON "Events" ("EndedAt") NULLS NOT DISTIN
 -- Een bestelling met dezelfde sleutel wordt per gebruiker maar één keer opgeslagen
 CREATE UNIQUE INDEX "IX_Orders_PlacedById_Key" ON "Orders" ("PlacedById", "Key");
 
+-- Een foto hoort bij hooguit één product
+CREATE UNIQUE INDEX "IX_Products_PictureId" ON "Products" ("PictureId");
+
 -- Elke gebruikersnaam komt één keer voor, hoofdletters tellen niet mee
 CREATE UNIQUE INDEX "UserNameIndex" ON "AspNetUsers" ("NormalizedUserName");
 ```
@@ -783,6 +815,8 @@ Identity maakt ook nog `AspNetUserClaims`, `AspNetUserLogins`, `AspNetUserTokens
 | `Amount` | geheel getal | 1 t/m 1 000 000 |
 | `OrderLines.Quantity` | geheel getal | 1 t/m 10 |
 | `Orders.Key` | uuid | willekeurig, mag leeg zijn |
+| `ProductPictures.Bytes` | afbeelding | 2 MB, jpg, png of webp |
+| `ProductPictures.ContentType` | tekst | `image/jpeg`, `image/png` of `image/webp` |
 | `Orders.Status` | tekst (enum) | `New`, `Preparing`, `Served`, `Cancelled` |
 | Datum/tijd | ISO 8601, UTC | `2026-11-27T21:05:00Z` |
 
@@ -835,7 +869,8 @@ Bron: [`diagrams/deployment.puml`](diagrams/deployment.puml)
 
 - Drie containers, gestart met `docker compose`: `web` (SvelteKit op Node), `api` (ASP.NET Core) en `db` (PostgreSQL). Alleen `web` is van buiten bereikbaar.
 - De browser praat alleen met `web`. Die stuurt elk verzoek naar `/api` door naar de API. Daardoor staat alles op hetzelfde adres (same origin): geen CORS nodig, en de inlogcookie werkt zonder extra instellingen.
-- De database staat op het volume `db`. De sleutels waarmee de API de inlogcookies ondertekent, staan op het volume `keys`. Een nieuwe versie van een container kan daardoor worden gestart zonder dataverlies en zonder dat iemand opnieuw moet inloggen. De productfoto's (gepland) komen op een eigen volume van de API.
+- De database staat op het volume `db`. De sleutels waarmee de API de inlogcookies ondertekent, staan op het volume `keys`. Een nieuwe versie van een container kan daardoor worden gestart zonder dataverlies en zonder dat iemand opnieuw moet inloggen. De productfoto's staan in de database.
+- `web` weigert verzoeken groter dan 3 MB (`BODY_SIZE_LIMIT`). Zo past een foto van 2 MB er ruim doorheen.
 - Is de API niet bereikbaar, dan toont `web` een storingspagina.
 - Bij gebruik buiten het eigen netwerk hoort er een reverse proxy met HTTPS (bijvoorbeeld Caddy of Traefik) vóór `web` (zie aanbevelingen).
 
@@ -850,6 +885,8 @@ Dit overzicht koppelt de controllers aan de usecases en rollen.
 | `GET /api/guests` | Medewerker | UC-07 |
 | `GET /api/menu` | Ingelogd | UC-02 |
 | `GET /api/products`, `POST /api/products`, `PUT /api/products/{id}`, `DELETE /api/products/{id}` | Beheerder | UC-08 |
+| `PUT /api/products/{id}/picture` | Beheerder | UC-08 |
+| `GET /api/pictures/{pictureId}` | Ingelogd | UC-02, UC-04, UC-05, UC-08 |
 | `GET /api/stock` | Medewerker | UC-09 |
 | `POST /api/stock`, `PUT /api/stock/{id}`, `DELETE /api/stock/{id}`, `POST /api/stock/{id}/corrections`, `GET /api/stock/{id}/log` | Beheerder | UC-09 |
 | `GET /api/events/current` | Ingelogd | UC-03 |
@@ -861,6 +898,8 @@ Dit overzicht koppelt de controllers aan de usecases en rollen.
 
 *Medewerker* is hier ook de beheerder. `GET /api/events/current` en `GET /api/orders` geven 204 als er geen event loopt. Bij ongeldige invoer (400) staat per fout een code in het antwoord, zoals `NameTaken`; de frontend maakt daar een Nederlandse melding van.
 
+Een foto gaat als ruwe bytes naar de API, hooguit 2 MB. De API bepaalt het type (jpg, png of webp) aan de eerste bytes en negeert het opgegeven type en de bestandsnaam; de foutcodes zijn `PictureTooLarge` en `PictureTypeInvalid`. De producten, het menu en de bestelregels bevatten een `pictureId`. De browser mag de foto een jaar bewaren (`Cache-Control: private, max-age=31536000, immutable`).
+
 ---
 
 ## 8. Aanbevelingen
@@ -871,6 +910,6 @@ Dit overzicht koppelt de controllers aan de usecases en rollen.
 | A-03 | Zet een reverse proxy met HTTPS vóór de container zodra de app buiten het eigen wifi-netwerk bereikbaar is | Wachtwoorden en de sessiecookie gaan nu onversleuteld over HTTP | Hoog (bij hosting) |
 | A-04 | Voeg na de MVP live updates toe met Server-Sent Events (FE-15) | Het bord ververst nu elke 10 seconden; met SSE is een bestelling er direct. Zit in ASP.NET Core 10 en vraagt geen extra pakket in de frontend | Middel |
 | A-05 | Bouw de 18+-aanvraag (FE-17) en de statistieken (FE-18) pas na de MVP | Could-eisen: handig, maar niet nodig om een feest te draaien | Laag |
-| A-07 | Maak een dagelijkse back-up met `pg_dump`, en bewaar ook het fotovolume zodra er foto's zijn | Na een kapotte schijf is anders alles weg | Middel |
+| A-07 | Maak een dagelijkse back-up met `pg_dump`, die bevat ook de foto's | Na een kapotte schijf is anders alles weg | Middel |
 | A-08 | Zet bij hosting een eigen sterk `POSTGRES_PASSWORD` | Het standaardwachtwoord staat openbaar in `compose.yaml` | Hoog (bij hosting) |
 | A-09 | Voer de gebruikerstest uit 3.1 uit vóór het eerste echte feest | Bruikbaarheid voor gasten die de app nooit gezien hebben is het grootste risico | Hoog |

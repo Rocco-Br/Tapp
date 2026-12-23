@@ -1,24 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="360" height="760" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" width="360" height="760" font-family="Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
 <title>Inloggen met foutmelding, mobiel</title>
 <rect width="360" height="760" fill="#ffffff"/>
-<rect x="144.0" y="120.0" width="72.0" height="72.0" rx="20" fill="#111111"/>
-<text x="180.0" y="170.0" font-size="44" font-weight="800" fill="#ffffff" text-anchor="middle">t</text>
-<text x="180.0" y="236.0" font-size="32" font-weight="800" fill="#111111" text-anchor="middle">tapp</text>
-<text x="180.0" y="262.0" font-size="15" font-weight="400" fill="#666666" text-anchor="middle">Tap. Pour. Cheers.</text>
-<rect x="24.0" y="296.0" width="312.0" height="60.0" rx="10" fill="#fdecea"/>
-<g transform="translate(36.0 308.0) scale(0.833)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></g>
-<text x="66.0" y="323.0" font-size="14" font-weight="600" fill="#b42318" text-anchor="start">Gebruikersnaam of wachtwoord</text>
-<text x="66.0" y="343.0" font-size="14" font-weight="400" fill="#b42318" text-anchor="start">klopt niet. Probeer het opnieuw.</text>
-<text x="24.0" y="400.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Gebruikersnaam</text>
-<rect x="24.0" y="408.0" width="312.0" height="44.0" rx="10" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="38.0" y="435.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">sanne</text>
-<text x="24.0" y="484.0" font-size="13" font-weight="600" fill="#111111" text-anchor="start">Wachtwoord</text>
-<rect x="24.0" y="492.0" width="312.0" height="44.0" rx="10" fill="#ffffff" stroke="#b42318" stroke-width="1.5"/>
-<text x="38.0" y="519.5" font-size="16" font-weight="400" fill="#111111" text-anchor="start">••••••••</text>
-<g transform="translate(302.0 504.0) scale(0.833)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g>
-<g transform="translate(24.0 542.0) scale(0.667)" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></g>
-<text x="46.0" y="555.0" font-size="13" font-weight="500" fill="#b42318" text-anchor="start">Controleer je wachtwoord</text>
-<rect x="24.0" y="590.0" width="312.0" height="52.0" rx="12" fill="#111111"/>
-<text x="180.0" y="621.2" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Inloggen</text>
-<text x="180.0" y="684.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">Geen account? Vraag het aan de gastheer.</text>
+<rect x="0.0" y="-40.0" width="360.0" height="340.0" rx="32" fill="#ffe7bf"/>
+<svg x="73.0" y="28.0" width="209.3" height="65" viewBox="0 0 161 50"><svg width="48" height="48" viewBox="0 0 32 32"><rect width="32" height="32" rx="7.5" fill="#111111"/><g transform="translate(16 16) scale(1.12) translate(-16 -16.5)"><path fill="#ef9f27" d="M9.5 13H22.5L21 25Q20.85 26.5 19.4 26.5H12.6Q11.15 26.5 11 25Z"/><g fill="#fac775"><circle cx="14" cy="21" r="0.9"/><circle cx="17.6" cy="23.4" r="0.7"/><circle cx="17" cy="18.4" r="0.6"/></g><g fill="#ffffff"><circle cx="11.6" cy="12.4" r="3"/><circle cx="16" cy="10.6" r="3.8"/><circle cx="20.4" cy="12.4" r="3"/><rect x="9.4" y="12" width="13.2" height="2.6" rx="1.2"/><rect x="10.2" y="13" width="2.2" height="4.6" rx="1.1"/></g></g></svg><svg x="62" y="8.5" width="99" height="41" viewBox="-3 0 99 41"><g fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3V22Q5 28 11 28M0 11H11M36 10V28M45 10V38M72 10V38"/><circle cx="27" cy="19" r="9"/><circle cx="54" cy="19" r="9"/><circle cx="81" cy="19" r="9"/></g></svg></svg>
+<text x="180.0" y="122.0" font-size="18" font-weight="800" fill="#111111" text-anchor="middle">Tap. Pour. Cheers.</text>
+<svg x="6.8" y="186.0" width="70.4" height="88" viewBox="0 0 80 100" overflow="visible"><path d="M20 14Q14 58 40 60Q66 58 60 14Z" fill="#ffffff"/><clipPath id="c1"><path d="M20 14Q14 58 40 60Q66 58 60 14Z"/></clipPath><g clip-path="url(#c1)"><rect y="30" width="80" height="80" fill="#8e1f3b"/></g><path d="M40 60V92M24 95H56M20 14Q14 58 40 60Q66 58 60 14Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg x="90.2" y="162.0" width="89.6" height="112" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c2"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c2)"><rect y="24" width="80" height="80" fill="#ef9f27"/><g fill="#fac775"><circle cx="32" cy="62" r="3"/><circle cx="46" cy="76" r="2.5"/><circle cx="44" cy="50" r="2"/></g></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffffff" transform="translate(40 22) scale(1.12)"><circle cx="-14" r="9"/><circle cy="-5" r="11"/><circle cx="14" r="9"/><rect x="-23" width="46" height="9" rx="4"/><rect x="-20" y="2" width="7" height="20" rx="3.5"/></g></svg>
+<svg x="191.2" y="182.0" width="73.6" height="92" viewBox="0 0 80 100" overflow="visible"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="#ffffff"/><clipPath id="c3"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z"/></clipPath><g clip-path="url(#c3)"><rect y="28" width="80" height="80" fill="#54260f"/><g fill="#c98f6b"><rect x="28" y="32" width="14" height="14" rx="3" transform="rotate(-12 35 39)"/><rect x="42" y="44" width="13" height="13" rx="3" transform="rotate(14 48 50)"/></g></g><path d="M46 34L56 2M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg x="274.0" y="174.0" width="80.0" height="100" viewBox="0 0 80 100" overflow="visible"><path d="M20 22Q12 56 34 66H46Q68 56 60 22Z" fill="#ffffff"/><clipPath id="c4"><path d="M20 22Q12 56 34 66H46Q68 56 60 22Z"/></clipPath><g clip-path="url(#c4)"><rect y="22" width="80" height="80" fill="#b4541a"/><g fill="#e08b4a"><circle cx="34" cy="46" r="2.5"/><circle cx="46" cy="54" r="2"/></g></g><path d="M40 66V90M24 95H56M20 22Q12 56 34 66H46Q68 56 60 22Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffffff" transform="translate(40 20) scale(0.9)"><circle cx="-14" r="9"/><circle cy="-5" r="11"/><circle cx="14" r="9"/><rect x="-23" width="46" height="9" rx="4"/><rect x="-20" y="2" width="7" height="20" rx="3.5"/></g></svg>
+<rect x="24.0" y="336.0" width="312.0" height="66.0" rx="16" fill="#fde3df"/>
+<path transform="translate(38.0 358.0) scale(0.917)" fill="none" stroke="#8f1b12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5v5.5M12 16.2v.3"/>
+<text x="70.0" y="363.0" font-size="15" font-weight="800" fill="#8f1b12" text-anchor="start">Gebruikersnaam of wachtwoord</text>
+<text x="70.0" y="384.0" font-size="15" font-weight="800" fill="#8f1b12" text-anchor="start">klopt niet. Probeer het opnieuw.</text>
+<text x="24.0" y="430.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Gebruikersnaam</text>
+<rect x="25.0" y="442.0" width="310.0" height="50.0" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/>
+<text x="42.0" y="473.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">sanne</text>
+<text x="24.0" y="524.0" font-size="14" font-weight="800" fill="#111111" text-anchor="start">Wachtwoord</text>
+<rect x="25.0" y="536.0" width="310.0" height="50.0" rx="16" fill="#ffffff" stroke="#b42318" stroke-width="2"/>
+<text x="42.0" y="567.0" font-size="17" font-weight="600" fill="#111111" text-anchor="start">••••••••</text>
+<path transform="translate(300.0 550.0) scale(0.917)" fill="none" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/>
+<path transform="translate(24.0 594.0) scale(0.708)" fill="none" stroke="#b42318" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5v5.5M12 16.2v.3"/>
+<text x="46.0" y="607.0" font-size="14" font-weight="700" fill="#b42318" text-anchor="start">Controleer je wachtwoord</text>
+<rect x="24.0" y="635.0" width="312.0" height="54.0" rx="18" fill="#111111"/>
+<text x="180.0" y="668.0" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">Inloggen</text>
+<text x="180.0" y="719.0" font-size="14" font-weight="600" fill="#5a5a5a" text-anchor="middle">Geen account? Vraag het aan de gastheer.</text>
 </svg>

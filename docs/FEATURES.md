@@ -11,7 +11,7 @@ Priorities use MoSCoW:
 
 Tapp is an ordering app for home parties and small restaurants. Guests order food and drinks from their phone, and staff see orders arrive on a board.
 
-- Web app (same codebase as a later PWA). UI is clean and simple: white, black text and buttons, thin grey lines, colour only for status. Light by default.
+- Web app (same codebase as a later PWA). UI is clean and friendly: a white page with black text, large rounded shapes and a soft colour per category and status. Products show their picture, or a drawing of their category. Light only for now.
 - Scale: home use, max ~50 guests per event (usually ~25).
 - Language: Dutch first.
 - No payments. Orders store the price at order time so a tab/payment system can be added later without rewriting history.
@@ -58,7 +58,7 @@ Also part of the MVP, enforced by the API: 18+ check on orders, price stored per
 |---|---|---|
 | Account | Own password change, dark theme, separate lockout message | 1b, 1h, 1g, 1a |
 | Stock | Low-stock threshold per item (default 5) | 6a |
-| Products | Product pictures | 7c |
+| Products | Product pictures | 7f, 7c |
 | Events | List of previous events | 8c |
 | 18+ requests | Guest requests 18+, admin approves or rejects | 10a to 10d |
 | Stats | Stats per event: key figures, per product, per guest, stock usage | 11a to 11d |

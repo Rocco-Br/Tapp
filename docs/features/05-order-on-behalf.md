@@ -7,7 +7,7 @@
 ## Acceptance criteria
 
 - First the employee picks a guest from a searchable list. Each guest shows 18+ or "Onder 18".
-- Then the menu and cart from feature 02 appear, with a bar "Je bestelt namens sanne (18+)" and an Andere gast button.
+- Then the menu and cart from feature 02 appear, with a bar "Je bestelt namens sanne (18+)" and an Andere gast button. On desktop the guest list stays on the left instead of that button.
 - 18+ products follow the 18+ status of the chosen guest, not the employee's.
 - Picking another guest empties the cart after confirmation, if it has items.
 - If the chosen guest has been deleted, the employee returns to the list with "Deze gast bestaat niet meer."

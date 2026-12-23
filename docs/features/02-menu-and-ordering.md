@@ -8,13 +8,13 @@
 
 - The menu shows visible products per category under a heading, categories and products alphabetical (as `GET /api/menu` returns them).
 - Category buttons stay at the top. "Alles" shows every category, a category button only that one.
-- A product shows an icon that fits the name of its category (beer, wine, coffee, snack, otherwise a glass), name, description, price and an 18+ label. Pictures are planned (7c).
+- A product shows its picture, name, description, price and an 18+ label. Without a picture it shows a drawing that fits the name of its category (beer, wine, soft drink, snack, coffee, otherwise an empty glass). The row has the soft colour of the category.
 - A product or option gets the label "Op" when the stock is too low for one portion. It can still be ordered, because the stock count is rough.
 - A guest without 18+ still sees 18+ products, but without +, showing "Alleen 18+".
 - A product without options goes into the cart with one tap; the + becomes a stepper (− n +).
 - A product with options opens the options dialog: exactly one choice per group, set quantity, button "Toevoegen · € …".
 - The same product with different options is a separate cart line.
-- The cart bar appears as soon as the cart has items, with count and total. At 10 items every + is disabled and "Maximaal 10 stuks per bestelling." appears above the bar.
+- The cart bar appears as soon as the cart has items, with count and total. At 10 items every + is disabled and "Maximaal 10 stuks per bestelling." appears below the bar.
 - The cart is stored per user in `localStorage` and survives a reload and an expired session.
 - The cart has an order key that is stored with it and changes with every change to the cart. The server places an order with the same key only once.
 - "Bestellen" shows a loading state and cannot be sent twice. On success the cart is emptied and the guest goes to My orders with "Bestelling #n geplaatst" (feature 03).
@@ -31,7 +31,7 @@
 
 | Screen | Wireframes |
 |---|---|
-| Menu | `02-menu-mobiel.svg`, `02-menu-desktop.svg`, `02-menu-mobiel-donker.svg` (guest under 18) |
+| Menu | `02-menu-mobiel.svg`, `02-menu-desktop.svg`, `02-menu-mobiel-onder-18.svg` (guest under 18) |
 | Cart | `03-winkelwagen-mobiel.svg`, `03-winkelwagen-desktop.svg` (with error) |
 | Options | `04-opties-mobiel.svg`, `04-opties-desktop.svg` |
 | No event | `07-geen-event-mobiel.svg`, `07-geen-event-desktop.svg` |

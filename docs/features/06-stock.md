@@ -14,7 +14,7 @@
 - Correction: amount with + or −, reason from quick buttons (Aangevuld, Kapot, Weggegooid, Telling) or free text. After saving "Voorraad bijgewerkt".
 - Stock log per item: date and time, delta (+/−), reason, who. Newest first.
 - Deleting is refused when a product or option uses the item: "Kan niet: dit item wordt gebruikt door een product."
-- Desktop: table on the left, selected item with correction and log on the right. Mobile: list, item opens as its own page.
+- Desktop: list on the left, selected item with correction and log on the right. Mobile: list, item opens as its own page.
 
 ## Screens
 

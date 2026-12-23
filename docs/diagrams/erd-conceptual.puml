@@ -33,7 +33,7 @@ entity Bestelregel {
 entity Product {
   naam
   omschrijving
-  foto (gepland)
+  foto
   categorie
   prijs
   is18plus

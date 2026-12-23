@@ -1,97 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
 <title>Bestellingenbord, desktop (beheerder)</title>
 <rect width="1280" height="800" fill="#ffffff"/>
-<rect x="0.0" y="0.0" width="1280.0" height="64.0" rx="0" fill="#ffffff"/>
-<line x1="0.0" y1="64.0" x2="1280.0" y2="64.0" stroke="#e5e5e5" stroke-width="1"/>
-<rect x="32.0" y="18.0" width="28.0" height="28.0" rx="8" fill="#111111"/>
-<text x="46.0" y="38.0" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">t</text>
-<text x="68.0" y="39.0" font-size="20" font-weight="700" fill="#111111" text-anchor="start">tapp</text>
-<rect x="136.0" y="16.0" width="125.2" height="32.0" rx="16" fill="#f5f5f5"/>
-<text x="150.0" y="37.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Bestellingen</text>
-<text x="283.2" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Bestellen</text>
-<text x="392.1" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Voorraad</text>
-<text x="492.9" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Producten</text>
-<text x="601.8" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Events</text>
-<text x="686.4" y="37.0" font-size="15" font-weight="500" fill="#666666" text-anchor="start">Gebruikers</text>
-<circle cx="1232.0" cy="32.0" r="16" fill="#f5f5f5"/>
-<text x="1232.0" y="37.1" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">R</text>
-<text x="1206.0" y="37.0" font-size="14" font-weight="600" fill="#111111" text-anchor="end">rocco</text>
-<rect x="999.1" y="18.0" width="142.3" height="28.0" rx="14" fill="#f5f5f5"/>
-<circle cx="1013.1" cy="32.0" r="4" fill="#15803d"/>
-<text x="1023.1" y="37.0" font-size="13" font-weight="500" fill="#666666" text-anchor="start">Verjaardag Sanne</text>
-<text x="64.0" y="124.0" font-size="32" font-weight="700" fill="#111111" text-anchor="start">Bestellingen</text>
-<text x="64.0" y="148.0" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Verjaardag Sanne · 23 bestellingen · ververst automatisch</text>
-<rect x="996.0" y="98.0" width="220.0" height="44.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<g transform="translate(1001.6 111.0) scale(0.750)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
-<text x="1027.7" y="125.2" font-size="15" font-weight="600" fill="#111111" text-anchor="start">Bestellen namens gast</text>
-<rect x="64.0" y="180.0" width="373.3" height="596.0" rx="16" fill="#f5f5f5"/>
-<rect x="80.0" y="196.0" width="52.8" height="22.0" rx="11" fill="#e8f0fe"/>
-<text x="106.4" y="211.5" font-size="12" font-weight="600" fill="#1d4ed8" text-anchor="middle">Nieuw</text>
-<text x="421.3" y="212.0" font-size="14" font-weight="600" fill="#666666" text-anchor="end">3</text>
-<rect x="76.0" y="232.0" width="349.3" height="92.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="92.0" y="286.0" font-size="22" font-weight="700" fill="#111111" text-anchor="start">#16</text>
-<text x="156.0" y="260.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">jeroen</text>
-<text x="156.0" y="281.0" font-size="13" font-weight="400" fill="#111111" text-anchor="start">2× Bitterballen</text>
-<g transform="translate(156.0 292.0) scale(0.625)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
-<text x="176.0" y="304.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">zojuist</text>
-<circle cx="373.3" cy="278.0" r="5" fill="#15803d"/>
-<g transform="translate(389.3 266.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<rect x="76.0" y="334.0" width="349.3" height="92.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="92.0" y="388.0" font-size="22" font-weight="700" fill="#111111" text-anchor="start">#15</text>
-<text x="156.0" y="362.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">sanne</text>
-<text x="156.0" y="383.0" font-size="13" font-weight="400" fill="#111111" text-anchor="start">1× Huiswijn</text>
-<g transform="translate(156.0 394.0) scale(0.625)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
-<text x="176.0" y="406.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">2 min geleden</text>
-<g transform="translate(389.3 368.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<rect x="76.0" y="436.0" width="349.3" height="92.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="92.0" y="490.0" font-size="22" font-weight="700" fill="#111111" text-anchor="start">#14</text>
-<text x="156.0" y="464.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">pieter</text>
-<text x="156.0" y="485.0" font-size="13" font-weight="400" fill="#111111" text-anchor="start">2× Hertog Jan, 1× Frisdrank, …</text>
-<g transform="translate(156.0 496.0) scale(0.625)" fill="none" stroke="#8a4b08" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
-<text x="176.0" y="508.0" font-size="13" font-weight="600" fill="#8a4b08" text-anchor="start">12 min geleden</text>
-<g transform="translate(389.3 470.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<rect x="453.3" y="180.0" width="373.3" height="596.0" rx="16" fill="#f5f5f5"/>
-<rect x="469.3" y="196.0" width="101.5" height="22.0" rx="11" fill="#fdf1d8"/>
-<text x="520.1" y="211.5" font-size="12" font-weight="600" fill="#8a4b08" text-anchor="middle">In bereiding</text>
-<text x="810.7" y="212.0" font-size="14" font-weight="600" fill="#666666" text-anchor="end">2</text>
-<rect x="465.3" y="232.0" width="349.3" height="92.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="481.3" y="286.0" font-size="22" font-weight="700" fill="#111111" text-anchor="start">#13</text>
-<text x="545.3" y="260.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">anouk</text>
-<text x="545.3" y="281.0" font-size="13" font-weight="400" fill="#111111" text-anchor="start">1× Nacho's</text>
-<g transform="translate(545.3 292.0) scale(0.625)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
-<text x="565.3" y="304.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">6 min geleden</text>
-<g transform="translate(778.7 266.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<rect x="465.3" y="334.0" width="349.3" height="92.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="481.3" y="388.0" font-size="22" font-weight="700" fill="#111111" text-anchor="start">#12</text>
-<text x="545.3" y="362.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">sanne</text>
-<text x="545.3" y="383.0" font-size="13" font-weight="400" fill="#111111" text-anchor="start">2× Bitterballen</text>
-<g transform="translate(545.3 394.0) scale(0.625)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
-<text x="565.3" y="406.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">9 min geleden</text>
-<g transform="translate(778.7 368.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<rect x="842.7" y="180.0" width="373.3" height="596.0" rx="16" fill="#f5f5f5"/>
-<rect x="858.7" y="196.0" width="87.6" height="22.0" rx="11" fill="#f0f0f0"/>
-<text x="902.5" y="211.5" font-size="12" font-weight="600" fill="#525252" text-anchor="middle">Geserveerd</text>
-<text x="1200.0" y="212.0" font-size="14" font-weight="600" fill="#666666" text-anchor="end">18</text>
-<rect x="854.7" y="232.0" width="349.3" height="92.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="870.7" y="286.0" font-size="22" font-weight="700" fill="#111111" text-anchor="start">#11</text>
-<text x="934.7" y="260.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">tim</text>
-<text x="934.7" y="281.0" font-size="13" font-weight="400" fill="#111111" text-anchor="start">2× Spa rood</text>
-<g transform="translate(934.7 292.0) scale(0.625)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
-<text x="954.7" y="304.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">om 21:38</text>
-<g transform="translate(1168.0 266.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<rect x="854.7" y="334.0" width="349.3" height="92.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="870.7" y="388.0" font-size="22" font-weight="700" fill="#111111" text-anchor="start">#10</text>
-<text x="934.7" y="362.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">pieter</text>
-<text x="934.7" y="383.0" font-size="13" font-weight="400" fill="#111111" text-anchor="start">1× Speciaalbier</text>
-<g transform="translate(934.7 394.0) scale(0.625)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
-<text x="954.7" y="406.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">om 21:30</text>
-<g transform="translate(1168.0 368.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<rect x="854.7" y="436.0" width="349.3" height="92.0" rx="12" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
-<text x="870.7" y="490.0" font-size="22" font-weight="700" fill="#111111" text-anchor="start">#9</text>
-<text x="934.7" y="464.0" font-size="15" font-weight="600" fill="#111111" text-anchor="start">sanne</text>
-<text x="934.7" y="485.0" font-size="13" font-weight="400" fill="#111111" text-anchor="start">1× Huiswijn</text>
-<g transform="translate(934.7 496.0) scale(0.625)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
-<text x="954.7" y="508.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">om 21:12</text>
-<g transform="translate(1168.0 470.0) scale(1.000)" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></g>
-<text x="1029.3" y="562.0" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">Toon alle 18</text>
+<svg x="32.0" y="18.0" width="93.4" height="29" viewBox="0 0 161 50"><svg width="48" height="48" viewBox="0 0 32 32"><rect width="32" height="32" rx="7.5" fill="#111111"/><g transform="translate(16 16) scale(1.12) translate(-16 -16.5)"><path fill="#ef9f27" d="M9.5 13H22.5L21 25Q20.85 26.5 19.4 26.5H12.6Q11.15 26.5 11 25Z"/><g fill="#fac775"><circle cx="14" cy="21" r="0.9"/><circle cx="17.6" cy="23.4" r="0.7"/><circle cx="17" cy="18.4" r="0.6"/></g><g fill="#ffffff"><circle cx="11.6" cy="12.4" r="3"/><circle cx="16" cy="10.6" r="3.8"/><circle cx="20.4" cy="12.4" r="3"/><rect x="9.4" y="12" width="13.2" height="2.6" rx="1.2"/><rect x="10.2" y="13" width="2.2" height="4.6" rx="1.1"/></g></g></svg><svg x="62" y="8.5" width="99" height="41" viewBox="-3 0 99 41"><g fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3V22Q5 28 11 28M0 11H11M36 10V28M45 10V38M72 10V38"/><circle cx="27" cy="19" r="9"/><circle cx="54" cy="19" r="9"/><circle cx="81" cy="19" r="9"/></g></svg></svg>
+<rect x="157.0" y="10.0" width="124.0" height="44.0" rx="22" fill="#111111"/>
+<text x="219.0" y="37.0" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">Bestellingen</text>
+<text x="333.0" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Bestellen</text>
+<text x="434.0" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Voorraad</text>
+<text x="537.5" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Producten</text>
+<text x="631.0" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Events</text>
+<text x="726.5" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="middle">Gebruikers</text>
+<circle cx="1226.0" cy="32.0" r="22" fill="#ef9f27"/>
+<text x="1226.0" y="38.2" font-size="18" font-weight="900" fill="#111111" text-anchor="middle">r</text>
+<text x="1194.0" y="37.0" font-size="15" font-weight="800" fill="#111111" text-anchor="end">rocco</text>
+<text x="1130.0" y="37.0" font-size="15" font-weight="600" fill="#111111" text-anchor="end">Verjaardag Sanne</text>
+<text x="32.0" y="110.0" font-size="36" font-weight="900" fill="#111111" text-anchor="start">Bestellingen</text>
+<text x="32.0" y="135.0" font-size="15" font-weight="600" fill="#5a5a5a" text-anchor="start">Verjaardag Sanne · 23 bestellingen · ververst automatisch</text>
+<rect x="995.0" y="83.0" width="253.0" height="54.0" rx="18" fill="#ef9f27"/>
+<path transform="translate(1010.7 99.0) scale(0.917)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+<text x="1040.7" y="115.6" font-size="16" font-weight="800" fill="#111111" text-anchor="start">Bestellen namens gast</text>
+<rect x="32.0" y="160.0" width="395.0" height="700.0" rx="28" fill="#d5eef7"/>
+<svg x="52.4" y="178.0" width="35.2" height="44" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round"/></svg>
+<text x="99.0" y="206.0" font-size="21" font-weight="900" fill="#111111" text-anchor="start">Nieuw</text>
+<text x="407.0" y="206.0" font-size="21" font-weight="900" fill="#111111" text-anchor="end">3</text>
+<rect x="46.0" y="236.0" width="367.0" height="218.0" rx="22" fill="#ffffff"/>
+<text x="62.0" y="270.0"><tspan font-size="20" font-weight="900" fill="#111111">#14</tspan><tspan font-size="20" font-weight="600" fill="#111111"> pieter</tspan></text>
+<rect x="259.3" y="250.0" width="137.7" height="26.0" rx="13.0" fill="#111111"/>
+<path transform="translate(266.3 255.0) scale(0.667)" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5V12l3 2"/>
+<text x="337.1" y="267.5" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">12 min geleden</text>
+<rect x="62.0" y="288.0" width="44.0" height="44.0" rx="11" fill="#ffe7bf"/>
+<svg x="71.2" y="294.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c1"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c1)"><rect y="24" width="80" height="80" fill="#ef9f27"/><g fill="#fac775"><circle cx="32" cy="62" r="3"/><circle cx="46" cy="76" r="2.5"/><circle cx="44" cy="50" r="2"/></g></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffffff" transform="translate(40 22) scale(1.12)"><circle cx="-14" r="9"/><circle cy="-5" r="11"/><circle cx="14" r="9"/><rect x="-23" width="46" height="9" rx="4"/><rect x="-20" y="2" width="7" height="20" rx="3.5"/></g></svg>
+<text x="118.0" y="315.0"><tspan font-size="16" font-weight="800" fill="#111111">2× Hertog Jan</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"></tspan></text>
+<rect x="62.0" y="340.0" width="44.0" height="44.0" rx="11" fill="#d5eef7"/>
+<svg x="71.2" y="346.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="#ffffff"/><clipPath id="c2"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z"/></clipPath><g clip-path="url(#c2)"><rect y="28" width="80" height="80" fill="#54260f"/><g fill="#c98f6b"><rect x="28" y="32" width="14" height="14" rx="3" transform="rotate(-12 35 39)"/><rect x="42" y="44" width="13" height="13" rx="3" transform="rotate(14 48 50)"/></g></g><path d="M46 34L56 2M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="118.0" y="367.0"><tspan font-size="16" font-weight="800" fill="#111111">1× Frisdrank</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"> Cola, Met ijs</tspan></text>
+<rect x="62.0" y="392.0" width="44.0" height="44.0" rx="11" fill="#e4efd0"/>
+<svg x="71.2" y="398.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><g fill="#b4541a" stroke="#111111" stroke-width="3"><circle cx="23" cy="50" r="12"/><circle cx="57" cy="50" r="12"/><circle cx="40" cy="44" r="14"/></g><path d="M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="#ffffff"/><path d="M44 34L54 8M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="118.0" y="419.0"><tspan font-size="16" font-weight="800" fill="#111111">2× Bitterballen</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"></tspan></text>
+<rect x="46.0" y="464.0" width="367.0" height="114.0" rx="22" fill="#ffffff"/>
+<text x="62.0" y="498.0"><tspan font-size="20" font-weight="900" fill="#111111">#15</tspan><tspan font-size="20" font-weight="600" fill="#111111"> sanne</tspan></text>
+<rect x="266.7" y="478.0" width="130.3" height="26.0" rx="13.0" fill="#f2f2f2"/>
+<path transform="translate(273.7 483.0) scale(0.667)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5V12l3 2"/>
+<text x="340.8" y="495.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">2 min geleden</text>
+<rect x="62.0" y="516.0" width="44.0" height="44.0" rx="11" fill="#fadce4"/>
+<svg x="71.2" y="522.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><path d="M20 14Q14 58 40 60Q66 58 60 14Z" fill="#ffffff"/><clipPath id="c3"><path d="M20 14Q14 58 40 60Q66 58 60 14Z"/></clipPath><g clip-path="url(#c3)"><rect y="30" width="80" height="80" fill="#8e1f3b"/></g><path d="M40 60V92M24 95H56M20 14Q14 58 40 60Q66 58 60 14Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="118.0" y="543.0"><tspan font-size="16" font-weight="800" fill="#111111">1× Huiswijn</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"> Rood</tspan></text>
+<rect x="46.0" y="588.0" width="367.0" height="114.0" rx="22" fill="#ffffff"/>
+<text x="62.0" y="622.0"><tspan font-size="20" font-weight="900" fill="#111111">#16</tspan><tspan font-size="20" font-weight="600" fill="#111111"> jeroen</tspan></text>
+<rect x="311.1" y="602.0" width="85.9" height="26.0" rx="13.0" fill="#f2f2f2"/>
+<path transform="translate(318.1 607.0) scale(0.667)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5V12l3 2"/>
+<text x="363.1" y="619.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">zojuist</text>
+<rect x="62.0" y="640.0" width="44.0" height="44.0" rx="11" fill="#e4efd0"/>
+<svg x="71.2" y="646.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><g fill="#b4541a" stroke="#111111" stroke-width="3"><circle cx="23" cy="50" r="12"/><circle cx="57" cy="50" r="12"/><circle cx="40" cy="44" r="14"/></g><path d="M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="#ffffff"/><path d="M44 34L54 8M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="118.0" y="667.0"><tspan font-size="16" font-weight="800" fill="#111111">2× Bitterballen</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"></tspan></text>
+<rect x="442.5" y="160.0" width="395.0" height="700.0" rx="28" fill="#ffe7bf"/>
+<svg x="462.9" y="178.0" width="35.2" height="44" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c4"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c4)"><rect y="56" width="80" height="80" fill="#ef9f27"/></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round"/></svg>
+<text x="509.5" y="206.0" font-size="21" font-weight="900" fill="#111111" text-anchor="start">In bereiding</text>
+<text x="817.5" y="206.0" font-size="21" font-weight="900" fill="#111111" text-anchor="end">2</text>
+<rect x="456.5" y="236.0" width="367.0" height="114.0" rx="22" fill="#ffffff"/>
+<text x="472.5" y="270.0"><tspan font-size="20" font-weight="900" fill="#111111">#12</tspan><tspan font-size="20" font-weight="600" fill="#111111"> sanne</tspan></text>
+<rect x="677.2" y="250.0" width="130.3" height="26.0" rx="13.0" fill="#f2f2f2"/>
+<path transform="translate(684.2 255.0) scale(0.667)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5V12l3 2"/>
+<text x="751.3" y="267.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">9 min geleden</text>
+<rect x="472.5" y="288.0" width="44.0" height="44.0" rx="11" fill="#e4efd0"/>
+<svg x="481.7" y="294.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><g fill="#b4541a" stroke="#111111" stroke-width="3"><circle cx="23" cy="50" r="12"/><circle cx="57" cy="50" r="12"/><circle cx="40" cy="44" r="14"/></g><path d="M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="#ffffff"/><path d="M44 34L54 8M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="528.5" y="315.0"><tspan font-size="16" font-weight="800" fill="#111111">2× Bitterballen</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"></tspan></text>
+<rect x="456.5" y="360.0" width="367.0" height="114.0" rx="22" fill="#ffffff"/>
+<text x="472.5" y="394.0"><tspan font-size="20" font-weight="900" fill="#111111">#13</tspan><tspan font-size="20" font-weight="600" fill="#111111"> anouk</tspan></text>
+<rect x="677.2" y="374.0" width="130.3" height="26.0" rx="13.0" fill="#f2f2f2"/>
+<path transform="translate(684.2 379.0) scale(0.667)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5V12l3 2"/>
+<text x="751.3" y="391.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">6 min geleden</text>
+<rect x="472.5" y="412.0" width="44.0" height="44.0" rx="11" fill="#e4efd0"/>
+<svg x="481.7" y="418.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><g fill="#b4541a" stroke="#111111" stroke-width="3"><circle cx="23" cy="50" r="12"/><circle cx="57" cy="50" r="12"/><circle cx="40" cy="44" r="14"/></g><path d="M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="#ffffff"/><path d="M44 34L54 8M8 58H72Q71 84 54 94H26Q9 84 8 58Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="528.5" y="439.0"><tspan font-size="16" font-weight="800" fill="#111111">1× Nacho's</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"></tspan></text>
+<rect x="853.0" y="160.0" width="395.0" height="700.0" rx="28" fill="#eeeeee"/>
+<svg x="873.4" y="178.0" width="35.2" height="44" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c5"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c5)"><rect y="24" width="80" height="80" fill="#ef9f27"/></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round"/><path d="M17 30Q6 28 9 18Q14 8 25 12Q30 0 42 3Q53 3 56 12Q69 9 72 20Q73 30 63 30Z" fill="#ffffff" stroke="#111111" stroke-width="5"/></svg>
+<text x="920.0" y="206.0" font-size="21" font-weight="900" fill="#111111" text-anchor="start">Geserveerd</text>
+<text x="1228.0" y="206.0" font-size="21" font-weight="900" fill="#111111" text-anchor="end">18</text>
+<rect x="867.0" y="236.0" width="367.0" height="114.0" rx="22" fill="#ffffff"/>
+<text x="883.0" y="270.0"><tspan font-size="20" font-weight="900" fill="#111111">#11</tspan><tspan font-size="20" font-weight="600" fill="#111111"> tim</tspan></text>
+<rect x="1124.7" y="250.0" width="93.3" height="26.0" rx="13.0" fill="#f2f2f2"/>
+<path transform="translate(1131.7 255.0) scale(0.667)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5V12l3 2"/>
+<text x="1180.4" y="267.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">om 21:38</text>
+<rect x="883.0" y="288.0" width="44.0" height="44.0" rx="11" fill="#d5eef7"/>
+<svg x="892.2" y="294.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="#ffffff"/><clipPath id="c6"><path d="M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z"/></clipPath><g clip-path="url(#c6)"><rect y="28" width="80" height="80" fill="#54260f"/><g fill="#c98f6b"><rect x="28" y="32" width="14" height="14" rx="3" transform="rotate(-12 35 39)"/><rect x="42" y="44" width="13" height="13" rx="3" transform="rotate(14 48 50)"/></g></g><path d="M46 34L56 2M17 16H63L57 90Q56.5 96 51 96H29Q23.5 96 23 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="939.0" y="315.0"><tspan font-size="16" font-weight="800" fill="#111111">2× Spa rood</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"></tspan></text>
+<rect x="867.0" y="360.0" width="367.0" height="114.0" rx="22" fill="#ffffff"/>
+<text x="883.0" y="394.0"><tspan font-size="20" font-weight="900" fill="#111111">#10</tspan><tspan font-size="20" font-weight="600" fill="#111111"> pieter</tspan></text>
+<rect x="1124.7" y="374.0" width="93.3" height="26.0" rx="13.0" fill="#f2f2f2"/>
+<path transform="translate(1131.7 379.0) scale(0.667)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5V12l3 2"/>
+<text x="1180.4" y="391.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">om 21:30</text>
+<rect x="883.0" y="412.0" width="44.0" height="44.0" rx="11" fill="#ffe7bf"/>
+<svg x="892.2" y="418.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c7"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c7)"><rect y="24" width="80" height="80" fill="#ef9f27"/><g fill="#fac775"><circle cx="32" cy="62" r="3"/><circle cx="46" cy="76" r="2.5"/><circle cx="44" cy="50" r="2"/></g></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffffff" transform="translate(40 22) scale(1.12)"><circle cx="-14" r="9"/><circle cy="-5" r="11"/><circle cx="14" r="9"/><rect x="-23" width="46" height="9" rx="4"/><rect x="-20" y="2" width="7" height="20" rx="3.5"/></g></svg>
+<text x="939.0" y="439.0"><tspan font-size="16" font-weight="800" fill="#111111">1× Speciaalbier</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"> Tripel</tspan></text>
+<rect x="867.0" y="484.0" width="367.0" height="114.0" rx="22" fill="#ffffff"/>
+<text x="883.0" y="518.0"><tspan font-size="20" font-weight="900" fill="#111111">#9</tspan><tspan font-size="20" font-weight="600" fill="#111111"> sanne</tspan></text>
+<rect x="1124.7" y="498.0" width="93.3" height="26.0" rx="13.0" fill="#f2f2f2"/>
+<path transform="translate(1131.7 503.0) scale(0.667)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5V12l3 2"/>
+<text x="1180.4" y="515.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">om 21:12</text>
+<rect x="883.0" y="536.0" width="44.0" height="44.0" rx="11" fill="#fadce4"/>
+<svg x="892.2" y="542.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><path d="M20 14Q14 58 40 60Q66 58 60 14Z" fill="#ffffff"/><clipPath id="c8"><path d="M20 14Q14 58 40 60Q66 58 60 14Z"/></clipPath><g clip-path="url(#c8)"><rect y="30" width="80" height="80" fill="#8e1f3b"/></g><path d="M40 60V92M24 95H56M20 14Q14 58 40 60Q66 58 60 14Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="939.0" y="563.0"><tspan font-size="16" font-weight="800" fill="#111111">1× Huiswijn</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"> Rood</tspan></text>
+<rect x="867.0" y="608.0" width="367.0" height="114.0" rx="22" fill="#ffffff"/>
+<text x="883.0" y="642.0"><tspan font-size="20" font-weight="900" fill="#111111">#8</tspan><tspan font-size="20" font-weight="600" fill="#111111"> tim</tspan></text>
+<rect x="1124.7" y="622.0" width="93.3" height="26.0" rx="13.0" fill="#f2f2f2"/>
+<path transform="translate(1131.7 627.0) scale(0.667)" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0M12 7.5V12l3 2"/>
+<text x="1180.4" y="639.5" font-size="13" font-weight="800" fill="#111111" text-anchor="middle">om 21:05</text>
+<rect x="883.0" y="660.0" width="44.0" height="44.0" rx="11" fill="#ffe7bf"/>
+<svg x="892.2" y="666.0" width="25.6" height="32" viewBox="0 0 80 100" overflow="visible"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="#ffffff"/><clipPath id="c9"><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z"/></clipPath><g clip-path="url(#c9)"><rect y="24" width="80" height="80" fill="#ef9f27"/><g fill="#fac775"><circle cx="32" cy="62" r="3"/><circle cx="46" cy="76" r="2.5"/><circle cx="44" cy="50" r="2"/></g></g><path d="M14 24H66L59 90Q58 96 52 96H28Q22 96 21 90Z" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffffff" transform="translate(40 22) scale(1.12)"><circle cx="-14" r="9"/><circle cy="-5" r="11"/><circle cx="14" r="9"/><rect x="-23" width="46" height="9" rx="4"/><rect x="-20" y="2" width="7" height="20" rx="3.5"/></g></svg>
+<text x="939.0" y="687.0"><tspan font-size="16" font-weight="800" fill="#111111">2× Hertog Jan</tspan><tspan font-size="14" font-weight="700" fill="#3d3d3d"></tspan></text>
 </svg>

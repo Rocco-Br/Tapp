@@ -59,6 +59,13 @@ entity Products {
   * PriceCents : integer
   * Is18Plus : boolean
   * IsHidden : boolean
+  PictureId : uuid <<FK, unique>>
+}
+entity ProductPictures {
+  * Id : uuid <<PK>>
+  --
+  * ContentType : varchar(50)
+  * Bytes : bytea
 }
 entity OptionGroups {
   * Id : integer <<PK>>
@@ -110,6 +117,7 @@ Events ||--o{ Orders : RESTRICT
 AspNetUsers ||--o{ Orders : GuestId, RESTRICT
 AspNetUsers ||--o{ Orders : PlacedById, RESTRICT
 Orders ||--|{ OrderLines : CASCADE
+ProductPictures |o--o| Products : RESTRICT
 Products ||--o{ OptionGroups : CASCADE
 OptionGroups ||--|{ Options : CASCADE
 Products ||--o{ ProductStockAmounts : CASCADE
