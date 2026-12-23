@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Tapp.Api.Data;
 
@@ -17,20 +18,22 @@ public static class MenuEndpoints
 {
     public static void MapMenuEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/api/menu", async (AppDbContext db) =>
-        {
-            var products = await db.Products
-                .Where(p => !p.IsHidden)
-                .Include(p => p.OptionGroups).ThenInclude(g => g.Options)
-                .AsSplitQuery()
-                .OrderBy(p => p.Category.ToLower()).ThenBy(p => p.Name.ToLower())
-                .ToListAsync();
-            var stock = await db.StockItems.ToDictionaryAsync(i => i.Id, i => i.Quantity);
-            return TypedResults.Ok(products
-                .GroupBy(p => p.Category)
-                .Select(c => new MenuCategoryDto(c.Key, [.. c.Select(p => ToDto(p, stock))]))
-                .ToList());
-        }).RequireAuthorization();
+        app.MapGet("/api/menu", Menu).RequireAuthorization();
+    }
+
+    private static async Task<Ok<List<MenuCategoryDto>>> Menu(AppDbContext db)
+    {
+        var products = await db.Products
+            .Where(p => !p.IsHidden)
+            .Include(p => p.OptionGroups).ThenInclude(g => g.Options)
+            .AsSplitQuery()
+            .OrderBy(p => p.Category.ToLower()).ThenBy(p => p.Name.ToLower())
+            .ToListAsync();
+        var stock = await db.StockItems.ToDictionaryAsync(i => i.Id, i => i.Quantity);
+        return TypedResults.Ok(products
+            .GroupBy(p => p.Category)
+            .Select(c => new MenuCategoryDto(c.Key, [.. c.Select(p => ToDto(p, stock))]))
+            .ToList());
     }
 
     private static MenuProductDto ToDto(Product product, Dictionary<int, int> stock) => new(
