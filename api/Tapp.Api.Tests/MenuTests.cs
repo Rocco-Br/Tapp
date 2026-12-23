@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using Microsoft.EntityFrameworkCore;
-using Tapp.Api.Auth;
 using Tapp.Api.Data;
 using Tapp.Api.Menu;
 
