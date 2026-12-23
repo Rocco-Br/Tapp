@@ -147,11 +147,6 @@ textarea {
 	border-radius: var(--radius-panel);
 }
 
-.section-label {
-	margin: 1.5rem 0 0.5rem;
-	font-size: var(--size-h3);
-}
-
 .avatar {
 	display: inline-grid;
 	place-items: center;

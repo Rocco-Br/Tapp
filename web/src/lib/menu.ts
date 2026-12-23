@@ -14,15 +14,7 @@ const categoryWords = [
 	[/fris|cola|limonade|water|ijsthee|sap(pen)?\b/i, 'soda']
 ] as const;
 
-const categoryDrink = (category: string | null) =>
-	categoryWords.find(([words]) => category && words.test(category))?.[1] ?? 'glass';
-
 export const categoryLook = (category: string | null): { tint: string; drink: DrinkName } => {
-	const drink = categoryDrink(category);
+	const drink = categoryWords.find(([words]) => category && words.test(category))?.[1] ?? 'glass';
 	return { tint: `var(--color-tint-${drink === 'glass' ? 'other' : drink})`, drink };
-};
-
-export const categoryIcon = (category: string) => {
-	const drink = categoryDrink(category);
-	return drink === 'soda' ? 'glass' : drink;
 };
