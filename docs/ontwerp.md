@@ -97,7 +97,7 @@ Prioriteit volgens MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (nu niet).
 | NFE-05 | HTML valideert zonder fouten bij validator.w3.org, CSS bij jigsaw.w3.org | Eis uit de opdracht |
 | NFE-06 | Opmaak staat los van de HTML in eigen CSS-bestanden | Eis uit de opdracht |
 | NFE-07 | Een API-verzoek reageert binnen 300 ms bij 50 gelijktijdige gebruikers op een gewone laptop | Ruim voldoende voor een feest |
-| NFE-08 | Het hele systeem start met één commando (`docker compose up`): frontend, API en database elk in een eigen container, de data en de inlogsleutels op een volume | Eenvoudig te installeren en te back-uppen; na een update blijft iedereen ingelogd |
+| NFE-08 | Het hele systeem start met één commando (`docker compose up`), nadat in `.env` een adminwachtwoord is gekozen: frontend, API en database elk in een eigen container, de data en de inlogsleutels op een volume | Eenvoudig te installeren en te back-uppen; na een update blijft iedereen ingelogd |
 | NFE-09 | Prijzen en voorraad zijn gehele getallen (centen, stuks, ml) | Geen afrondingsfouten |
 | NFE-10 | Tekstcontrast voldoet aan WCAG 2.1 AA (minimaal 4,5:1) | Leesbaar in een donkere ruimte |
 | NFE-11 | Een bestelling die na een weggevallen verbinding opnieuw wordt verstuurd, wordt maar één keer opgeslagen | Op een feest is de wifi niet altijd betrouwbaar |
@@ -122,7 +122,7 @@ De criteria zijn ingedeeld volgens de kwaliteitskenmerken van ISO 25010. Per cri
 | Bruikbaarheid | Alle knoppen zijn minimaal 44 × 44 px op mobiel | Controle in de browser-devtools |
 | Toegankelijkheid | Contrast ≥ 4,5:1, alle formuliervelden hebben een label, één `h1` per pagina | Kleurwaarden in 5.4, Lighthouse-toegankelijkheidsscore ≥ 90 |
 | Onderhoudbaarheid | Code volgt de lagen uit het klassendiagram (7.1); geen databasecode in de views | Code review per pull request |
-| Overdraagbaarheid | `docker compose up` op een schone machine levert een werkende app | Handmatige test vóór oplevering |
+| Overdraagbaarheid | `docker compose up` op een schone machine met een `.env` levert een werkende app | Handmatige test vóór oplevering |
 | Prestatie | NFE-07 | Belastingtest met 50 virtuele gebruikers |
 
 ### 3.2 Definition of Done

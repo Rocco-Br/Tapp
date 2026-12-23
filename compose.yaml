@@ -23,7 +23,7 @@ services:
     environment:
       ConnectionStrings__Default: Host=db;Database=tapp;Username=tapp;Password=${POSTGRES_PASSWORD:-tapp}
       Admin__Username: ${ADMIN_USERNAME:-admin}
-      Admin__Password: ${ADMIN_PASSWORD:-admin123}
+      Admin__Password: ${ADMIN_PASSWORD:?set it in .env}
     volumes:
       - keys:/home/app/.aspnet/DataProtection-Keys
     depends_on:

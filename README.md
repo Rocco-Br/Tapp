@@ -69,15 +69,21 @@ Left out on purpose: microservices, separate auth server, Redis, message queue, 
 
 ## 🚀 Run
 
+Create a file `.env` next to `compose.yaml` with a password of your own for the first admin. Docker Compose does not start without it.
+
+```ini
+ADMIN_PASSWORD=choose-a-strong-password
+```
+
 ```bash
 docker compose up --build
 ```
 
-Open http://localhost:8080 and log in as `admin` with password `admin123`.
+Open http://localhost:8080 and log in as `admin` with that password.
 
 | Variable | Sets |
 |---|---|
-| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | The first admin |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | The first admin, only used while there is no admin yet |
 | `POSTGRES_PASSWORD` | The database password |
 | `ORIGIN` | The address the app is reached on, when not localhost |
 
@@ -90,6 +96,8 @@ docker compose up -d db
 cd api/Tapp.Api && dotnet run
 cd web && npm run dev
 ```
+
+This needs the same `.env`. With `dotnet run` on an empty database the first admin is `admin` with password `admin123`, for development only.
 
 The API runs at http://localhost:5105, with its OpenAPI reference at `/scalar`. The web dev server forwards `/api` to it. After changing the API, run `npm run api:types` in `web/` to regenerate the TypeScript types. `dotnet test` in `api/` needs Docker, because the tests start their own Postgres.
 
