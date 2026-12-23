@@ -12,47 +12,53 @@ public static class PictureEndpoints
 
     public static void MapPictureEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapPut("/api/products/{id:int}/picture", [DisableRequestSizeLimit] async Task<Results<NoContent, NotFound, ValidationProblem>> (
-            int id, Stream body, AppDbContext db) =>
-        {
-            var buffer = new byte[MaxBytes + 1];
-            var length = await body.ReadAtLeastAsync(buffer, buffer.Length, throwOnEndOfStream: false);
-            if (length > MaxBytes)
-            {
-                return Invalid("PictureTooLarge", "Picture is at most 2 MB.");
-            }
-            var bytes = buffer[..length];
-            if (ContentType(bytes) is not { } contentType)
-            {
-                return Invalid("PictureTypeInvalid", "Picture is a jpg, png or webp.");
-            }
+        app.MapPut("/api/products/{id:int}/picture", SetPicture).RequireAuthorization(Policies.Admin);
+        app.MapGet("/api/pictures/{pictureId:guid}", Picture)
+            .Produces<FileContentHttpResult>(StatusCodes.Status200OK, "image/jpeg", "image/png", "image/webp")
+            .RequireAuthorization();
+    }
 
-            await using var transaction = await db.Database.BeginTransactionAsync();
-            if (await db.LockProduct(id).Select(p => new { p.PictureId }).SingleOrDefaultAsync() is not { } old)
-            {
-                return TypedResults.NotFound();
-            }
-            var picture = new ProductPicture { ContentType = contentType, Bytes = bytes };
-            db.ProductPictures.Add(picture);
-            await db.SaveChangesAsync();
-            await db.Products.Where(p => p.Id == id)
-                .ExecuteUpdateAsync(s => s.SetProperty(p => p.PictureId, picture.Id));
-            await db.ProductPictures.Where(p => p.Id == old.PictureId).ExecuteDeleteAsync();
-            await transaction.CommitAsync();
-            return TypedResults.NoContent();
-        }).RequireAuthorization(Policies.Admin);
-
-        app.MapGet("/api/pictures/{pictureId:guid}", async Task<Results<FileContentHttpResult, NotFound>> (
-            Guid pictureId, HttpResponse response, AppDbContext db) =>
+    [DisableRequestSizeLimit]
+    private static async Task<Results<NoContent, NotFound, ValidationProblem>> SetPicture(
+        int id, Stream body, AppDbContext db)
+    {
+        var buffer = new byte[MaxBytes + 1];
+        var length = await body.ReadAtLeastAsync(buffer, buffer.Length, throwOnEndOfStream: false);
+        if (length > MaxBytes)
         {
-            if (await db.ProductPictures.AsNoTracking().SingleOrDefaultAsync(p => p.Id == pictureId) is not { } picture)
-            {
-                return TypedResults.NotFound();
-            }
-            response.Headers.CacheControl = "private, max-age=31536000, immutable";
-            response.Headers.XContentTypeOptions = "nosniff";
-            return TypedResults.Bytes(picture.Bytes, picture.ContentType);
-        }).Produces<FileContentHttpResult>(StatusCodes.Status200OK, "image/jpeg", "image/png", "image/webp").RequireAuthorization();
+            return Invalid("PictureTooLarge", "Picture is at most 2 MB.");
+        }
+        var bytes = buffer[..length];
+        if (ContentType(bytes) is not { } contentType)
+        {
+            return Invalid("PictureTypeInvalid", "Picture is a jpg, png or webp.");
+        }
+
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        if (await db.LockProduct(id).Select(p => new { p.PictureId }).SingleOrDefaultAsync() is not { } old)
+        {
+            return TypedResults.NotFound();
+        }
+        var picture = new ProductPicture { ContentType = contentType, Bytes = bytes };
+        db.ProductPictures.Add(picture);
+        await db.SaveChangesAsync();
+        await db.Products.Where(p => p.Id == id)
+            .ExecuteUpdateAsync(s => s.SetProperty(p => p.PictureId, picture.Id));
+        await db.ProductPictures.Where(p => p.Id == old.PictureId).ExecuteDeleteAsync();
+        await transaction.CommitAsync();
+        return TypedResults.NoContent();
+    }
+
+    private static async Task<Results<FileContentHttpResult, NotFound>> Picture(
+        Guid pictureId, HttpResponse response, AppDbContext db)
+    {
+        if (await db.ProductPictures.AsNoTracking().SingleOrDefaultAsync(p => p.Id == pictureId) is not { } picture)
+        {
+            return TypedResults.NotFound();
+        }
+        response.Headers.CacheControl = "private, max-age=31536000, immutable";
+        response.Headers.XContentTypeOptions = "nosniff";
+        return TypedResults.Bytes(picture.Bytes, picture.ContentType);
     }
 
     private static string? ContentType(ReadOnlySpan<byte> bytes) =>

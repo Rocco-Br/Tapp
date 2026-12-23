@@ -33,61 +33,67 @@ public static class ProductEndpoints
     {
         var group = app.MapGroup("/api/products").RequireAuthorization(Policies.Admin);
 
-        group.MapGet("/", async (AppDbContext db) => TypedResults.Ok((await WithOptions(db)
-                .OrderBy(p => p.Category.ToLower()).ThenBy(p => p.Name.ToLower())
-                .ToListAsync())
-            .Select(ToDto).ToList()));
+        group.MapGet("/", ListProducts);
+        group.MapPost("/", CreateProduct);
+        group.MapPut("/{id:int}", UpdateProduct);
+        group.MapDelete("/{id:int}", DeleteProduct);
+    }
 
-        group.MapPost("/", async Task<Results<Created<ProductDto>, ValidationProblem>> (
-            ProductRequest request, AppDbContext db) =>
+    private static async Task<Ok<List<ProductDto>>> ListProducts(AppDbContext db) =>
+        TypedResults.Ok((await WithOptions(db)
+            .OrderBy(p => p.Category.ToLower()).ThenBy(p => p.Name.ToLower())
+            .ToListAsync())
+        .Select(ToDto).ToList());
+
+    private static async Task<Results<Created<ProductDto>, ValidationProblem>> CreateProduct(
+        ProductRequest request, AppDbContext db)
+    {
+        var product = new Product { Name = "", Category = "" };
+        if (await Validate(request, product, db) is { Count: > 0 } errors)
         {
-            var product = new Product { Name = "", Category = "" };
-            if (await Validate(request, product, db) is { Count: > 0 } errors)
-            {
-                return TypedResults.ValidationProblem(errors);
-            }
+            return TypedResults.ValidationProblem(errors);
+        }
 
-            Apply(product, request, await CategorySpelling(request, product, db));
-            db.Products.Add(product);
-            if (await Save(db) is { Count: > 0 } saveErrors)
-            {
-                return TypedResults.ValidationProblem(saveErrors);
-            }
-            return TypedResults.Created($"/api/products/{product.Id}", ToDto(product));
-        });
-
-        group.MapPut("/{id:int}", async Task<Results<Ok<ProductDto>, NotFound, ValidationProblem>> (
-            int id, ProductRequest request, AppDbContext db) =>
+        Apply(product, request, await CategorySpelling(request, product, db));
+        db.Products.Add(product);
+        if (await Save(db) is { Count: > 0 } saveErrors)
         {
-            if (await WithOptions(db).SingleOrDefaultAsync(p => p.Id == id) is not { } product)
-            {
-                return TypedResults.NotFound();
-            }
-            if (await Validate(request, product, db) is { Count: > 0 } errors)
-            {
-                return TypedResults.ValidationProblem(errors);
-            }
+            return TypedResults.ValidationProblem(saveErrors);
+        }
+        return TypedResults.Created($"/api/products/{product.Id}", ToDto(product));
+    }
 
-            Apply(product, request, await CategorySpelling(request, product, db));
-            if (await Save(db) is { Count: > 0 } saveErrors)
-            {
-                return TypedResults.ValidationProblem(saveErrors);
-            }
-            return TypedResults.Ok(ToDto(product));
-        });
-
-        group.MapDelete("/{id:int}", async Task<Results<NoContent, NotFound>> (int id, AppDbContext db) =>
+    private static async Task<Results<Ok<ProductDto>, NotFound, ValidationProblem>> UpdateProduct(
+        int id, ProductRequest request, AppDbContext db)
+    {
+        if (await WithOptions(db).SingleOrDefaultAsync(p => p.Id == id) is not { } product)
         {
-            await using var transaction = await db.Database.BeginTransactionAsync();
-            if (await db.LockProduct(id).Select(p => new { p.PictureId }).SingleOrDefaultAsync() is not { } product)
-            {
-                return TypedResults.NotFound();
-            }
-            await db.Products.Where(p => p.Id == id).ExecuteDeleteAsync();
-            await db.ProductPictures.Where(p => p.Id == product.PictureId).ExecuteDeleteAsync();
-            await transaction.CommitAsync();
-            return TypedResults.NoContent();
-        });
+            return TypedResults.NotFound();
+        }
+        if (await Validate(request, product, db) is { Count: > 0 } errors)
+        {
+            return TypedResults.ValidationProblem(errors);
+        }
+
+        Apply(product, request, await CategorySpelling(request, product, db));
+        if (await Save(db) is { Count: > 0 } saveErrors)
+        {
+            return TypedResults.ValidationProblem(saveErrors);
+        }
+        return TypedResults.Ok(ToDto(product));
+    }
+
+    private static async Task<Results<NoContent, NotFound>> DeleteProduct(int id, AppDbContext db)
+    {
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        if (await db.LockProduct(id).Select(p => new { p.PictureId }).SingleOrDefaultAsync() is not { } product)
+        {
+            return TypedResults.NotFound();
+        }
+        await db.Products.Where(p => p.Id == id).ExecuteDeleteAsync();
+        await db.ProductPictures.Where(p => p.Id == product.PictureId).ExecuteDeleteAsync();
+        await transaction.CommitAsync();
+        return TypedResults.NoContent();
     }
 
     private static IQueryable<Product> WithOptions(AppDbContext db) =>
