@@ -12,8 +12,7 @@
 
 {#if data.event}
 	<OrderMenu menu={data.menu} owner={data.user.username} allow18={data.user.is18Plus}>
-		<h1>Menu</h1>
-		<p class="muted">{data.event.name} · max. 10 stuks per keer</p>
+		<h1>Proost, {data.user.username}</h1>
 	</OrderMenu>
 {:else}
 	<NoEvent />
@@ -22,10 +21,13 @@
 <style>
 	h1 {
 		margin-bottom: 0.25rem;
+		overflow-wrap: anywhere;
 	}
 
-	p {
-		margin: 0 0 1rem;
-		font-size: var(--size-small);
+	@media (min-width: 64rem) {
+		h1 {
+			margin-bottom: 0.375rem;
+			font-size: 2.5rem;
+		}
 	}
 </style>

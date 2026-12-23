@@ -5,19 +5,19 @@
 	import Badge from './Badge.svelte';
 	import Button from './Button.svelte';
 	import Icon from './Icon.svelte';
-	import type { IconName } from './icons.js';
+	import ProductImage from './ProductImage.svelte';
 	import Sheet from './Sheet.svelte';
 	import Stepper from './Stepper.svelte';
 
 	let {
 		product,
-		icon,
+		category,
 		room,
 		onadd,
 		onclose
 	}: {
 		product: MenuProduct;
-		icon: IconName;
+		category: string | null;
 		room: number;
 		onadd: (optionIds: number[], quantity: number) => void;
 		onclose: () => void;
@@ -43,9 +43,9 @@
 
 <Sheet label={product.name} bind:open>
 	<div class="picture">
-		<Icon name={icon} size={56} />
+		<ProductImage pictureId={product.pictureId} {category} />
 		<button type="button" class="close" aria-label="Sluiten" onclick={() => (open = false)}>
-			<Icon name="x" />
+			<Icon name="x" size={22} stroke={2.8} />
 		</button>
 	</div>
 	<div class="title">
@@ -66,9 +66,8 @@
 								value={option.id}
 								checked={i === 0}
 							/>
-							<Icon name="tick" size={16} />
 							{option.name}
-							{#if option.isSoldOut}<Badge tone="warn">Op</Badge>{/if}
+							{#if option.isSoldOut}<Badge tone="danger">Op</Badge>{/if}
 						</label>
 					{/each}
 				</div>
@@ -92,27 +91,22 @@
 <style>
 	.picture {
 		position: relative;
-		display: grid;
-		place-items: center;
-		height: 8.75rem;
-		margin-bottom: 1rem;
-		border-radius: var(--radius);
-		background: var(--color-sunken);
-		color: var(--color-muted);
+		height: 16.875rem;
+		margin: -1.25rem -1.25rem 1.25rem;
 	}
 
 	.close {
 		position: absolute;
-		top: 0.5rem;
-		right: 0.5rem;
+		top: 1rem;
+		right: 1rem;
 		display: grid;
 		place-items: center;
 		width: 2.75rem;
 		height: 2.75rem;
+		padding: 0;
 		border: 0;
 		border-radius: 50%;
 		background: var(--color-surface);
-		color: var(--color-text);
 		cursor: pointer;
 	}
 
@@ -121,22 +115,32 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 1rem;
-		font-size: var(--size-h3);
-		font-weight: 600;
+		font-size: 1.125rem;
+		font-weight: 900;
 	}
 
 	h2 {
+		min-width: 0;
 		margin: 0;
 		font-size: var(--size-h2);
+		line-height: 1.15;
+		overflow-wrap: anywhere;
+		hyphens: auto;
+	}
+
+	.title span {
+		white-space: nowrap;
 	}
 
 	p {
-		margin: 0.25rem 0 0;
+		margin: 0.1875rem 0 0;
 		font-size: var(--size-small);
+		overflow-wrap: anywhere;
 	}
 
 	fieldset {
-		margin: 1.25rem 0 0;
+		min-width: 0;
+		margin: 1.125rem 0 0;
 		padding: 0;
 		border: 0;
 	}
@@ -144,11 +148,10 @@
 	legend {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		width: 100%;
+		gap: 0.5rem;
 		margin-bottom: 0.5rem;
 		padding: 0;
-		font-weight: 600;
+		font-weight: 800;
 	}
 
 	.tiles {
@@ -159,34 +162,30 @@
 
 	label {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
-		gap: 0.375rem;
-		min-height: 3rem;
-		padding: 0 0.5rem;
-		border: 1px solid var(--color-border);
+		gap: 0 0.375rem;
+		min-width: 0;
+		min-height: 3.125rem;
+		padding: 0.25rem 0.5rem;
 		border-radius: var(--radius);
-		font-weight: 500;
+		background: var(--color-secondary);
+		font-weight: 800;
+		line-height: 1.2;
 		text-align: center;
+		overflow-wrap: anywhere;
+		hyphens: auto;
 		cursor: pointer;
 	}
 
-	label :global(svg) {
-		display: none;
-	}
-
 	label:has(input:checked) {
-		border: 2px solid var(--color-primary);
-		background: var(--color-sunken);
-		font-weight: 600;
-	}
-
-	label:has(input:checked) :global(svg) {
-		display: block;
+		background: var(--color-primary);
+		color: var(--color-on-primary);
 	}
 
 	label:has(input:focus-visible) {
-		outline: 2px solid var(--color-text);
+		outline: 3px solid var(--color-focus);
 		outline-offset: 2px;
 	}
 
@@ -197,19 +196,18 @@
 
 	.add {
 		display: flex;
-		gap: 1rem;
-		margin-top: 1.25rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--color-border);
+		align-items: center;
+		gap: 0.875rem;
+		margin-top: 1.125rem;
 	}
 
-	.add :global(.stepper) {
-		height: 3rem;
+	.add :global(.stepper span) {
+		min-width: 2.125rem;
 	}
 
 	.limit {
-		margin-top: 1rem;
-		font-size: var(--size-caption);
+		margin-top: 0.75rem;
+		font-size: var(--size-label);
 		text-align: center;
 	}
 </style>
