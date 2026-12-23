@@ -49,6 +49,9 @@
 	backLabel="Gebruikers"
 	title={user ? 'Gebruiker wijzigen' : 'Nieuwe gebruiker'}
 >
+	{#if user}
+		<span class="avatar" aria-hidden="true">{user.username[0]}</span>
+	{/if}
 	<form
 		method="POST"
 		action={user ? '?/save' : undefined}
@@ -112,7 +115,7 @@
 	</form>
 	{#if user && !self}
 		<section>
-			<h3>Nieuw wachtwoord</h3>
+			<h3 class="sr-only">Nieuw wachtwoord</h3>
 			<form
 				method="POST"
 				action="?/password"
@@ -164,14 +167,42 @@
 </Panel>
 
 <style>
+	:global(.panel:has(> .avatar)) {
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		column-gap: 0.875rem;
+	}
+
+	:global(.panel:has(> .avatar) > *) {
+		grid-column: 1 / -1;
+	}
+
+	:global(.panel:has(> .avatar) > h2) {
+		grid-column: 2;
+	}
+
+	.avatar {
+		grid-area: 1 / 1;
+		width: 3.75rem;
+		height: 3.75rem;
+		background: var(--color-amber);
+		font-size: 1.5625rem;
+	}
+
 	form {
 		display: grid;
-		gap: 1.25rem;
+		gap: 1.125rem;
+		overflow-wrap: anywhere;
+	}
+
+	section form {
+		gap: 0.875rem;
 	}
 
 	section p {
 		margin: 0.5rem 0 0;
 		font-size: var(--size-small);
+		overflow-wrap: anywhere;
 	}
 
 	.self {

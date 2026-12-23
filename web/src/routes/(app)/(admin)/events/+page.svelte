@@ -3,6 +3,7 @@
 	import Alert from '#lib/components/Alert.svelte';
 	import Badge from '#lib/components/Badge.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import StatusGlass from '#lib/components/StatusGlass.svelte';
 	import PreviousEvents from './PreviousEvents.svelte';
 	import StartEventForm from './StartEventForm.svelte';
 	import type { PageProps } from './$types';
@@ -37,18 +38,24 @@
 
 	<div class="columns">
 		{#if data.event}
-			<section class="card running" aria-labelledby="running-event">
-				<Badge tone="new">Loopt</Badge>
-				<h2 id="running-event">{data.event.name}</h2>
-				<p class="muted">
-					Gestart op <time datetime={data.event.startedAt}>
-						{started.format(new Date(data.event.startedAt))}
-					</time>
-					{#if data.counts}
-						· {data.counts.total}
-						{data.counts.total === 1 ? 'bestelling' : 'bestellingen'}
-					{/if}
-				</p>
+			<section class="running" aria-labelledby="running-event">
+				<div class="summary on-tint">
+					<div class="text">
+						<Badge tone="ink">Loopt</Badge>
+						<h2 id="running-event">{data.event.name}</h2>
+						<p class="muted">
+							Gestart op <time datetime={data.event.startedAt}>
+								{started.format(new Date(data.event.startedAt))}
+							</time>
+							{#if data.counts}
+								· {data.counts.total}&nbsp;{data.counts.total === 1
+									? 'bestelling'
+									: 'bestellingen'}
+							{/if}
+						</p>
+					</div>
+					<StatusGlass level="half" height={104} />
+				</div>
 				<ConfirmDialog
 					trigger="Event stoppen"
 					title="{data.event.name} stoppen?"
@@ -79,13 +86,13 @@
 	}
 
 	.intro {
-		margin: 0.25rem 0 1.5rem;
+		margin: 0.1875rem 0 0.875rem;
 		font-size: var(--size-small);
 	}
 
 	.content {
 		display: grid;
-		gap: 1rem;
+		gap: 1.125rem;
 	}
 
 	.columns {
@@ -95,29 +102,44 @@
 
 	.running {
 		display: grid;
+		gap: 1rem;
+		padding: 1.5rem 1.375rem;
+		border-radius: var(--radius-panel);
+		background: var(--color-accent-bg);
+	}
+
+	.summary {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.text {
+		display: grid;
 		justify-items: start;
-		gap: 0.5rem;
-		padding: 1.25rem;
+		gap: 0.375rem;
+		min-width: 0;
 	}
 
-	.running h2 {
-		margin: 0.5rem 0 0;
-		font-size: var(--size-h2);
-		line-height: 1.2;
+	h2 {
+		margin: 0;
+		font-size: 1.875rem;
+		line-height: 1.1;
+		overflow-wrap: anywhere;
 	}
 
-	.running p {
-		margin: 0 0 0.75rem;
-		font-size: var(--size-small);
-	}
-
-	.running :global(.button) {
-		justify-self: stretch;
+	.text p {
+		margin: 0;
 	}
 
 	@media (min-width: 64rem) {
+		.intro {
+			margin-bottom: 1.125rem;
+		}
+
 		.columns {
-			grid-template-columns: minmax(0, 13fr) minmax(0, 15fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: start;
 		}
 	}

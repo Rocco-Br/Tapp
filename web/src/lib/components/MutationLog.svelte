@@ -16,7 +16,7 @@
 	<ul>
 		{#each entries as entry (entry.id)}
 			<li>
-				<strong class:minus={entry.delta < 0}>
+				<strong>
 					{entry.delta < 0 ? '−' : '+'}{Math.abs(entry.delta).toLocaleString('nl-NL')}
 				</strong>
 				<span class="reason">{entry.reason}</span>
@@ -33,43 +33,37 @@
 
 <style>
 	ul {
-		display: grid;
-		gap: 0.5rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	li {
-		display: grid;
-		grid-template-columns: 3.5rem 1fr;
-		grid-template-areas: 'delta reason' 'delta meta';
-		align-items: center;
-		column-gap: 0.5rem;
-		padding: 0.625rem 1rem;
-		border-radius: var(--radius);
-		background: var(--color-sunken);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 0.75rem;
+		padding: 0.625rem 0;
+		border-top: 2px solid var(--color-border);
 	}
 
 	strong {
-		grid-area: delta;
+		min-width: 2.5rem;
+		font-weight: 900;
 		font-variant-numeric: tabular-nums;
 	}
 
-	.minus {
-		color: var(--color-danger);
-	}
-
 	.reason {
-		grid-area: reason;
-		font-weight: 600;
+		flex: 1 1 8rem;
 		overflow-wrap: anywhere;
 	}
 
 	.meta {
-		grid-area: meta;
+		margin-left: auto;
 		color: var(--color-muted);
-		font-size: var(--size-caption);
+		font-size: var(--size-label);
+		overflow-wrap: anywhere;
+		text-align: right;
 	}
 
 	p {
