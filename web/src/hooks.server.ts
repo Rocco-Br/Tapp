@@ -42,5 +42,5 @@ export const handle: Handle = async ({ event, resolve }) => {
 		redirect(303, expired ? expiredUrl : '/inloggen');
 	}
 
-	return resolve(event);
+	return resolve(event, { preload: ({ type }) => type !== 'asset' });
 };

@@ -18,7 +18,7 @@
 	} = $props();
 </script>
 
-<div class="stepper" class:empty={value === 0}>
+<div class="stepper">
 	{#if value > 0}
 		{#if onminus}
 			<button
@@ -28,7 +28,7 @@
 				disabled={min}
 				onclick={onminus}
 			>
-				<Icon name="minus" size={18} />
+				<Icon name="minus" size={22} stroke={2.8} />
 			</button>
 		{/if}
 		<span aria-label="{value} stuks">{value}</span>
@@ -40,7 +40,7 @@
 		disabled={max}
 		onclick={onplus}
 	>
-		<Icon name="plus" size={value ? 18 : 20} />
+		<Icon name="plus" size={22} stroke={2.8} />
 	</button>
 </div>
 
@@ -49,40 +49,26 @@
 		display: flex;
 		flex: none;
 		align-items: center;
-		height: 2.75rem;
-		padding: 0.25rem;
-		border: 1px solid var(--color-border);
-		border-radius: 999px;
-		background: var(--color-surface);
-	}
-
-	.empty {
-		padding: 0;
-		border: 0;
 	}
 
 	button {
 		display: grid;
 		place-items: center;
-		width: 2.25rem;
-		height: 2.25rem;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
 		border: 0;
 		border-radius: 50%;
 		cursor: pointer;
 	}
 
 	.minus {
-		background: none;
+		background: var(--color-secondary);
 	}
 
 	.plus {
 		background: var(--color-primary);
 		color: var(--color-on-primary);
-	}
-
-	.empty .plus {
-		width: 2.75rem;
-		height: 2.75rem;
 	}
 
 	button:disabled {
@@ -91,8 +77,9 @@
 	}
 
 	span {
-		min-width: 2rem;
-		font-weight: 600;
+		min-width: 1.5rem;
+		font-size: 1.125rem;
+		font-weight: 900;
 		text-align: center;
 		font-variant-numeric: tabular-nums;
 	}

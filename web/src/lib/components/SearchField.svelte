@@ -10,7 +10,7 @@
 </script>
 
 <label class="search">
-	<Icon name="search" size={20} />
+	<Icon name="search" size={22} />
 	<span class="sr-only">{label}</span>
 	<input {...rest} type="search" placeholder={label} bind:value />
 </label>
@@ -19,16 +19,17 @@
 	.search {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
-		padding: 0 1rem;
-		border: 1px solid var(--color-border);
+		gap: 0.625rem;
+		padding: 0 1rem 0 0.875rem;
+		border: 2px solid var(--color-control);
 		border-radius: var(--radius);
 		background: var(--color-surface);
 		color: var(--color-muted);
 	}
 
-	.search:focus-within {
-		border-color: var(--color-text);
+	.search:has(input:focus-visible) {
+		outline: 3px solid var(--color-focus);
+		outline-offset: 2px;
 	}
 
 	input {
@@ -38,7 +39,7 @@
 		border: 0;
 		background: transparent;
 		color: var(--color-text);
-		font-size: var(--size-body);
+		font-size: var(--size-large);
 		outline: none;
 	}
 </style>
